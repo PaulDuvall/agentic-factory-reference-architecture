@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PaulDuvall/agentic-factory-reference-architecture/schemas/conformance.schema.json",
+  "title": "Conformance file",
+  "description": "How one implementation fills the slots, pinned by commit SHA.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ra_version", "implementation", "slots"],
+  "properties": {
+    "ra_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "template": { "type": "boolean", "description": "True only for TEMPLATE.yaml, which a customer copies and fills." },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "role", "repo", "commit", "release"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["reference-implementation", "reference-tenant", "customer-implementation", "template"] },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "release": {
+          "oneOf": [
+            { "const": "none" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tag", "commit"],
+              "properties": {
+                "tag": { "type": "string", "minLength": 1 },
+                "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+                "note": { "type": "string" }
+              }
+            }
+          ]
+        },
+        "factory_pin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repo", "commit"],
+          "properties": {
+            "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+            "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+            "release": { "type": "string" }
+          }
+        },
+        "practices_file": { "type": "string", "description": "Path, at the commit, of a file of practices with coverage, if the implementation keeps one." },
+        "scenarios_file": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "slots": {
+      "type": "object",
+      "propertyNames": { "pattern": "^z[1-7](-[a-z0-9]+)+$" },
+      "additionalProperties": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "tools", "paths", "proving_scenarios", "notes"],
+      "properties": {
+        "status": { "enum": ["filled", "partial", "gap", "waived"] },
+        "via": { "type": "string", "description": "Another conformance file's implementation name, when this one gets the slot by pinning it." },
+        "tools": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "paths": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "proving_scenarios": { "type": "array", "items": { "type": "string", "pattern": "^B[0-9]+[a-z]?$" } },
+        "practices": { "type": "array", "items": { "type": "string", "pattern": "^P[0-9]{2}$" } },
+        "notes": { "type": "string" },
+        "waiver": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["owner", "reason", "expires"],
+          "properties": {
+            "owner": { "type": "string", "minLength": 1 },
+            "reason": { "type": "string", "minLength": 1 },
+            "expires": { "type": "string", "format": "date" }
+          }
+        }
+      },
+      "if": { "properties": { "status": { "const": "waived" } } },
+      "then": { "required": ["waiver"] }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PaulDuvall/agentic-factory-reference-architecture/schemas/types.schema.json",
+  "title": "Architecture types file",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["types"],
+  "properties": {
+    "types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "covers", "main_zones", "sources"],
+        "properties": {
+          "id": { "enum": ["delivery-line", "factory-line", "tenant-contract"] },
+          "name": { "type": "string" },
+          "covers": { "type": "string" },
+          "main_zones": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1, "maximum": 7 } },
+          "main_planes": { "type": "array", "items": { "enum": ["policy", "execution", "verification", "admission"] } },
+          "sources": { "type": "array", "minItems": 1, "items": { "$ref": "citation.schema.json" } }
+        }
+      }
+    }
+  }
+}

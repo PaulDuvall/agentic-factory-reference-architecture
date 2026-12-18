@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PaulDuvall/agentic-factory-reference-architecture/schemas/crosswalk.schema.json",
+  "title": "Crosswalk",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "publisher", "version", "url", "read_from", "read_on", "status", "scope", "rows"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "title": { "type": "string" },
+    "publisher": { "type": "string" },
+    "version": { "type": "string" },
+    "url": { "type": "string", "pattern": "^https://" },
+    "read_from": { "type": "array", "items": { "$ref": "citation.schema.json" } },
+    "read_on": { "type": "string", "format": "date" },
+    "status": { "enum": ["read", "not-fetched"] },
+    "fetch_error": { "type": "string" },
+    "scope": { "type": "string", "minLength": 1 },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "control", "maps_to", "source"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "section": { "type": "string" },
+          "control": { "type": "string", "minLength": 1 },
+          "level": { "type": "string" },
+          "maps_to": {
+            "oneOf": [
+              { "const": "no-equivalent" },
+              { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^z[1-7](-[a-z0-9]+)+$" } }
+            ]
+          },
+          "note": { "type": "string" },
+          "source": { "$ref": "citation.schema.json" }
+        }
+      }
+    }
+  },
+  "if": { "properties": { "status": { "const": "read" } } },
+  "then": { "properties": { "rows": { "minItems": 1 } } },
+  "else": { "required": ["fetch_error"], "properties": { "rows": { "maxItems": 0 } } }
+}

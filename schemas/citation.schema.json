@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PaulDuvall/agentic-factory-reference-architecture/schemas/citation.schema.json",
+  "title": "Citation",
+  "description": "owner/repo/path@<40-hex SHA>, optionally with #anchor, or an https URL.",
+  "type": "string",
+  "pattern": "^(https://[^\\s]+|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[^\\s@]+@[0-9a-f]{40}(#[^\\s]+)?)$"
+}

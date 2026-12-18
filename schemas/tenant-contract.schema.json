@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PaulDuvall/agentic-factory-reference-architecture/schemas/tenant-contract.schema.json",
+  "title": "Tenant contract",
+  "description": "What a tenant holds (its pin and manifest) and the floors the factory holds, from FACTORY decision 0011 points 8 and 9, stated without tool names.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pin", "manifest", "floors"],
+  "properties": {
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["factory", "commit"],
+      "properties": {
+        "factory": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "release": { "type": "string" }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spec_dir", "requirement_id_pattern", "trace_adapter", "edit_scope", "protected_paths", "checks", "thresholds", "build", "deploy"],
+      "properties": {
+        "spec_dir": { "type": "string", "minLength": 1 },
+        "requirement_id_pattern": { "type": "string", "minLength": 1 },
+        "trace_adapter": { "enum": ["trailers-and-tags", "test-titles"], "description": "Decision 0011 point 13 names exactly two adapters." },
+        "edit_scope": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "protected_paths": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "checks": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["command"],
+            "properties": {
+              "command": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "report_format": { "type": "string" }
+            }
+          }
+        },
+        "thresholds": { "type": "object", "additionalProperties": { "type": "number" } },
+        "build": {
+          "oneOf": [
+            { "const": "none" },
+            { "type": "object", "additionalProperties": false, "required": ["artifact"], "properties": { "artifact": { "type": "string" } } }
+          ]
+        },
+        "deploy": {
+          "oneOf": [
+            { "const": "none" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["target", "paths"],
+              "properties": { "target": { "type": "string" }, "paths": { "type": "array", "items": { "type": "string" } } }
+            }
+          ]
+        }
+      }
+    },
+    "floors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_checks", "minimum_thresholds", "protected_paths"],
+      "properties": {
+        "required_checks": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "minimum_thresholds": { "type": "object", "additionalProperties": { "type": "number" } },
+        "protected_paths": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    }
+  }
+}

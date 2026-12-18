@@ -1,0 +1,122 @@
+# The seven zones of the agentic software factory. Names, scope, key controls and threats quote the spine post,
+# "The 7 Zones of Securing the Agentic Software Factory" (20 Nov 2026). Analogs come from the same post, the
+# receipt post and FACTORY's factory map.
+zones:
+  - id: 1
+    key: engineering
+    name: Engineering
+    scope: "Where work comes from: customer conversations, email, Slack, production signals. Turning intent into a spec with unambiguous acceptance criteria. Everything that enters before it can drive work: issues, docs, URLs, dependencies."
+    key_controls:
+      - The engineer owns capturing customer intent, and AI can help draft it.
+      - Intent gets recorded as an artifact.
+      - A human signs the spec.
+      - Criteria are described in markdown and traced to tests.
+      - The agent can propose spec changes but can't loosen its own guardrails.
+      - Untrusted text never starts work.
+      - Suspect input gets quarantined.
+      - Inputs carry provenance.
+    threats:
+      - Intent lost in translation between customer and engineer
+      - Criteria too vague to check
+      - Spec tampering
+      - Prompt injection
+      - Data poisoning
+    analog: "A signed drawing: one small drawing per change, signed before that part is built."
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#1-engineering-signed-spec
+      - PaulDuvall/factory/docs/factory-map.md@80df81396252cb65f92acc922827a9aea63b5a96#the-controls
+  - id: 2
+    key: head-of-the-line
+    name: Head of the line
+    scope: Where and how the agent writes code.
+    key_controls:
+      - The team defines the sandbox, not each developer.
+      - Cloud-based, egress allow-listed.
+      - No keys, no authority, no write access to specs, the factory, or main.
+    threats:
+      - Excessive agency
+      - Exfiltration after an injection
+    analog: "A robot cell: it builds the part and never releases it."
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#2-head-of-the-line-sandboxed-agent
+      - PaulDuvall/factory/docs/factory-map.md@80df81396252cb65f92acc922827a9aea63b5a96#the-controls
+  - id: 3
+    key: stations
+    name: Stations
+    scope: All verification, from seconds in hooks to minutes in CI.
+    key_controls:
+      - "Keep: SCA, secret scanning, SAST, build, tests, DAST."
+      - "Add: AST hooks with agent fixes, an independent validator against acceptance criteria, mutation and property testing, agent reviewers."
+      - The validator and agent reviewers can never pass on their own, only fail.
+      - Dependencies come only from an approved stockroom (an allow-listed artifact repo).
+    threats:
+      - Hollow tests
+      - The agent grading its own work
+      - Supply chain attacks
+      - Slopsquatting
+    analog: "A station that builds quality in (jidoka) and can stop the line when it finds a defect (andon)."
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#checks-you-already-need
+  - id: 4
+    key: traceability
+    name: Traceability
+    scope: The evidence the checks produce.
+    key_controls:
+      - Checks the agent can't touch sign a receipt covering intent, inputs, results, and the artifact digest.
+      - Mutation score counts as evidence; coverage doesn't.
+    threats:
+      - Unverifiable claims
+      - Tampered evidence
+    analog: "A traveler: the document that moves with a part through every station, recording what each one inspected."
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#4-traceability-the-receipt
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-receipt-is
+  - id: 5
+    key: shipping-dock
+    name: Shipping dock
+    scope: What reaches production, and who holds the credentials.
+    key_controls:
+      - Admission verifies the receipt before anything runs.
+      - The deploy step holds no signing key.
+      - The pipeline holds the keys, and no agent or human has standing production access.
+      - A human approves only where policy says so, such as irreversible actions.
+    threats:
+      - Excessive agency
+      - Agent-to-agent escalation
+    analog: "Receiving reads the certificate of conformance before a part goes into stock."
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#5-shipping-dock-production-admission
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#3-the-ideal-state-and-one-real-receipt
+  - id: 6
+    key: field-service
+    name: Field service
+    scope: What happens after release, and how it comes back as work.
+    key_controls:
+      - Telemetry is redacted and read-only.
+      - The agent diagnoses inside the sandbox.
+      - Findings return through a defined schema into Engineering, and pass Plant security again.
+      - Every failure gets a new check or a tighter spec, never another reviewer.
+    threats:
+      - Sensitive data in logs
+      - Agent-written issues turning into injections when re-read
+    analog: "An andon pull: a defect in the field stops the line, and the team fixes it at its source."
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#6-field-service-telemetry-feedback
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#6-sign-once-deploy-continuously
+  - id: 7
+    key: plant-security
+    name: Plant security
+    scope: Changes to production, the pipeline, or specs that bypass the factory pipeline.
+    key_controls:
+      - Detection runs in a separate security account the pipeline can't touch.
+      - Pipeline and spec changes go through the factory pipeline, and loosening a check goes to a human.
+    threats:
+      - Pipeline tampering
+      - Stolen deploy credentials
+      - Out-of-band production changes
+      - Spec tampering
+    analog: "The walls of the plant: what the agent cannot reach, watched from outside the line."
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#7-plant-security-watching-the-pipeline
+      - PaulDuvall/factory/docs/factory-map.md@80df81396252cb65f92acc922827a9aea63b5a96#how-to-read-it

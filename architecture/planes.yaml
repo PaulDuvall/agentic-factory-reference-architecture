@@ -1,0 +1,23 @@
+# The four planes: who owns and runs a slot. From FACTORY decision 0011, points 4 to 7.
+planes:
+  - id: policy
+    name: Policy
+    holds: "What the factory requires: check code and tool pins, floors, the receipt schema, producer settings and approval tiers. People sign it once, upstream."
+    sources:
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#what-a-human-does-owner-decision-2026-11-05
+  - id: execution
+    name: Execution
+    holds: "Where the agent works: a producer that runs the agent in the factory's sandbox with model access only, takes its instruction only from a signed task file, and limits edits to the manifest's edit scope."
+    sources:
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+  - id: verification
+    name: Verification
+    holds: "The pipeline the tenant calls, pinned by SHA, on every push to main and to candidate branches. It runs the checks against the tenant's commit."
+    sources:
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+  - id: admission
+    name: Admission
+    holds: "Who gets credentials and what deploys: every deploy and model role trusts only the factory's workflows, and the receipt is verified before any deploy."
+    sources:
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes

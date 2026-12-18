@@ -1,0 +1,107 @@
+# Who holds which keys, generalized from FACTORY's README table of the same name. Each principal lists what it
+# can and cannot do in any implementation, and the slots that enforce it.
+principals:
+  - id: agent
+    name: Agent
+    can:
+      - Write code, tests and docs inside its sandbox.
+      - Propose spec, pipeline and dependency changes for an approver to sign.
+      - Read the signed specs and acceptance criteria.
+    cannot:
+      - Sign commits, receipts or approvals.
+      - Write the spec store, a protected path or the pipeline definition.
+      - Deploy, or hold cloud or production credentials.
+      - Move the trunk, or count as a person's approval.
+      - Loosen its own guardrails.
+    slots: [z2-agent-sandbox, z2-credential-boundary, z3-signature-verification, z3-scope, z4-signer-isolation]
+    sources:
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#2-head-of-the-line-sandboxed-agent
+      - PaulDuvall/factory/docs/decisions/0010-approval-policy.md@80df81396252cb65f92acc922827a9aea63b5a96#1-the-recommendation-start-strict-then-loosen-with-evidence
+  - id: approver
+    name: Approver
+    can:
+      - Sign specs, task cards, protected paths and irreversible changes with a hardware key and a touch.
+      - Approve the factory itself, once, upstream.
+      - Use break-glass, with an alarm on every use.
+    cannot:
+      - Deploy outside the pipeline without raising an alarm.
+      - Approve a change for more than one commit.
+    slots: [z1-signed-spec-store, z1-approver-hardware-key, z3-destructive-change, z5-release-approval-tiers, z7-break-glass]
+    sources:
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#what-a-human-does-owner-decision-2026-11-05
+      - PaulDuvall/factory/docs/decisions/0010-approval-policy.md@80df81396252cb65f92acc922827a9aea63b5a96#1-the-recommendation-start-strict-then-loosen-with-evidence
+  - id: deploy-role
+    name: Deploy role
+    can:
+      - Plan and apply the tenant's infrastructure from one named environment.
+      - Hold short-lived federated credentials issued to the factory's workflow.
+    cannot:
+      - Be assumed from any other workflow, ref or environment.
+      - Hold a signing key.
+    slots: [z5-deploy-identity, z5-admission-verifier]
+    sources:
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#5-shipping-dock-production-admission
+  - id: producer
+    name: Producer
+    can:
+      - Start the agent from a signed task file on the trunk at one commit.
+      - Assume an invoke-only model role for one hour.
+      - Return a patch and a transcript.
+    cannot:
+      - Push, commit or sign.
+      - Reach the network beyond its egress allowlist.
+      - Hold deploy or cloud credentials other than model access.
+    slots: [z2-signed-task-producer, z2-egress-allowlist, z2-credential-boundary]
+    sources:
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#runner-producer-phase-d
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+  - id: untrusted-input-reader
+    name: Untrusted-input reader
+    can:
+      - Read untrusted text such as issues and comments.
+      - Invoke a model and return one value from a fixed schema.
+    cannot:
+      - Write to the repository or post free text.
+      - Run a shell, or reach the network beyond an allowlist.
+      - Start work; only a signed spec change does.
+    slots: [z1-untrusted-input-quarantine, z6-findings-schema]
+    sources:
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: probe
+    name: Probe
+    can:
+      - Read production state with read-only access.
+    cannot:
+      - Write anything, which an organization guardrail denies.
+    slots: [z6-redacted-telemetry, z7-org-guardrails]
+    sources:
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
+      - PaulDuvall/factory/scenarios/scenarios.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: break-glass
+    name: Break-glass
+    can:
+      - Write to production, with an alarm on every call.
+    cannot:
+      - Be assumed by anyone but its own user, and by that user only with a one-time code from a hardware key.
+      - Act without an alert reaching a person.
+    slots: [z7-break-glass]
+    sources:
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
+      - PaulDuvall/factory/docs/decisions/0007-break-glass-mfa.md@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: security-monitor
+    name: Security monitor
+    can:
+      - Watch production, the pipeline and specs for changes that bypass the factory pipeline, from a separate security account.
+      - Raise an alert for a person to review.
+    cannot:
+      - Be reached or changed by the application pipeline.
+      - Change production itself, or it becomes a second principal.
+    slots: [z7-security-account, z7-drift-detection]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#7-plant-security-watching-the-pipeline
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96

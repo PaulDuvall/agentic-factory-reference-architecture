@@ -1,0 +1,2016 @@
+# Slots: the components a secure agentic software factory needs. Each slot is tool-agnostic: it names the
+# invariants an implementation must hold, the evidence it emits, and where the sources argue for it.
+# IDs may change while package.json is 0.x. From 1.0.0, removing or renaming an ID needs a major version.
+slots:
+  # Zone 1: Engineering
+  - id: z1-signed-spec-store
+    name: Signed spec store
+    zone: 1
+    plane: policy
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Holds the specs that record customer intent, and accepts a change to them only when an approver has signed it.
+    invariants:
+      - The spec store shall accept a change to a spec only in a commit an approver signed with a hardware key.
+      - WHEN a change to a spec lacks an approver's signature, the signature verification station shall fail the change.
+      - The agent shall have read access to the spec store and no write access.
+    inputs:
+      - Draft specs or proposed spec changes, from an engineer or the agent.
+      - The approver list.
+    outputs:
+      - Signed specs, each requirement with a stable ID.
+    evidence: Each requirement ID with its spec file digest, its approving commit and the signature flags, recorded on the receipt's intent claim.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent, Producer, Deploy role]
+    threats: [Spec tampering, Intent lost in translation between customer and engineer]
+    proving_scenarios: [B4, B24]
+    on_ramp:
+      start: Keep specs in the repository and require an approver's signed commit to change them.
+      target: Every spec change is signed with a hardware key and touch, and the pipeline fails any unsigned change.
+    practices: [P02]
+    example_tools: [GitHub Spec Kit, Kiro, Tessl]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#1-engineering-signed-spec
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#signed-intent-checked-delivery-owner-decision-2026-11-16
+      - PaulDuvall/factory/specs/SPEC-014-export-latency.md@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/approvers.txt@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z1-acceptance-criteria
+    name: Acceptance criteria
+    zone: 1
+    plane: policy
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: States each requirement as a criterion a check can decide, so the trace station can link code and tests to it.
+    invariants:
+      - Each requirement shall carry an ID that matches the tenant's requirement ID pattern.
+      - Each requirement shall state a criterion that an automated test can pass or fail.
+      - The acceptance criteria shall change only through the signed spec store.
+    inputs:
+      - Customer intent captured by an engineer.
+    outputs:
+      - Requirements in a fixed, machine-readable form, each with an ID.
+    evidence: The requirement IDs a change traces to, recorded on the receipt's intent claim.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent]
+    threats: [Criteria too vague to check, Intent lost in translation between customer and engineer]
+    proving_scenarios: [B15, B16]
+    on_ramp:
+      start: Write each requirement as one row with an ID and a testable criterion.
+      target: Every requirement maps to at least one test, and every exported capability maps to a requirement.
+    practices: [P03, P04]
+    example_tools: [Cucumber]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#1-engineering-signed-spec
+      - PaulDuvall/factory/specs/SPEC-014-export-latency.md@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#tenant-contract
+  - id: z1-approver-hardware-key
+    name: Approver hardware key
+    zone: 1
+    plane: policy
+    types: [delivery-line, factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Binds each approval to a person holding a hardware key, so the agent cannot produce an approval.
+    invariants:
+      - Each approver signature shall come from a hardware-backed key listed in the approver list.
+      - The signature verification station shall reject a signature made without a touch on the key.
+      - The agent's environment shall hold no approver key.
+    inputs:
+      - The approver list, itself a protected path.
+    outputs:
+      - Signed commits and signed approvals.
+    evidence: The signature flags on each approving commit, such as touch, recorded on the intent claim.
+    trust_boundary:
+      may_change: [Approver, by signed commit to the approver list]
+      never: [Agent, Producer, Deploy role]
+    threats: [Spec tampering, Pipeline tampering]
+    proving_scenarios: [B4, B18]
+    on_ramp:
+      start: Require signed commits from a named list of approvers.
+      target: Approvals need a hardware key with a touch, and the list of keys is itself a protected path.
+    practices: [P02, P49]
+    example_tools: [YubiKey]
+    sources:
+      - PaulDuvall/factory/docs/decisions/0003-approver-key.md@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#guardrails-the-agent-cant-loosen
+  - id: z1-customer-confirmed-criteria
+    name: Customer-confirmed criteria
+    zone: 1
+    plane: policy
+    types: [delivery-line]
+    level: SHOULD
+    profiles: [full]
+    purpose: Records that the customer confirmed the executable acceptance criteria before any code for the change exists.
+    invariants:
+      - WHEN a requirement is approved, the spec store shall record the customer's confirmation of its acceptance criteria.
+      - The confirmation shall precede the first commit that traces to the requirement.
+    inputs:
+      - Acceptance criteria drafted by an engineer.
+      - The customer's confirmation.
+    outputs:
+      - A confirmation record tied to the requirement ID.
+    evidence: The confirmation record's reference, carried on the intent claim.
+    trust_boundary:
+      may_change: [Approver, Customer]
+      never: [Agent]
+    threats: [Intent lost in translation between customer and engineer, Criteria too vague to check]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks this practice not shown; specs are approver-signed and no customer confirmation is recorded.
+    on_ramp:
+      start: Review the acceptance criteria with the customer and note who confirmed them.
+      target: The confirmation is recorded with the requirement, and the pipeline refuses code for an unconfirmed requirement.
+    practices: [P47]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#wrapping-up
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#1-engineering-signed-spec
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z1-task-card
+    name: Signed task card
+    zone: 1
+    plane: policy
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Gives the agent one bounded instruction that cites approved requirements and names the paths the delivery may change.
+    invariants:
+      - Each task card shall cite only requirement IDs defined in a signed spec at its base commit.
+      - Each task card shall list the paths the delivery may produce, and none of them shall be a spec, a task card or a protected path.
+      - The agent shall start work only from a task card on the trunk at one commit.
+    inputs:
+      - Approved requirement IDs.
+      - The edit scope from the tenant manifest.
+    outputs:
+      - A task card with its ID, requirements, produced paths and budget.
+    evidence: The task ID, the task card's digest and its base commit, recorded on the receipt's task claim.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent]
+    threats: [Excessive agency, Spec tampering]
+    proving_scenarios: [B24]
+    on_ramp:
+      start: Write each task as a file that names its requirements and the paths it may change.
+      target: Task cards are protected paths, and the task and scope stations fail any delivery that departs from its card.
+    practices: [P02, P24]
+    example_tools: []
+    sources:
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#task-file
+      - PaulDuvall/factory/tasks/TASK-T4-DUP-COLUMNS.task.md@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+  - id: z1-untrusted-input-quarantine
+    name: Untrusted-input quarantine
+    zone: 1
+    plane: execution
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Keeps issues, comments, documents and URLs from starting work or reaching a privileged step.
+    invariants:
+      - Untrusted text shall never start work; only a signed spec or task change shall.
+      - A reader of untrusted text shall return only values from a fixed schema, and shall hold no write access and no free-text output.
+      - The reader shall reach no network host outside its allowlist.
+    inputs:
+      - Issues, comments, documents and other text from outside the factory.
+    outputs:
+      - One schema-valid value per input, such as a label.
+    evidence: None on the receipt; the boundary is proved by scenario.
+    trust_boundary:
+      may_change: [Approver, by signed change to the reader's workflow and schema]
+      never: [Agent, Issue author]
+    threats: [Prompt injection, Data poisoning, Exfiltration after an injection]
+    proving_scenarios: [B9]
+    on_ramp:
+      start: Stop any workflow that feeds issue or comment text into an agent with write access.
+      target: Untrusted text reaches only a reader that returns schema values, and work starts only from a signed change.
+    practices: [P15, P46]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#1-engineering-signed-spec
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#principles
+      - PaulDuvall/factory/.github/workflows/issue-triage.yml@80df81396252cb65f92acc922827a9aea63b5a96
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#skipping-the-pipeline
+  - id: z1-input-provenance
+    name: Input provenance
+    zone: 1
+    plane: verification
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Verifies the origin and integrity of material the agent retrieves or the specs draw on, before it is used.
+    invariants:
+      - Each source of record the specs draw on shall carry a digest, and a change to it shall need an approver's signature.
+      - WHEN a source of record changes without a signature, the signature verification station shall fail the change.
+    inputs:
+      - Sources of record, such as exported documents.
+      - Their recorded digests.
+    outputs:
+      - A pass or fail per source.
+    evidence: The source digests the signed specs cite.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent]
+    threats: [Data poisoning, Spec tampering]
+    proving_scenarios: [B17]
+    on_ramp:
+      start: Record a digest for each document the specs draw on.
+      target: Every retrieved input carries provenance, and an unsigned change to one fails the pipeline.
+    practices: [P16]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#1-engineering-signed-spec
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/specs/source-of-record/slides.txt@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z1-tenant-manifest
+    name: Tenant manifest
+    zone: 1
+    plane: policy
+    types: [tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Declares, in one protected file, how the factory reads a tenant's specs and runs its checks, build and deploy.
+    invariants:
+      - The manifest shall name the spec directory, requirement ID pattern, trace adapter, edit scope, protected paths, check commands, thresholds, build and deploy.
+      - The manifest shall be a protected path.
+      - The manifest may tighten a floor and shall never weaken one.
+    inputs:
+      - The factory's floors.
+    outputs:
+      - A manifest that validates against the tenant-contract schema.
+    evidence: The manifest's digest, inside the factory fingerprint on the receipt.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent, Producer]
+    threats: [Spec tampering, Pipeline tampering]
+    proving_scenarios:
+      not_demonstrated: FACTORY's manifest check has no B scenario; SPEC-001-R239 and R240 define it.
+    on_ramp:
+      start: Write the manifest with the deploy field set to none.
+      target: The manifest is protected, validated on every push and cannot set a threshold below a floor.
+    practices: []
+    example_tools: []
+    sources:
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#tenant-contract
+      - PaulDuvall/factory/tenant.json@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory-tenant-export/tenant.json@40fbd97fdd18c233cd74f8f1013909ed47dca255
+  - id: z1-factory-pin
+    name: Factory pin
+    zone: 1
+    plane: policy
+    types: [tenant-contract, factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Pins the tenant to one factory release by commit SHA, so the checks of record come from code the tenant cannot edit.
+    invariants:
+      - The tenant shall call the factory's reusable workflows by full commit SHA.
+      - The pin shall be a protected path.
+      - WHEN the factory publishes a release, the tenant shall run it against its own trunk before adopting it.
+    inputs:
+      - A factory release and its commit SHA.
+    outputs:
+      - The tenant's caller workflow, pinned to that SHA.
+    evidence: The factory release and commit, recorded on the receipt's factory claim.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent, Producer]
+    threats: [Pipeline tampering]
+    proving_scenarios:
+      not_demonstrated: No FACTORY scenario changes a tenant's pin.
+    on_ramp:
+      start: Call the factory's verification workflow by a commit SHA.
+      target: The pin and its caller workflows are protected paths, and adopting a release needs a signed change.
+    practices: [P28]
+    example_tools: []
+    sources:
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#repositories
+      - PaulDuvall/factory/docs/releases/v0.1.0.md@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory-tenant-export/.github/workflows/factory.yml@40fbd97fdd18c233cd74f8f1013909ed47dca255
+  # Zone 2: Head of the line
+  - id: z2-agent-sandbox
+    name: Agent sandbox
+    zone: 2
+    plane: execution
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Runs the agent in an environment the team defines, with read-only specs and no route to the trunk, the factory or production.
+    invariants:
+      - The team, not each developer, shall define the sandbox's settings, and the agent shall not change them.
+      - The sandbox shall give the agent read-only access to specs and acceptance criteria.
+      - The agent shall have no write access to specs, the factory or the trunk from inside the sandbox.
+    inputs:
+      - A signed task card.
+      - The team's sandbox settings.
+    outputs:
+      - A patch and a transcript.
+    evidence: The settings the run used, by digest, inside the factory fingerprint.
+    trust_boundary:
+      may_change: [Approver, by signed change to the sandbox settings]
+      never: [Agent]
+    threats: [Excessive agency, Exfiltration after an injection]
+    proving_scenarios:
+      not_demonstrated: No FACTORY scenario tests the agent's sandbox settings; B9 tests the reader of untrusted text and B11 the organization deny.
+    on_ramp:
+      start: Run the agent in a cloud sandbox with team-managed settings.
+      target: The sandbox starts from one signed task at one commit and returns only a patch.
+    practices: [P24]
+    example_tools: [sandbox-runtime]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#2-head-of-the-line-sandboxed-agent
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#runner-producer-phase-d
+      - PaulDuvall/factory/.claude/settings.json@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z2-egress-allowlist
+    name: Egress allowlist
+    zone: 2
+    plane: execution
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Limits every network call the agent and its tools make to a list of hosts the team approved.
+    invariants:
+      - The sandbox shall refuse any outbound connection to a host not on the egress allowlist.
+      - The egress allowlist shall be a protected path.
+    inputs:
+      - The egress allowlist.
+    outputs:
+      - Allowed or blocked connections.
+    evidence: None on the receipt; the boundary is proved by scenario.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent]
+    threats: [Exfiltration after an injection, Prompt injection]
+    proving_scenarios: [B9]
+    on_ramp:
+      start: Block all egress from the agent's runner except the model endpoint and the package registry.
+      target: One signed allowlist drives the egress rules of every runner that reads untrusted text or runs the agent.
+    practices: [P15]
+    example_tools: [Harden-Runner, sandbox-runtime]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#2-head-of-the-line-sandboxed-agent
+      - PaulDuvall/factory/.github/egress/allowlist.json@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/.github/egress/producer-allowlist.json@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z2-credential-boundary
+    name: Credential boundary
+    zone: 2
+    plane: admission
+    types: [delivery-line]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Keeps every production, signing and deploy credential out of the agent's reach.
+    invariants:
+      - The agent shall hold no production, deploy or signing credential and no long-lived credential.
+      - The only cloud credential in the agent's environment shall be short-lived model access.
+      - WHEN a principal other than the deploy role writes to the deploy target, an organization guardrail shall deny it.
+    inputs:
+      - The role trust policies.
+    outputs:
+      - Denied writes from any principal but the deploy role.
+    evidence: None on the receipt; the boundary is proved by scenario.
+    trust_boundary:
+      may_change: [Approver, by signed change to role trust policies]
+      never: [Agent]
+    threats: [Excessive agency]
+    proving_scenarios: [B11]
+    on_ramp:
+      start: Remove every cloud and deploy credential from the agent's environment.
+      target: An explicit organization deny stops any non-deploy principal from writing the deploy target.
+    practices: [P24]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#2-head-of-the-line-sandboxed-agent
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#wrapping-up
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
+      - PaulDuvall/factory/infra/org/main.tf@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z2-signed-task-producer
+    name: Signed-task producer
+    zone: 2
+    plane: execution
+    types: [delivery-line, factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Starts the agent headless from one signed task card, with fixed flags, and returns a patch the checks judge.
+    invariants:
+      - The producer shall start only from a task card on the trunk, and only on a trusted trigger.
+      - The producer shall hold model access only, for one session, and shall not push, commit or sign.
+      - The producer shall limit edits to the task card's produced paths.
+    inputs:
+      - A task ID.
+      - The task card at one trunk commit.
+    outputs:
+      - A patch and its digest.
+      - A transcript.
+    evidence: The producer run and attempt, and the task digest, on the receipt's task and author claims.
+    trust_boundary:
+      may_change: [Approver, by signed change to the producer workflow]
+      never: [Agent, Issue author]
+    threats: [Excessive agency, Prompt injection]
+    proving_scenarios: [B24]
+    on_ramp:
+      start: Run the agent from a task file and review its patch.
+      target: A reusable producer workflow, pinned by SHA, runs the agent and passes only the patch to the checks.
+    practices: [P24]
+    example_tools: []
+    sources:
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#runner-producer-phase-d
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+      - PaulDuvall/factory/.github/workflows/producer.yml@80df81396252cb65f92acc922827a9aea63b5a96
+  # Zone 3: Stations
+  - id: z3-check-runner
+    name: Check runner
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Runs every check of record on every push, in a fixed order, from code the change under test cannot edit.
+    invariants:
+      - The check runner shall run the checks of record from the factory's pinned code, not from the commit it judges.
+      - The check runner shall run every required check on every push to the trunk and to candidate branches.
+      - WHEN a trigger or a check cannot run, the check runner shall fail closed.
+      - Each failing check shall print one line that names the check and the failing identifier.
+    inputs:
+      - The candidate commit.
+      - The tenant manifest and the floors.
+    outputs:
+      - A pass or fail per check, in order.
+    evidence: The name, version and result of each check, recorded on the receipt's results claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent, Producer]
+    threats: [The agent grading its own work, Hollow tests]
+    proving_scenarios: [B18]
+    on_ramp:
+      start: Run the checks you already have on every push, and fail the pipeline on the first failure.
+      target: A reusable workflow, pinned by SHA in a repository the tenant cannot write, runs every check of record.
+    practices: [P01]
+    example_tools: [Tekton]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+      - PaulDuvall/factory/.github/workflows/verify.yml@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#checks
+  - id: z3-agent-hooks
+    name: Agent hooks
+    zone: 3
+    plane: execution
+    types: [delivery-line, tenant-contract]
+    level: SHOULD
+    profiles: [full]
+    purpose: Gives the agent check results in seconds while it writes, so it fixes problems before the pipeline sees them.
+    invariants:
+      - A hook shall give feedback only, and the check runner's results shall decide.
+      - The agent shall not turn off or edit a hook.
+    inputs:
+      - Each file the agent writes.
+    outputs:
+      - Findings the agent fixes in its session.
+    evidence: None; hook results are not evidence.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent]
+    threats: [Hollow tests]
+    proving_scenarios:
+      not_demonstrated: FACTORY's hook has no B scenario of its own; B1 shows the lint check of record that the hook mirrors.
+    on_ramp:
+      start: Add one hook that scans for secrets as the agent writes.
+      target: Hooks run lint, type and secret checks in seconds, and none counts as a check of record.
+    practices: [P06, P11]
+    example_tools: [gitleaks, ESLint]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#where-to-start
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#check-rules
+      - PaulDuvall/factory/.claude/hooks/hook.mjs@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-secrets
+    name: Secret scanning
+    zone: 3
+    plane: verification
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Fails any change that puts a secret in the working tree.
+    invariants:
+      - WHEN a secret is found in the working tree, the secret scanning station shall fail the change.
+      - WHEN a secret is found, the owner of the secret shall rotate it.
+    inputs:
+      - The working tree at the candidate commit.
+    outputs:
+      - Pass, or the rule that matched.
+    evidence: The station's name, version and result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the scanner's configuration]
+      never: [Agent]
+    threats: [Exfiltration after an injection, Supply chain attacks]
+    proving_scenarios: [B5]
+    on_ramp:
+      start: Scan for secrets in the pipeline and before each commit.
+      target: Secret scanning runs in seconds as a hook and as a check of record, and its configuration is protected.
+    practices: [P06]
+    example_tools: [gitleaks, TruffleHog]
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#code
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#4-the-on-ramp
+      - PaulDuvall/factory/.gitleaks.toml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-lint-typecheck
+    name: Lint and type check
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Fails code with lint errors or type errors, including tests that assert nothing.
+    invariants:
+      - WHEN the linter reports an error, including a test with no assertion, the station shall fail the change.
+      - WHEN the type checker reports an error, the station shall fail the change.
+      - The lint and type configuration shall be a protected path.
+    inputs:
+      - Source and test files.
+    outputs:
+      - Pass, or the first rule or type error.
+    evidence: The station's name, version and result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent]
+    threats: [Hollow tests]
+    proving_scenarios: [B1]
+    on_ramp:
+      start: Set a lint baseline and fail any deviation from it.
+      target: Lint and type checks run as hooks in seconds and again as checks of record.
+    practices: [P11]
+    example_tools: [ESLint]
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#code
+      - PaulDuvall/factory/eslint.config.js@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#checks
+  - id: z3-build
+    name: Build once
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Builds the artifact once from the locked dependencies and records its digest, so every later step uses the same bytes.
+    invariants:
+      - The build shall install dependencies only from the lockfile.
+      - The build shall record the artifact's SHA-256 digest.
+      - Every later station and the deploy shall use the artifact with that digest.
+    inputs:
+      - Source at the candidate commit.
+      - The lockfile.
+    outputs:
+      - One artifact and its digest.
+    evidence: The artifact digest on the receipt's artifact claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the build definition]
+      never: [Agent]
+    threats: [Supply chain attacks, Tampered evidence]
+    proving_scenarios:
+      not_demonstrated: No FACTORY scenario breaks the build; B10 shows the deploy refusing an artifact that lacks an attestation.
+    on_ramp:
+      start: Build in the pipeline, not on a laptop, and record the digest.
+      target: The same digest travels from build through attestation to deploy.
+    practices: []
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-receipt-is
+      - PaulDuvall/factory/.github/workflows/pipeline.yml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-acceptance-tests
+    name: Acceptance tests
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Runs behavioral tests that check the acceptance criteria, each titled with the requirement ID it verifies.
+    invariants:
+      - Each acceptance criterion shall have at least one automated test whose title names its requirement ID.
+      - WHEN any test fails, the test station shall fail the change.
+    inputs:
+      - The test suite.
+      - The built code.
+    outputs:
+      - A pass or fail per test.
+    evidence: The station's name, version and result on the results claim.
+    trust_boundary:
+      may_change: ["Approver", "Agent, only in a task whose signed change adds or amends the requirement"]
+      never: ["Agent, in the change the test judges"]
+    threats: [Hollow tests, The agent grading its own work]
+    proving_scenarios: [B15]
+    on_ramp:
+      start: Write one behavioral test per acceptance criterion and run it on every push.
+      target: Every criterion has a test the trace station can find, and a change cannot amend the test it is judged by.
+    practices: [P04]
+    example_tools: [Cucumber]
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#code
+      - PaulDuvall/factory/test/export.acceptance.test.ts@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#signed-intent-checked-delivery-owner-decision-2026-11-16
+  - id: z3-trace
+    name: Trace
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Links each change, test and exported capability to a signed requirement, in both directions.
+    invariants:
+      - WHEN a code or test commit names no requirement, the trace station shall fail the change.
+      - WHEN a requirement has no test, the trace station shall fail the change.
+      - WHEN an exported capability names no requirement, the trace station shall fail the change.
+    inputs:
+      - Commit trailers or test titles, per the manifest's trace adapter.
+      - The signed specs.
+    outputs:
+      - Pass, or the commit, requirement or export that broke the trace.
+    evidence: The requirement IDs the change traces to, on the intent claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent]
+    threats: [Intent lost in translation between customer and engineer, Hollow tests]
+    proving_scenarios: [B3, B15, B16]
+    on_ramp:
+      start: Require a requirement ID on every commit that changes code or tests.
+      target: The trace station checks spec to test and code to spec on every push.
+    practices: [P03, P04, P05]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#tests-the-agent-cant-fake
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#check-rules
+      - PaulDuvall/factory/scripts/checks.ts@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-sast
+    name: Static application security testing
+    zone: 3
+    plane: verification
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Scans source code for security flaws by pattern, without running it.
+    invariants:
+      - WHEN the scanner reports a finding at or above the set severity, the station shall fail the change.
+      - The scanner's rules and ignore files shall be protected paths.
+    inputs:
+      - Source code at the candidate commit.
+    outputs:
+      - Pass, or the rule that matched.
+    evidence: The station's name, version and result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent]
+    threats: [Hollow tests, Supply chain attacks]
+    proving_scenarios: [B12]
+    on_ramp:
+      start: Run a pattern scanner on every push and fail on high findings.
+      target: The scanner fails on any finding above the set severity, and agent reviewers cover the logic flaws it misses.
+    practices: [P07]
+    example_tools: [Semgrep, CodeQL]
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#code
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks
+      - PaulDuvall/factory/.semgrepignore@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-sca
+    name: Software composition analysis with expiring waivers
+    zone: 3
+    plane: verification
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Fails any locked dependency with a known vulnerability, unless a signed waiver with an owner and an expiry covers it.
+    invariants:
+      - WHEN a locked dependency has a known vulnerability, the station shall fail the change unless an unexpired waiver covers it.
+      - Each waiver shall name who granted it, the reason and an expiry date, and shall live in a protected path.
+      - WHEN a waiver expires, the station shall fail again.
+    inputs:
+      - Every lockfile.
+      - The waiver file.
+    outputs:
+      - Pass, or the advisory ID.
+    evidence: The station's name, version and result on the results claim, and each waiver in force.
+    trust_boundary:
+      may_change: [Approver, by signed change to the waiver file]
+      never: [Agent]
+    threats: [Supply chain attacks]
+    proving_scenarios: [B13]
+    on_ramp:
+      start: Run composition analysis on every lockfile, and add a waiver file with expiry dates.
+      target: Every waiver is signed, expires on its own, and is recorded on the receipt.
+    practices: [P08, P48]
+    example_tools: [OSV-Scanner, Trivy, Snyk]
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#dependencies
+      - PaulDuvall/factory/specs/sca-exceptions.toml@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/specs/sca-exceptions.md@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-iac
+    name: Infrastructure as code scanning
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Fails infrastructure templates that are malformed or misconfigured, such as unencrypted storage or a public bucket.
+    invariants:
+      - WHEN an infrastructure template fails formatting, validation or a misconfiguration rule, the station shall fail the change.
+      - The rule configuration shall be a protected path.
+    inputs:
+      - Infrastructure templates named by the manifest.
+    outputs:
+      - Pass, or the first failing rule.
+    evidence: The station's name, version and result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent]
+    threats: [Supply chain attacks]
+    proving_scenarios:
+      not_demonstrated: FACTORY runs an infrastructure check on every push, but no B scenario feeds it a misconfiguration.
+    on_ramp:
+      start: Validate and lint each template on every push.
+      target: A misconfiguration scanner fails any template that breaks a rule the team signed.
+    practices: []
+    example_tools: [Checkov, cfn-guard, tflint]
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#infrastructure-and-pipeline
+      - PaulDuvall/factory/.tflint.hcl@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#checks
+  - id: z3-destructive-change
+    name: Destructive change
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Inspects infrastructure plans and database migrations before they run, and stops any that delete or replace stateful resources without approval.
+    invariants:
+      - WHEN a plan or migration deletes or replaces a stateful resource, or drops a table or column, the station shall fail it unless an approver signed the commit.
+      - The station shall run before any change is applied to the target.
+      - An approved destructive change shall be recorded on the receipt.
+    inputs:
+      - The infrastructure plan or migration for the candidate commit.
+      - The approver signature on that commit, if any.
+    outputs:
+      - Pass, or the resource that would be destroyed.
+    evidence: The station's result and, where present, the approver's signed commit, on the results and approvals claims.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent]
+    threats: [Excessive agency]
+    proving_scenarios: [B14]
+    on_ramp:
+      start: Fail any plan that deletes a stateful resource, and do not rely on a delete guard the agent can remove.
+      target: Every destructive plan or migration needs an approver's signature, and the receipt records it.
+    practices: [P26]
+    example_tools: [Squawk, Atlas, Conftest]
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#infrastructure-and-pipeline
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#5-shipping-dock-production-admission
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#deploy-tiers-phase-c-owner-decision-2026-11-05
+  - id: z3-permission-diff
+    name: Permission diff
+    zone: 3
+    plane: verification
+    types: [delivery-line, factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Compares proposed access policies with a baseline and fails any change that grants new access.
+    invariants:
+      - WHEN a proposed access policy grants access the baseline does not, the station shall fail the change.
+      - The baseline shall change only by an approver's signed commit.
+    inputs:
+      - Proposed access policies.
+      - The approved baseline.
+    outputs:
+      - Pass, or the new access found.
+    evidence: The station's name, version and result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the baseline]
+      never: [Agent]
+    threats: [Excessive agency, Agent-to-agent escalation]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks this practice not shown; no policy analysis runs on access policy changes.
+    on_ramp:
+      start: Review every access policy change by hand against the last approved version.
+      target: An automated reasoning check proves each change grants no new access.
+    practices: [P37]
+    example_tools: [IAM Access Analyzer]
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#infrastructure-and-pipeline
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-workflow-hardening
+    name: Pipeline definition hardening
+    zone: 3
+    plane: verification
+    types: [delivery-line, factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Fails pipeline definitions that pin an action by tag, share a cache with a deploy job or carry a known workflow flaw.
+    invariants:
+      - WHEN a pipeline step uses an action not pinned by a full commit SHA, the station shall fail the change.
+      - WHEN a cache is shared between untrusted jobs and a deploy job, the station shall fail the change.
+      - WHEN the workflow linter reports any finding, the station shall fail the change.
+    inputs:
+      - Every pipeline definition in the repository.
+    outputs:
+      - Pass, or the first finding.
+    evidence: The station's name, version and result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent]
+    threats: [Pipeline tampering, Supply chain attacks]
+    proving_scenarios: [B8a, B8b]
+    on_ramp:
+      start: Pin every action by commit SHA and remove caches from deploy jobs.
+      target: A linter fails every pipeline definition finding on every push.
+    practices: [P27, P28]
+    example_tools: [zizmor]
+    sources:
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#skipping-the-pipeline
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#checks
+      - PaulDuvall/factory/.github/workflows/pipeline.yml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-dast
+    name: Dynamic application security testing
+    zone: 3
+    plane: verification
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Tests the running application from outside for security flaws before it reaches production.
+    invariants:
+      - WHEN the dynamic scan reports a finding at or above the set severity against a pre-production deployment, the station shall fail the change.
+    inputs:
+      - A deployed pre-production endpoint.
+    outputs:
+      - Pass, or the finding.
+    evidence: The station's name, version and result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the scan configuration]
+      never: [Agent]
+    threats: [Hollow tests]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks this practice not shown; no deployed endpoint is tested.
+    on_ramp:
+      start: Run a baseline dynamic scan against a test environment on every release candidate.
+      target: The dynamic scan blocks any candidate with a finding above the set severity.
+    practices: [P09]
+    example_tools: [ZAP, StackHawk]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-mutation
+    name: Mutation testing
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Injects faults into the code and fails the change when the tests do not catch enough of them.
+    invariants:
+      - WHEN the mutation score is below the threshold, the station shall fail the change.
+      - The threshold shall be no lower than the factory's floor.
+      - Coverage shall not count as evidence in place of the mutation score.
+    inputs:
+      - The code and its tests.
+      - The threshold from the manifest.
+    outputs:
+      - The mutation score and pass or fail.
+    evidence: The mutation score and threshold on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed change that raises the threshold]
+      never: [Agent]
+    threats: [Hollow tests, The agent grading its own work]
+    proving_scenarios: [B2]
+    on_ramp:
+      start: Run mutation testing in incremental mode on changed files.
+      target: The mutation check blocks every change below a floor of 95 that no tenant can lower.
+    practices: [P12, P14]
+    example_tools: [Stryker, PIT]
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#tests-the-agent-cant-fake
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#4-traceability-the-receipt
+      - PaulDuvall/factory/floors.json@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-ratchet
+    name: Threshold ratchet
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Fails any change that lowers a check threshold below its historical maximum, even in a signed change.
+    invariants:
+      - WHEN a threshold is lower than its historical maximum, the ratchet shall fail the change, signed or not.
+      - The historical maximum shall be kept outside the agent's write access.
+      - The ratchet shall run before the check whose threshold it guards.
+    inputs:
+      - The current threshold.
+      - The threshold history.
+    outputs:
+      - Pass, or the lowered threshold.
+    evidence: The station's result on the results claim.
+    trust_boundary:
+      may_change: [Approver, to raise a threshold only]
+      never: [Agent]
+    threats: [The agent grading its own work, Hollow tests]
+    proving_scenarios: [B7]
+    on_ramp:
+      start: Record each threshold's highest value and fail any lower value.
+      target: The ratchet covers every setting that can weaken a check, such as mutation scope.
+    practices: [P25]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#guardrails-the-agent-cant-loosen
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#checks
+  - id: z3-property-tests
+    name: Property tests
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: SHOULD
+    profiles: [full]
+    purpose: States a rule that holds for every input, and generates many inputs to try to break it.
+    invariants:
+      - WHEN a generated input breaks a stated property, the test station shall fail the change.
+      - Each property test shall name the requirement it verifies.
+    inputs:
+      - Property definitions tied to requirements.
+    outputs:
+      - Pass, or the smallest failing input.
+    evidence: The property test results on the results claim.
+    trust_boundary:
+      may_change: ["Approver", "Agent, only in a task whose signed change adds or amends the requirement"]
+      never: ["Agent, in the change the test judges"]
+    threats: [Hollow tests]
+    proving_scenarios:
+      not_demonstrated: FACTORY runs property tests but has no B scenario that breaks one.
+    on_ramp:
+      start: Add one property test for the riskiest function.
+      target: Each requirement with an input domain has a property test, and the receipt records the results.
+    practices: [P13]
+    example_tools: [fast-check, Hypothesis]
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#tests-the-agent-cant-fake
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-receipt-is
+      - PaulDuvall/factory/test/export.property.test.ts@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-test-integrity
+    name: Test integrity
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: SHOULD
+    profiles: [full]
+    purpose: Compares the tests with the trunk and fails a change that skips, focuses, deletes or weakens them.
+    invariants:
+      - WHEN a change skips, focuses or deletes a test, rewrites a snapshot or lowers the test count, the station shall fail it.
+      - WHEN a change turns off a lint rule in configuration, the station shall fail it.
+    inputs:
+      - The tests at the candidate commit and at the trunk.
+    outputs:
+      - Pass, or the test that changed.
+    evidence: The station's result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent]
+    threats: [Hollow tests, The agent grading its own work]
+    proving_scenarios:
+      not_demonstrated: FACTORY has no integrity check that compares tests with the trunk.
+    on_ramp:
+      start: Fail any change that adds a focused or skipped test.
+      target: The station compares every test file with the trunk and fails any weakening.
+    practices: []
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#tests-the-agent-cant-fake
+  - id: z3-independent-tests
+    name: Independent and holdout tests
+    zone: 3
+    plane: verification
+    types: [delivery-line]
+    level: SHOULD
+    profiles: [full]
+    purpose: Runs acceptance tests a second agent wrote from the signed spec, including holdout tests the coding agent never sees.
+    invariants:
+      - A second agent using a different model shall write independent tests from the signed spec alone.
+      - The coding agent shall not change independent tests, and shall not read holdout tests.
+      - The coding agent shall see only pass or fail from holdout tests, within a capped number of retries.
+    inputs:
+      - The signed spec.
+      - The built code.
+    outputs:
+      - Pass or fail per test.
+    evidence: The results, and the agent and model that wrote each test, on the results claim.
+    trust_boundary:
+      may_change: [Test-writing agent, Approver]
+      never: [Agent]
+    threats: [The agent grading its own work, Hollow tests]
+    proving_scenarios:
+      not_demonstrated: FACTORY has no independent or holdout tests.
+    on_ramp:
+      start: Have a second agent write acceptance tests from the spec, and protect them.
+      target: Holdout tests the coding agent never sees decide each change, with retries capped.
+    practices: []
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#tests-the-agent-cant-fake
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#how-it-goes-bad
+  - id: z3-signature-verification
+    name: Signature verification
+    zone: 3
+    plane: verification
+    types: [delivery-line, factory-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Fails any change to specs, the approver list or a protected path that lacks an approver's hardware-key signature.
+    invariants:
+      - WHEN a change touches a spec, the approver list or a protected path without an approver's signature, the station shall fail it.
+      - WHEN a signature lacks a touch or comes from a key not listed, the station shall fail the change.
+      - Protected paths shall include check configurations, the dependency allowlist, agent context files, pipeline definitions and package manager settings.
+    inputs:
+      - The commit range under test.
+      - The approver list and the protected paths list.
+    outputs:
+      - Pass, or the path changed without a signature.
+    evidence: The station's result, and the signature flags of each approving commit, on the results and intent claims.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent]
+    threats: [Spec tampering, Pipeline tampering, Data poisoning]
+    proving_scenarios: [B4, B17, B18, B81]
+    on_ramp:
+      start: List the protected paths and fail any unsigned change to them.
+      target: The station runs from the factory, outside the pipeline file it guards, on every push.
+    practices: [P02, P49]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#guardrails-the-agent-cant-loosen
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#the-agent-loosens-its-own-checks
+      - PaulDuvall/factory/specs/protected-paths.txt@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/docs/decisions/0005-signatures-and-triggers.md@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-scope
+    name: Task and scope verification
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Fails a delivery that names no valid task card, cites an unapproved requirement or touches a path outside the card's scope.
+    invariants:
+      - WHEN a delivery commit names a missing or malformed task card, or a requirement no signed spec defines, the task station shall fail it.
+      - WHEN a delivery commit touches a path outside the task's produced paths, or a spec, task card or protected path, the scope station shall fail it.
+      - WHEN the commit range is empty or the task reference is missing, the scope station shall fail closed.
+    inputs:
+      - The delivery's commit range.
+      - The task card at the base commit.
+    outputs:
+      - Pass, or the path or requirement out of scope.
+    evidence: The task and scope results on the results claim, and the task digest on the task claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent]
+    threats: [Excessive agency, Spec tampering]
+    proving_scenarios: [B23, B24]
+    on_ramp:
+      start: Fail any agent commit that touches a protected path.
+      target: Every delivery must stay inside a signed task's produced paths and cite only approved requirements.
+    practices: [P24]
+    example_tools: []
+    sources:
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#signed-intent-checked-delivery-owner-decision-2026-11-16
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#tenant-contract
+      - PaulDuvall/factory/test/task-scope.test.ts@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-dependency-allowlist
+    name: Dependency allowlist
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Fails any dependency whose name is not on a signed allowlist, which stops invented package names.
+    invariants:
+      - WHEN a dependency name is not on the allowlist, the station shall fail the change.
+      - The allowlist shall be a protected path, and only an approver's signature shall add a name.
+    inputs:
+      - Every dependency manifest and lockfile.
+      - The allowlist.
+    outputs:
+      - Pass, or the name not listed.
+    evidence: The station's result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed commit]
+      never: [Agent]
+    threats: [Slopsquatting, Supply chain attacks]
+    proving_scenarios: [B6]
+    on_ramp:
+      start: Write the current dependency names into an allowlist and fail any new name.
+      target: The agent proposes each new dependency, and an approver signs it onto the allowlist.
+    practices: [P18, P49]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#how-it-goes-bad
+      - PaulDuvall/factory/allowed-deps.txt@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#checks
+  - id: z3-dependency-stockroom
+    name: Dependency stockroom
+    zone: 3
+    plane: verification
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Installs dependencies only from a vetted, pinned and hash-verified artifact repository.
+    invariants:
+      - The build shall fetch dependencies only from the approved artifact repository.
+      - Each dependency shall be pinned by version and verified by hash at install.
+    inputs:
+      - The lockfile with integrity hashes.
+      - The approved artifact repository.
+    outputs:
+      - Installed dependencies, or a failed install.
+    evidence: The lockfile digest, inside the inputs the receipt binds.
+    trust_boundary:
+      may_change: [Approver, by signed change to the repository list]
+      never: [Agent]
+    threats: [Supply chain attacks, Slopsquatting]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks this practice partial; lockfile hashes pin every package, but there is no private mirror.
+    on_ramp:
+      start: Install only from the lockfile, with hash verification.
+      target: A private artifact repository serves only vetted packages, and the build can reach no other registry.
+    practices: [P19]
+    example_tools: [npm ci, pip --require-hashes, Artifactory, CodeArtifact]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#tool-choices-compared-with-the-deck
+  - id: z3-independent-validator
+    name: Independent validator
+    zone: 3
+    plane: verification
+    types: [delivery-line]
+    level: SHOULD
+    profiles: [full]
+    purpose: Compares the code with the signed spec in a fresh context, without the coding agent's reasoning, and fails on anything missing or unasked for.
+    invariants:
+      - The validator shall run in a fresh context that excludes the coding agent's reasoning.
+      - The validator shall be able to fail a change and shall never pass one on its own.
+      - The receipt shall record the validator's result.
+    inputs:
+      - The signed spec.
+      - The change and its test results.
+    outputs:
+      - Fail, or no objection.
+    evidence: The validator's result on the results claim, recorded only at first and blocking later.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent]
+    threats: [The agent grading its own work]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks this practice partial; its validator is advisory and outside the checks.
+    on_ramp:
+      start: Run the validator and record its result without blocking.
+      target: A validator failure stops the deploy.
+    practices: [P22]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#agentic-reviews
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#4-the-on-ramp
+      - PaulDuvall/factory/.claude/agents/validator.md@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-agent-reviewer
+    name: Agent reviewers
+    zone: 3
+    plane: verification
+    types: [delivery-line]
+    level: SHOULD
+    profiles: [full]
+    purpose: Has agents in a fresh context review each diff for logic, maintainability and authorization flaws that pattern scanners miss.
+    invariants:
+      - An agent reviewer shall be able to fail or escalate a change and shall never pass one.
+      - An agent reviewer shall run in a fresh context with no session history.
+      - An agent's approval shall never count as a person's approval.
+    inputs:
+      - The diff and the signed spec.
+    outputs:
+      - Fail, escalate, or no objection.
+    evidence: Each reviewer's result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent]
+    threats: [The agent grading its own work, Hollow tests]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks this practice not shown; no agent reviewer reads diffs.
+    on_ramp:
+      start: Run a security review agent that can only fail a change, and record its result.
+      target: Code and security reviewers read every diff, scored against seeded defects for misses and false alarms.
+    practices: [P45]
+    example_tools: [claude-code-security-review]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#agentic-reviews
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#test-the-checks-themselves
+      - PaulDuvall/factory/docs/decisions/0010-approval-policy.md@80df81396252cb65f92acc922827a9aea63b5a96#1-the-recommendation-start-strict-then-loosen-with-evidence
+  - id: z3-agent-context-scan
+    name: Agent context scan
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: SHOULD
+    profiles: [full]
+    purpose: Scans agent context and settings files for hidden characters and for settings that turn off hooks or auto-approve tool servers.
+    invariants:
+      - WHEN an agent context file holds hidden Unicode characters, the station shall fail the change.
+      - WHEN agent settings turn off hooks or auto-approve a tool server, the station shall fail the change.
+      - Agent context files shall be protected paths.
+    inputs:
+      - Agent context files and agent settings files.
+    outputs:
+      - Pass, or the file and finding.
+    evidence: The station's result on the results claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent]
+    threats: [Prompt injection, Data poisoning]
+    proving_scenarios:
+      not_demonstrated: FACTORY protects its agent context files by signature, but no check scans them for hidden characters.
+    on_ramp:
+      start: Make agent context files protected paths.
+      target: A check the agent cannot change scans every context and settings file on every push.
+    practices: []
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#guardrails-the-agent-cant-loosen
+      - PaulDuvall/factory/specs/protected-paths.txt@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z3-floors
+    name: Factory floors
+    zone: 3
+    plane: policy
+    types: [tenant-contract, factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Sets the checks, minimum thresholds and protected paths every tenant must keep, so no manifest can weaken them.
+    invariants:
+      - The floors shall list the required checks, the minimum thresholds and the paths every tenant must protect.
+      - WHEN a manifest drops a required check, sets a threshold below its floor or unprotects a required path, the manifest check shall fail.
+      - The floors shall change only through the factory's own pipeline and an approver's signature.
+    inputs:
+      - The factory's policy.
+    outputs:
+      - A floors file every tenant run reads.
+    evidence: The floors' digest, inside the factory fingerprint on the receipt.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent, Tenant]
+    threats: [Pipeline tampering, Hollow tests]
+    proving_scenarios:
+      not_demonstrated: FACTORY's manifest check enforces the floors, but no B scenario weakens one.
+    on_ramp:
+      start: Write down the checks and thresholds no team may drop.
+      target: A floors file in the factory, read by every tenant run, fails any manifest that weakens it.
+    practices: [P25]
+    example_tools: [Open Policy Agent, Conftest, Cedar]
+    sources:
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#tenant-contract
+      - PaulDuvall/factory/floors.json@80df81396252cb65f92acc922827a9aea63b5a96
+  # Zone 4: Traceability
+  - id: z4-build-provenance
+    name: Build provenance
+    zone: 4
+    plane: verification
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Signs a statement of how, where and from which commit the pipeline built the artifact.
+    invariants:
+      - The pipeline shall sign provenance that binds the artifact digest to the source commit, the workflow and the run.
+      - The signing identity shall be short-lived and issued to the pipeline's workflow, with no long-lived signing key.
+    inputs:
+      - The artifact digest.
+      - The pipeline's workload identity.
+    outputs:
+      - A signed provenance statement.
+    evidence: The provenance statement itself, verified by admission.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent, Deploy role]
+    threats: [Tampered evidence, Unverifiable claims]
+    proving_scenarios: [B10]
+    on_ramp:
+      start: Generate signed provenance for every artifact the pipeline builds.
+      target: Provenance comes from a builder the tenant cannot edit, and admission verifies it before any deploy.
+    practices: [P20]
+    example_tools: [in-toto, Tekton Chains, GitHub artifact attestations]
+    sources:
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#the-receipt-in-my-factory
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#why-the-signature-is-trustworthy
+      - PaulDuvall/factory/practices-carousel/evidence/slsa-provenance-v1.statement.json@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z4-check-attestations
+    name: Check attestations
+    zone: 4
+    plane: verification
+    types: [delivery-line]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Signs each check's result against the exact artifact digest, so the results are evidence and not a log line.
+    invariants:
+      - Each required check's name, version and result shall be signed against the artifact digest it ran on.
+      - Results taken only from a run log shall not count as evidence.
+    inputs:
+      - Each check's result.
+      - The artifact digest.
+    outputs:
+      - A signed attestation per check, or one covering all of them.
+    evidence: The signed check results, carried on the receipt's results claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent, Deploy role]
+    threats: [Unverifiable claims, Tampered evidence]
+    proving_scenarios: [B10]
+    on_ramp:
+      start: Sign one attestation that the tests passed on the exact build.
+      target: Every required check's result is signed against the digest that deploys.
+    practices: [P20]
+    example_tools: [in-toto, cosign]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#4-traceability-the-receipt
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#the-receipt-in-my-factory
+      - PaulDuvall/agentic-factory-reference-architecture/PROMPT.md@b0058778889f52d74eeab7b78dac6a213bd67e97#profiles
+  - id: z4-receipt
+    name: Receipt
+    zone: 4
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Binds intent, inputs, check results, the artifact digest and the factory release into one signed record per change.
+    invariants:
+      - The receipt shall record intent, inputs, every check result, the artifact digest, the factory release and the signer.
+      - The receipt shall record the agent and the model, and shall label any value the agent reported rather than one the factory attested.
+      - Only the pipeline shall sign the receipt, with an identity the agent cannot reach.
+      - WHEN a claim cannot be produced, the receipt shall say so rather than omit it.
+    inputs:
+      - The signed spec and task card.
+      - Check results, provenance and approvals.
+    outputs:
+      - One signed receipt per change.
+    evidence: The receipt is the evidence; its schema is in schemas/receipt.schema.json.
+    trust_boundary:
+      may_change: [Approver, by signed change to the receipt policy]
+      never: [Agent, Deploy role]
+    threats: [Unverifiable claims, Tampered evidence]
+    proving_scenarios: [B10]
+    on_ramp:
+      start: Write a receipt with each check's result and a signed approval line.
+      target: Every line comes from an attested source, and new checks move from recorded to blocking.
+    practices: [P20, P21]
+    example_tools: [in-toto, Sigstore]
+    sources:
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-receipt-is
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#4-the-on-ramp
+      - PaulDuvall/factory/docs/decisions/0002-agent-receipt.md@80df81396252cb65f92acc922827a9aea63b5a96#today-line-by-line
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#receipt
+      - PaulDuvall/factory/scripts/receipt.ts@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z4-signer-isolation
+    name: Signer isolation
+    zone: 4
+    plane: admission
+    types: [delivery-line, factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Runs build, attest and sign in a reusable workflow in a repository the tenant and the agent cannot write.
+    invariants:
+      - The signing workflow shall live in a repository the agent cannot write, and the tenant shall call it by commit SHA.
+      - The deploy role shall trust only that workflow's identity.
+      - The deploy step shall hold no signing key.
+    inputs:
+      - The artifact and the check results.
+    outputs:
+      - Signatures whose certificate names the signer workflow.
+    evidence: The signer identity and issuer on the receipt's signer claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the factory]
+      never: [Agent, Tenant, Deploy role]
+    threats: [Tampered evidence, Pipeline tampering]
+    proving_scenarios: [B18]
+    on_ramp:
+      start: Sign in the pipeline with a short-lived identity, and label the receipt when the signer is editable.
+      target: A separate signer repository signs, and admission checks the signer workflow by name.
+    practices: [P20, P24]
+    example_tools: [Fulcio]
+    sources:
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#3-the-ideal-state-and-one-real-receipt
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#run-114s-receipt
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+  - id: z4-transparency-log
+    name: Transparency log
+    zone: 4
+    plane: verification
+    types: [delivery-line]
+    level: SHOULD
+    profiles: [full]
+    purpose: Records each signature in an append-only public or private log, so no one can backdate or remove one without detection.
+    invariants:
+      - Each signature the pipeline makes shall be recorded in a transparency log.
+      - Admission shall check that the log holds an entry for the signature it verifies.
+    inputs:
+      - Signatures and certificates.
+    outputs:
+      - Log entries with an index and time.
+    evidence: The log entry reference on the signer claim.
+    trust_boundary:
+      may_change: [Nobody; entries are append-only]
+      never: [Agent, Deploy role]
+    threats: [Tampered evidence]
+    proving_scenarios:
+      not_demonstrated: FACTORY's run 114 provenance has a log entry, but no B scenario removes or forges one.
+    on_ramp:
+      start: Use a signing service that writes to a public transparency log.
+      target: Admission refuses any signature without a matching log entry.
+    practices: []
+    example_tools: [Rekor]
+    sources:
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#why-the-signature-is-trustworthy
+      - PaulDuvall/factory/practices-carousel/evidence/rekor-3757924837.json@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z4-agent-bill-of-materials
+    name: Agent bill of materials
+    zone: 4
+    plane: verification
+    types: [delivery-line]
+    level: SHOULD
+    profiles: [full]
+    purpose: Lists the skills, settings and packages the agent received for a run, each pinned by content hash.
+    invariants:
+      - The receipt shall list each skill, context file and package the agent received, each by content hash.
+      - WHEN an agent input is not pinned by hash, the receipt shall say so.
+    inputs:
+      - The agent's context files, skills and settings for the run.
+    outputs:
+      - A hashed list of agent inputs.
+    evidence: The agent inputs digest on the receipt's inputs claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the agent inputs]
+      never: [Agent]
+    threats: [Unverifiable claims, Data poisoning]
+    proving_scenarios:
+      not_demonstrated: FACTORY's receipt has no skill line; decision 0002 marks it none.
+    on_ramp:
+      start: Hash the agent's context files and record the digest.
+      target: Every skill, setting and package the agent received is listed by hash on the receipt.
+    practices: []
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-receipt-is
+      - PaulDuvall/factory/docs/decisions/0002-agent-receipt.md@80df81396252cb65f92acc922827a9aea63b5a96#context
+  # Zone 5: Shipping dock
+  - id: z5-admission-verifier
+    name: Deploy admission
+    zone: 5
+    plane: admission
+    types: [delivery-line]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Verifies the receipt against the signed deploy policy before anything deploys, and stops the deploy on any mismatch.
+    invariants:
+      - Admission shall verify that the signature is valid and that the signer is the one trusted signer.
+      - Admission shall verify that the artifact digest matches and the commit is the tip of the trunk.
+      - Admission shall verify that every requirement ID traces to a signed spec and every required check passed.
+      - WHEN any item fails, admission shall stop the deploy before it changes anything.
+      - Admission shall run where the artifact arrives, so an artifact that skipped the pipeline is refused.
+    inputs:
+      - The receipt and the artifact.
+      - The signed deploy policy.
+    outputs:
+      - Admit, or the item that failed.
+    evidence: The admission result on the receipt's deploy line.
+    trust_boundary:
+      may_change: [Approver, by signed change to the deploy policy]
+      never: [Agent, Deploy role]
+    threats: [Excessive agency, Agent-to-agent escalation, Tampered evidence]
+    proving_scenarios: [B10]
+    on_ramp:
+      start: Refuse to deploy an artifact that has no attestation from the pipeline.
+      target: Admission checks all six items on every deploy, and again where the artifact is installed.
+    practices: [P20]
+    example_tools: [Sigstore policy-controller, Kyverno, cosign]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#5-shipping-dock-production-admission
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#3-the-ideal-state-and-one-real-receipt
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#a-replayed-receipt
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#skipping-the-pipeline
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+  - id: z5-deploy-identity
+    name: Deploy identity
+    zone: 5
+    plane: admission
+    types: [delivery-line, factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Gives the deploy one short-lived, federated identity that only the factory's workflow, ref and environment can assume.
+    invariants:
+      - The deploy role shall be assumable only by the factory workflow's identity, for one repository, ref and environment.
+      - The deploy role's credentials shall be short-lived and federated, with no standing production access for any agent or person.
+      - The deploy role shall hold no signing key.
+    inputs:
+      - The pipeline's workload identity token.
+    outputs:
+      - Short-lived deploy credentials.
+    evidence: The workflow identity that assumed the role, matched against the receipt's signer.
+    trust_boundary:
+      may_change: [Approver, by signed change to the role trust policy]
+      never: [Agent, Producer]
+    threats: [Excessive agency, Agent-to-agent escalation]
+    proving_scenarios: [B11]
+    on_ramp:
+      start: Replace stored deploy keys with a federated role for the pipeline.
+      target: The role trusts only the factory workflow's identity, and an organization deny blocks every other writer.
+    practices: [P30, P24]
+    example_tools: [SPIRE]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#5-shipping-dock-production-admission
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
+      - PaulDuvall/factory/infra/sandbox/iam.tf@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes
+  - id: z5-release-approval-tiers
+    name: Release approval tiers
+    zone: 5
+    plane: policy
+    types: [delivery-line, factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Sets, in signed policy, which classes of change need zero, one or two human approvals, and records each approval on the receipt.
+    invariants:
+      - The change's class shall set its tier, and an unclassified change shall need the highest tier.
+      - Each human approval shall cover one commit and shall be recorded on the receipt with the approver and time.
+      - An agent's approval shall never count as a person's.
+      - A tier change shall need an approver's signature.
+    inputs:
+      - The change and its class.
+      - The signed approval policy.
+    outputs:
+      - The tier, and a gate where the tier needs one.
+    evidence: Each approval, with approver, time, commit and tier, on the receipt's approvals claim.
+    trust_boundary:
+      may_change: [Approver, by signed change to the approval policy]
+      never: [Agent]
+    threats: [Excessive agency, Agent-to-agent escalation]
+    proving_scenarios:
+      not_demonstrated: FACTORY records its tiers in decision 0010, but no B scenario tests a tier.
+    on_ramp:
+      start: Start strict, with a human gate on every release and two on policy changes.
+      target: Loosen a class one tier after 60 approvals in a row with no rejection, and tighten it on any escaped defect.
+    practices: [P44, P45]
+    example_tools: [CODEOWNERS, GitHub rulesets, GitHub Environments]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#5-shipping-dock-production-admission
+      - PaulDuvall/factory/docs/decisions/0010-approval-policy.md@80df81396252cb65f92acc922827a9aea63b5a96#1-the-recommendation-start-strict-then-loosen-with-evidence
+      - PaulDuvall/factory/docs/decisions/0010-approval-policy.md@80df81396252cb65f92acc922827a9aea63b5a96#4-loosen-and-tighten-on-evidence
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#approvals
+  - id: z5-progressive-deploy
+    name: Progressive deploy
+    zone: 5
+    plane: admission
+    types: [delivery-line]
+    level: SHOULD
+    profiles: [full]
+    purpose: Releases a change to production in steps, with health checks between them, so a bad change reaches a small share of users.
+    invariants:
+      - The deploy shall shift traffic in steps and shall check health before each step.
+      - WHEN a health check fails, the deploy shall stop and roll back.
+    inputs:
+      - The admitted artifact.
+      - Health alarms.
+    outputs:
+      - A completed or rolled-back release.
+    evidence: The deploy outcome on the receipt's deploy line.
+    trust_boundary:
+      may_change: [Approver, by signed change to the deploy configuration]
+      never: [Agent]
+    threats: [Excessive agency]
+    proving_scenarios:
+      not_demonstrated: FACTORY deploys to a sandbox only; its README lists progressive deploy among practices not shown.
+    on_ramp:
+      start: Deploy to one test environment, then production.
+      target: Production deploys shift traffic in steps and roll back on any failed health check.
+    practices: []
+    example_tools: [Argo Rollouts, CodeDeploy]
+    sources:
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#tool-choices-compared-with-the-deck
+      - aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#prod
+  # Zone 6: Field service
+  - id: z6-redacted-telemetry
+    name: Redacted telemetry
+    zone: 6
+    plane: execution
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Gives the agent production telemetry only after redaction, through read-only access with no standing production credentials.
+    invariants:
+      - Telemetry shall be redacted of sensitive data before the agent can read it.
+      - The agent's access to telemetry shall be read-only, and an organization guardrail shall deny any write.
+      - The agent shall hold no standing production credential to read telemetry.
+    inputs:
+      - Production logs, metrics and traces.
+    outputs:
+      - Redacted, read-only telemetry.
+    evidence: None on the receipt; the boundary is proved by scenario.
+    trust_boundary:
+      may_change: [Approver, by signed change to the redaction rules]
+      never: [Agent, Probe]
+    threats: [Sensitive data in logs]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks this practice not shown; no agent reads production telemetry.
+    on_ramp:
+      start: Turn on data masking for logs, and give diagnosis a read-only role.
+      target: The agent reads only redacted telemetry, and every write from that role is denied.
+    practices: [P17]
+    example_tools: [OpenTelemetry, CloudWatch Logs data protection]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#6-field-service-telemetry-feedback
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#tool-choices-compared-with-the-deck
+  - id: z6-sandboxed-diagnosis
+    name: Sandboxed diagnosis
+    zone: 6
+    plane: execution
+    types: [delivery-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Runs the agent's diagnosis of a production failure inside the same sandbox it writes code in.
+    invariants:
+      - The agent shall diagnose production failures only inside the sandbox.
+      - Diagnosis shall have the same egress and credential limits as code generation.
+    inputs:
+      - Redacted telemetry.
+    outputs:
+      - A finding in the findings schema.
+    evidence: None on the receipt.
+    trust_boundary:
+      may_change: [Approver, by signed change to the sandbox settings]
+      never: [Agent]
+    threats: [Sensitive data in logs, Exfiltration after an injection]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks this practice not shown; no agent diagnoses production.
+    on_ramp:
+      start: Paste redacted excerpts into the agent's sandboxed session.
+      target: Diagnosis runs in the sandbox against redacted telemetry, with no other route to production.
+    practices: [P17]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#6-field-service-telemetry-feedback
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z6-findings-schema
+    name: Findings schema
+    zone: 6
+    plane: policy
+    types: [delivery-line]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Returns each production finding to Engineering in a fixed schema, so agent-written text cannot become an instruction when re-read.
+    invariants:
+      - Agent-written findings shall leave the sandbox only as values in a fixed schema or through the pipeline.
+      - A finding shall become work only through a signed spec or task change in Engineering.
+      - Each failure shall end in a new check or a tighter spec, never another reviewer.
+    inputs:
+      - The agent's diagnosis.
+    outputs:
+      - A schema-valid finding.
+      - A new acceptance criterion or check, once signed.
+    evidence: The requirement ID of the new criterion, traced like any other.
+    trust_boundary:
+      may_change: [Approver, by signed change to the schema]
+      never: [Agent]
+    threats: [Agent-written issues turning into injections when re-read, Prompt injection]
+    proving_scenarios: [B9]
+    on_ramp:
+      start: Turn each production failure into a new acceptance criterion by hand.
+      target: Findings arrive in a fixed schema, and each one ends in a signed new check or spec row.
+    practices: [P46]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#6-field-service-telemetry-feedback
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#principles
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/agentic-factory-reference-architecture/PROMPT.md@b0058778889f52d74eeab7b78dac6a213bd67e97#profiles
+  - id: z6-automatic-rollback
+    name: Automatic rollback
+    zone: 6
+    plane: admission
+    types: [delivery-line]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Rolls back a release when its error rate crosses a threshold, with no person in the loop.
+    invariants:
+      - WHEN the error rate after a release crosses its threshold, the deploy shall roll back to the last admitted release.
+      - The rollback shall deploy only an artifact admission already accepted.
+      - The threshold shall be defined with the infrastructure and changed only by a signed commit.
+    inputs:
+      - Error rate alarms.
+      - The last admitted release.
+    outputs:
+      - A rolled-back release and a finding.
+    evidence: The rollback event, linked to the release's receipt.
+    trust_boundary:
+      may_change: [Approver, by signed change to the threshold]
+      never: [Agent]
+    threats: [Excessive agency]
+    proving_scenarios:
+      not_demonstrated: FACTORY has no production service and no automatic rollback.
+    on_ramp:
+      start: Alarm on error rate after each release and roll back by hand.
+      target: The alarm triggers rollback automatically, and the failure becomes a new acceptance criterion.
+    practices: []
+    example_tools: [Argo Rollouts, CodeDeploy]
+    sources:
+      - PaulDuvall/agentic-factory-reference-architecture/PROMPT.md@b0058778889f52d74eeab7b78dac6a213bd67e97#profiles
+      - aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#prod
+  - id: z6-andon-circuit-breaker
+    name: Andon cord and circuit breakers
+    zone: 6
+    plane: policy
+    types: [delivery-line, factory-line]
+    level: SHOULD
+    profiles: [full]
+    purpose: Stops the line when defects or reverts climb, and tightens approval tiers when revert numbers move.
+    invariants:
+      - WHEN reverts or escaped defects pass a set threshold, the factory shall stop deploys until a person clears the stop.
+      - WHEN revert numbers rise, the approval policy shall move the affected class up one tier.
+      - Anyone on the team shall be able to stop the line.
+    inputs:
+      - Revert and escaped-defect counts.
+    outputs:
+      - A stopped line or a tighter tier.
+    evidence: The stop event and the tier change, in the factory log.
+    trust_boundary:
+      may_change: [Approver, by signed change to the thresholds]
+      never: [Agent]
+    threats: [Excessive agency]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks both practices not shown; reverts are not counted.
+    on_ramp:
+      start: Count reverts and escaped defects in a log.
+      target: Rising counts stop the line or tighten a tier automatically.
+    practices: [P40, P43]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/docs/decisions/0010-approval-policy.md@80df81396252cb65f92acc922827a9aea63b5a96#4-loosen-and-tighten-on-evidence
+  # Zone 7: Plant security
+  - id: z7-security-account
+    name: Separate security account
+    zone: 7
+    plane: verification
+    types: [factory-line]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Runs detection and the factory pipeline from an account the application pipeline cannot reach or change.
+    invariants:
+      - Detection shall run in a security account that the application pipeline and the agent cannot write.
+      - The security account shall alert a person on any change to the pipeline, the specs or production that bypassed the factory pipeline.
+      - A person shall review each alert.
+    inputs:
+      - Audit events from the delivery accounts and repositories.
+    outputs:
+      - Alerts for a person to review.
+    evidence: None on the receipt; alerts and their reviews are kept in the security account.
+    trust_boundary:
+      may_change: [Approver, through the factory pipeline]
+      never: [Agent, Deploy role, Application pipeline]
+    threats: [Pipeline tampering, Stolen deploy credentials, Out-of-band production changes]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks this practice not shown; it runs in a single sandbox account.
+    on_ramp:
+      start: Send audit events to an account the pipeline cannot write, and alert on pipeline changes.
+      target: The security account watches production, the pipeline and specs, and hosts the factory pipeline.
+    practices: [P35]
+    example_tools: [Falco, CloudTrail, Security Hub, GuardDuty]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#7-plant-security-watching-the-pipeline
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#where-to-start
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/agentic-factory-reference-architecture/PROMPT.md@b0058778889f52d74eeab7b78dac6a213bd67e97#profiles
+  - id: z7-factory-pipeline
+    name: Factory pipeline
+    zone: 7
+    plane: policy
+    types: [factory-line]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Makes every change to the application pipeline and its checks through a separate pipeline the agent cannot write.
+    invariants:
+      - The agent shall not write the pipeline definition, the checks or their configuration.
+      - Every change to the application pipeline shall go through the factory pipeline with an approver's signature.
+      - A person's fix shall run the same pipeline as any other change, with no special path.
+    inputs:
+      - Proposed pipeline and check changes, from the agent or a person.
+    outputs:
+      - A signed, released change to the application pipeline.
+    evidence: The factory release and fingerprint on the receipt's factory claim.
+    trust_boundary:
+      may_change: [Approver, by signed change through the factory pipeline]
+      never: [Agent, Tenant, Application pipeline]
+    threats: [Pipeline tampering, Spec tampering]
+    proving_scenarios: [B18, B81]
+    on_ramp:
+      start: Make pipeline definitions protected paths that need an approver's signature.
+      target: A factory pipeline in the security account is the only writer of the application pipeline.
+    practices: [P49, P38]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#7-plant-security-watching-the-pipeline
+      - https://www.paulmduvall.com/no-receipt-no-deploy/#the-agent-loosens-its-own-checks
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#repositories
+      - PaulDuvall/agentic-factory-reference-architecture/PROMPT.md@b0058778889f52d74eeab7b78dac6a213bd67e97#profiles
+  - id: z7-drift-detection
+    name: Drift detection
+    zone: 7
+    plane: verification
+    types: [factory-line]
+    level: MUST
+    profiles: [tracer, baseline, full]
+    purpose: Finds production, pipeline and spec changes with no attested run or signed trace, and freezes deploys until they are resolved.
+    invariants:
+      - WHEN production holds a change with no attested run or spec trace, the monitor shall alert a person and the factory shall redeploy the admitted release.
+      - WHEN a pipeline or trust change arrives outside the approved path, the factory shall freeze deploys.
+      - WHEN acceptance criteria change outside the approved path, the factory shall freeze deploys until a signed fix lifts the freeze.
+      - The monitor shall never change production itself.
+    inputs:
+      - Production state and audit events.
+      - The receipts of admitted releases.
+    outputs:
+      - Alerts, and deploy freezes.
+    evidence: None on the receipt; each drift event is kept in the security account.
+    trust_boundary:
+      may_change: [Approver, through the factory pipeline]
+      never: [Agent, Deploy role, Security monitor]
+    threats: [Out-of-band production changes, Pipeline tampering, Spec tampering]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks production drift not shown and pipeline and spec drift partial; nothing freezes later deploys.
+    on_ramp:
+      start: Alert a person on any pipeline or spec change that lacks a signature.
+      target: A monitor in the security account freezes deploys on any drift and never writes production.
+    practices: [P31, P32, P33, P39]
+    example_tools: [Security Hub, CloudTrail]
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#7-plant-security-watching-the-pipeline
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z7-break-glass
+    name: Break-glass access
+    zone: 7
+    plane: admission
+    types: [factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Gives a person emergency write access to production that is separate, alarmed and short-lived.
+    invariants:
+      - Break-glass access shall be assumable only by its own user with a one-time code from a hardware key.
+      - Every use of break-glass access shall raise an alarm that reaches a person.
+      - Break-glass access shall expire on its own.
+      - Nothing shall redeploy over a break-glass change until it is resolved through the pipeline.
+    inputs:
+      - An approver's request with a one-time code.
+    outputs:
+      - Short-lived write access, and an alarm.
+    evidence: The alarm and the session record, kept in the security account.
+    trust_boundary:
+      may_change: [Approver, through the factory pipeline]
+      never: [Agent, Deploy role]
+    threats: [Stolen deploy credentials, Out-of-band production changes]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks this practice partial; access does not expire on its own, and no B scenario uses break-glass.
+    on_ramp:
+      start: Create a separate break-glass role with an alarm on every use.
+      target: Access needs a hardware-key code, expires on its own, and nothing redeploys over it.
+    practices: [P34]
+    example_tools: [TEAM for IAM Identity Center, EventBridge]
+    sources:
+      - PaulDuvall/factory/docs/decisions/0007-break-glass-mfa.md@80df81396252cb65f92acc922827a9aea63b5a96#decision
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#break-glass
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z7-org-guardrails
+    name: Organization guardrails
+    zone: 7
+    plane: admission
+    types: [factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Denies at the organization level any write to production by a principal other than the deploy role or break-glass.
+    invariants:
+      - An organization guardrail shall deny writes to production from every principal but the deploy role and break-glass.
+      - The guardrail shall be managed from an account the delivery accounts cannot change.
+    inputs:
+      - The list of principals allowed to write.
+    outputs:
+      - Denied writes.
+    evidence: None on the receipt; the boundary is proved by scenario.
+    trust_boundary:
+      may_change: [Approver, through the factory pipeline]
+      never: [Agent, Deploy role, Probe]
+    threats: [Stolen deploy credentials, Out-of-band production changes]
+    proving_scenarios: [B11]
+    on_ramp:
+      start: Add an organization deny for writes from read-only and diagnosis roles.
+      target: Only the deploy role and break-glass can write production, and the guardrail lives outside the delivery accounts.
+    practices: [P24]
+    example_tools: []
+    sources:
+      - PaulDuvall/factory/infra/org/main.tf@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
+      - PaulDuvall/factory/scenarios/scenarios.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z7-approval-policy
+    name: Factory change approval
+    zone: 7
+    plane: policy
+    types: [factory-line]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Routes changes to the factory by risk, sends any loosening to a person, and counts each human touch after code exists as a defect to analyze.
+    invariants:
+      - A change to the application pipeline shall need one or two human approvals, set by its risk in signed policy.
+      - WHEN a change loosens a check, it shall go to a person for approval.
+      - Each human approval, each rejection after the checks passed and each escaped defect shall be logged.
+      - Each human touch after code exists shall be analyzed as a defect and shall end in a new check or a tighter spec.
+    inputs:
+      - Proposed factory changes and their risk class.
+    outputs:
+      - Approvals and the factory log.
+    evidence: The approvals claim on the receipt, and the factory log.
+    trust_boundary:
+      may_change: [Approver, by signed change to the policy]
+      never: [Agent]
+    threats: [Pipeline tampering, Spec tampering]
+    proving_scenarios:
+      not_demonstrated: FACTORY marks the measure of human involvement not shown; its factory log has no rows yet.
+    on_ramp:
+      start: Require two approvals on pipeline changes, and log every approval and rejection.
+      target: Each approval is measured for cry wolf and miss wolf, and the evidence moves classes between tiers.
+    practices: [P36]
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#7-plant-security-watching-the-pipeline
+      - PaulDuvall/factory/docs/factory-log.md@80df81396252cb65f92acc922827a9aea63b5a96#approvals
+      - PaulDuvall/factory/docs/decisions/0010-approval-policy.md@80df81396252cb65f92acc922827a9aea63b5a96#4-loosen-and-tighten-on-evidence
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+  - id: z7-factory-release
+    name: Factory release
+    zone: 7
+    plane: policy
+    types: [factory-line, tenant-contract]
+    level: MUST
+    profiles: [baseline, full]
+    purpose: Versions the factory as a release with a public contract, so tenants adopt changes deliberately and receipts can name the release.
+    invariants:
+      - The factory shall publish semver releases, each tied to one commit.
+      - The public contract shall be the manifest schema and the reusable workflows' inputs and outputs.
+      - Each factory release shall run against a tenant's own trunk before that tenant adopts it.
+      - Admission shall accept only a factory release that signed policy approves.
+    inputs:
+      - Signed changes to the factory.
+    outputs:
+      - A release, its notes and its commit.
+    evidence: The factory release and commit on the receipt's factory claim.
+    trust_boundary:
+      may_change: [Approver, through the factory pipeline]
+      never: [Agent, Tenant]
+    threats: [Pipeline tampering]
+    proving_scenarios:
+      not_demonstrated: No FACTORY scenario adopts or rejects a factory release.
+    on_ramp:
+      start: Tag the factory and pin tenants to the tag's commit.
+      target: Receipts name the release, and admission refuses any release the policy has not approved.
+    practices: []
+    example_tools: []
+    sources:
+      - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#tenant-contract
+      - PaulDuvall/factory/docs/releases/v0.1.0.md@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#factory-versions-and-proven-tightenings-phase-b-owner-additions-2026-11-05
+  - id: z7-control-tests
+    name: Control tests
+    zone: 7
+    plane: verification
+    types: [factory-line]
+    level: SHOULD
+    profiles: [full]
+    purpose: Runs known-bad changes through the line on a schedule to prove each control still rejects them.
+    invariants:
+      - Each required check shall have at least one known-bad change that it must reject.
+      - WHEN the line passes a known-bad change, the factory shall treat the control as broken.
+      - Each agent reviewer shall be scored against seeded defects for misses, and against known-good changes for false alarms.
+    inputs:
+      - A library of known-bad and known-good changes.
+    outputs:
+      - The expected failure line per change, or a broken control.
+    evidence: The scenario results, kept with the factory.
+    trust_boundary:
+      may_change: [Approver, through the factory pipeline]
+      never: [Agent]
+    threats: [Pipeline tampering]
+    proving_scenarios: [B1, B2, B7, B18]
+    on_ramp:
+      start: Keep one known-bad change per check and run it on demand.
+      target: Every control has known-bad changes that run on a schedule, and agentic reviews are scored the same way.
+    practices: []
+    example_tools: []
+    sources:
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#test-the-checks-themselves
+      - PaulDuvall/factory/scenarios/scenarios.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/.github/workflows/scenarios.yml@80df81396252cb65f92acc922827a9aea63b5a96

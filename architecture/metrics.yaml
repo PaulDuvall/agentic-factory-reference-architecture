@@ -1,0 +1,70 @@
+# Only metrics a source names.
+metrics:
+  - id: lead-time
+    name: Lead time
+    definition: The average time it takes for a single commit to get all the way into production.
+    direction: lower-is-better
+    slots: [z3-check-runner, z5-admission-verifier]
+    sources:
+      - aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761
+  - id: deploy-frequency
+    name: Deploy frequency
+    definition: The number of production deployments within a given time period.
+    direction: higher-is-better
+    slots: [z5-admission-verifier]
+    sources:
+      - aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761
+  - id: mean-time-between-failure
+    name: Mean time between failure
+    definition: The average time between the start of a successful pipeline and the start of a failed pipeline.
+    direction: higher-is-better
+    slots: [z3-check-runner]
+    sources:
+      - aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761
+  - id: mean-time-to-recover
+    name: Mean time to recover
+    definition: The average time between the start of a failed pipeline and the start of the next successful pipeline.
+    direction: lower-is-better
+    slots: [z3-check-runner, z6-automatic-rollback]
+    sources:
+      - aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761
+  - id: human-involvement-after-code
+    name: Human involvement after code exists
+    definition: "Each human review or touch after the code exists, counted as a defect to analyze. Measured as cry wolf (a review that flags nothing real) and miss wolf (a defect a review let through)."
+    direction: lower-is-better
+    slots: [z7-approval-policy, z5-release-approval-tiers]
+    sources:
+      - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#principles
+  - id: approvals-per-tier
+    name: Approvals per tier
+    definition: "Each human approval, with its commit, its tier, the outcome and how long it waited. A class of change may drop one tier after 60 approvals in a row with no rejection."
+    direction: lower-is-better
+    slots: [z7-approval-policy, z5-release-approval-tiers]
+    sources:
+      - PaulDuvall/factory/docs/factory-log.md@80df81396252cb65f92acc922827a9aea63b5a96#approvals
+      - PaulDuvall/factory/docs/decisions/0010-approval-policy.md@80df81396252cb65f92acc922827a9aea63b5a96#4-loosen-and-tighten-on-evidence
+  - id: rejections-after-checks
+    name: Rejections after the checks passed
+    definition: Each human rejection of a change whose checks passed. Each one needs a new check or a tighter spec.
+    direction: lower-is-better
+    slots: [z7-approval-policy]
+    sources:
+      - PaulDuvall/factory/docs/factory-log.md@80df81396252cb65f92acc922827a9aea63b5a96#rejections-after-the-checks-passed
+      - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#deploy-tiers-phase-c-owner-decision-2026-11-05
+  - id: escaped-defects
+    name: Escaped defects
+    definition: "Each revert, incident or fix-forward found after release, with the tier its change took. An escape moves its class up one tier until a new check or spec row covers it."
+    direction: lower-is-better
+    slots: [z7-approval-policy, z6-findings-schema, z6-andon-circuit-breaker]
+    sources:
+      - PaulDuvall/factory/docs/factory-log.md@80df81396252cb65f92acc922827a9aea63b5a96#escaped-defects
+      - PaulDuvall/factory/docs/decisions/0010-approval-policy.md@80df81396252cb65f92acc922827a9aea63b5a96#4-loosen-and-tighten-on-evidence
+  - id: mutation-floor
+    name: Mutation floor
+    definition: The minimum mutation score below which the mutation check fails. No tenant may set it lower, and the ratchet stops it falling below its highest value.
+    direction: floor
+    slots: [z3-mutation, z3-ratchet, z3-floors]
+    sources:
+      - PaulDuvall/factory/floors.json@80df81396252cb65f92acc922827a9aea63b5a96
+      - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#checks

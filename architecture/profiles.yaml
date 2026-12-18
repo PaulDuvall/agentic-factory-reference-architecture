@@ -1,0 +1,36 @@
+# Profiles: named subsets of slots. Each slot lists the profiles it belongs to.
+profiles:
+  - id: tracer
+    name: Tracer
+    contains: One control per zone, from the owner's tracer-bullet scope stated 2026-12-03.
+    purpose: The smallest factory one change can travel through end to end.
+    tracer_controls:
+      - zone: 1
+        control: One human-signed spec with acceptance criteria.
+      - zone: 2
+        control: The agent runs with no production credentials.
+      - zone: 3
+        control: Automated behavioral acceptance tests traced to the spec's criteria.
+      - zone: 4
+        control: One signed attestation that the tests passed on the exact build.
+      - zone: 5
+        control: Deploy refuses an artifact without that attestation.
+      - zone: 6
+        control: Error rate triggers automatic rollback; the failure becomes a new acceptance criterion.
+      - zone: 7
+        control: The agent cannot write the pipeline definition; a security account alerts on any change; a human reviews each alert.
+    sources:
+      - PaulDuvall/agentic-factory-reference-architecture/PROMPT.md@b0058778889f52d74eeab7b78dac6a213bd67e97#profiles
+      - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#where-to-start
+  - id: baseline
+    name: Baseline
+    contains: Every MUST slot.
+    purpose: A factory a team can run in production.
+    sources:
+      - PaulDuvall/agentic-factory-reference-architecture/PROMPT.md@b0058778889f52d74eeab7b78dac6a213bd67e97#profiles
+  - id: full
+    name: Full
+    contains: Every MUST and SHOULD slot.
+    purpose: The target state.
+    sources:
+      - PaulDuvall/agentic-factory-reference-architecture/PROMPT.md@b0058778889f52d74eeab7b78dac6a213bd67e97#profiles

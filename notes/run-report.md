@@ -86,7 +86,6 @@ TENANT fills 21 of the 50 MUST slots. It has no deploy, and 22 of its slots foll
 
 | Row | Question |
 |---|---|
-| Q5 | Who owns the receipt schema |
 | Q6 | Whether the shipping dock keeps its own tracer row |
 | C1, C2 | DAST is MUST and progressive deploy is SHOULD, against DPRA's levels |
 

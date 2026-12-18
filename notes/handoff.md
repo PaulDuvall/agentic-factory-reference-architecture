@@ -2,7 +2,7 @@
 
 Use this list to change FACTORY and TENANT so they line up with the architecture. The unattended run made none of these changes. It read both repositories at their pins and pushed to neither.
 
-On 2026-12-18, at Paul's request, a later session applied H1 and H2's data half to FACTORY, and filed the rest as FACTORY backlog items. FACTORY's `main` took them at `8a0bdce`, and its pipeline passed there. FACTORY's `docs/notes/afra-handoff.md` maps each gap to its item. Later that day Paul chose to revisit FACTORY's deviation D05, and FACTORY filed H4 as backlog item `factory-mdl` at `566d963`. TENANT is unchanged.
+On 2026-12-18, at Paul's request, a later session applied H1 and H2's data half to FACTORY, and filed the rest as FACTORY backlog items. FACTORY's `main` took them at `8a0bdce`, and its pipeline passed there. FACTORY's `docs/notes/afra-handoff.md` maps each gap to its item. Later that day Paul chose to revisit FACTORY's deviation D05, and FACTORY filed H4 as backlog item `factory-mdl` at `566d963`. Paul then asked for the TENANT items. TENANT's `main` took H3 at `74b86b2`. H6 needed no new item.
 
 | Pin | Repository | Commit |
 |---|---|---|
@@ -15,7 +15,7 @@ On 2026-12-18, at Paul's request, a later session applied H1 and H2's data half 
 |---|---|---|---|---|
 | H1 | FACTORY | Add a README line that names the architecture version it conforms to, 0.1.0, and links to `conformance/factory.yaml` in this repository | A reader of FACTORY can then find its slot statuses without knowing this repository exists | Done in FACTORY `16032d1` |
 | H2 | FACTORY | Add a field to each `practices.yaml` entry naming the slot IDs it serves, and a check that fails when an entry names none or names an unknown ID | The mapping lives only here today. P10 and P29 map to no slot; see `OPEN-QUESTIONS.md` A5 | Data done in FACTORY `5c9d68c`. The check is FACTORY backlog item `factory-sls`, since it changes a protected path |
-| H3 | TENANT | Replace the README, which holds only `# factory-tenant-export`, with what the repository is, the factory release it pins, and a link to `conformance/factory-tenant-export.yaml` here | A customer reading the reference tenant learns nothing from it today | Open |
+| H3 | TENANT | Replace the README, which holds only `# factory-tenant-export`, with what the repository is, the factory release it pins, and a link to `conformance/factory-tenant-export.yaml` here | A customer reading the reference tenant learns nothing from it today | Done in TENANT `74b86b2` |
 
 ## FACTORY's baseline gaps
 
@@ -50,4 +50,4 @@ On 2026-12-18, at Paul's request, a later session applied H1 and H2's data half 
 |---|---|---|---|---|
 | H4 | FACTORY | The receipt records `MODEL not recorded`. This repository's receipt schema rejects that value (SPEC-RA-001-R21) | Record the model from a source the agent cannot write, and mark its basis as attested | Filed in FACTORY `566d963` as `factory-mdl`, after Paul chose to revisit D05 (`OPEN-QUESTIONS.md` C6). It covers producer commits. Commits from interactive sessions keep `not recorded`; see C7 |
 | H5 | FACTORY | `tenant.json` names its protected paths as a file path, `specs/protected-paths.txt`, while `floors.json` lists them inline | Pick one form, so a tenant contract translates without reading a second file | Withdrawn on 2026-12-18 as a misread. `tenant.json` names the file that holds the protected-path list. `floors.json` sets the paths that list must cover |
-| H6 | TENANT | `deploy` is `none`, and 28 of 49 MUST slots are not filled. Many follow FACTORY's status through `via: factory` | Add a deploy target when FACTORY's producer and deploy reach tenants (decision 0011, items F to H) | Open |
+| H6 | TENANT | `deploy` is `none`, and 28 of 49 MUST slots are not filled. Many follow FACTORY's status through `via: factory` | Add a deploy target when FACTORY's producer and deploy reach tenants (decision 0011, items F to H) | Already covered. FACTORY's `factory-mov` holds the tenant deploy in a batch Paul put on hold on 2026-12-15, and `factory-vrf` builds the deploy role that trusts a tenant. No new item filed |

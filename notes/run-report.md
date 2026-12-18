@@ -85,7 +85,6 @@ TENANT fills 21 of the 49 MUST slots. It has no deploy, and 22 of its slots foll
 
 ## Next steps for Paul
 
-Paul tagged `v0.1.0` at `5bea373` on 2026-12-18. The FACTORY part of the handoff reached FACTORY's `main` the same day, at `8a0bdce` and then `566d963`.
+Paul tagged `v0.1.0` at `5bea373` on 2026-12-18. The FACTORY part of the handoff reached FACTORY's `main` the same day, at `8a0bdce` and then `566d963`. The TENANT part reached TENANT's `main` at `74b86b2`.
 
-1. Apply H3 and H6 in `notes/handoff.md` to TENANT.
-2. Re-pin `conformance/factory.yaml` to FACTORY's new `main` in the next version.
+1. Re-pin `conformance/factory.yaml` and `conformance/factory-tenant-export.yaml` to their repositories' new `main` in the next version.

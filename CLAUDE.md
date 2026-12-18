@@ -29,6 +29,10 @@ After any change to the source of record, run `npm run generate`, then `npm run 
 | `npm run check:<name>` | Runs one check |
 | `npm test` | Runs the Vitest suite |
 | `npm run typecheck` | Type-checks `scripts/` and `test/` |
+| `pip install --require-hashes -r site-requirements/site.txt`, then `mkdocs build --strict` | Builds the site from `docs/` |
+| `pip install --require-hashes -r site-requirements/pdf.txt`, then `mkdocs build -f mkdocs-pdf.yml` | Builds the PDF |
+
+The `paths` and `refs` checks clone FACTORY and TENANT into `.cache/repos` at their pinned SHAs. Set `AFRA_REPO_CACHE` to use another directory.
 
 Each check failure prints one line: `CHECK <name> FAILED: <identifier>`. Requirements are in `specs/SPEC-RA-001.md`; each test title starts with the requirement ID it verifies.
 

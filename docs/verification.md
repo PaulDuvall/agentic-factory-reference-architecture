@@ -19,7 +19,10 @@ Every version, pin and SHA below was checked on 2026-12-18 against the source na
 | ajv-formats | 3.0.1 | npm registry, latest on 2026-12-18 |
 | @types/node | 24.19.5 | npm registry. Latest is 26.x; the 24.x line matches the Node.js major. |
 | MkDocs | 1.6.1 | PyPI, latest on 2026-12-18 |
-| Material for MkDocs | 9.8.3 | PyPI, latest on 2026-12-18 |
+| Material for MkDocs | 9.8.3 | PyPI, latest on 2026-12-18. It printed an end-of-life date of 2027-05-05; see OPEN-QUESTIONS.md row R6. |
+| mkdocs-with-pdf | 0.9.3 | The pin in DPRA's `requirements.txt` at its commit. It renders with WeasyPrint 70.0. |
+| Python | 3.13 | The version the site requirements were compiled for |
+| uv | 0.11.32 | Compiled the hash-pinned site requirements. FACTORY pins the same version. |
 
 ## Pinned actions {#actions}
 
@@ -28,6 +31,12 @@ Every version, pin and SHA below was checked on 2026-12-18 against the source na
 | actions/checkout | v7.0.1 | `3d3c42e5aac5ba805825da76410c181273ba90b1` | Tag resolved with git ls-remote |
 | actions/setup-node | v7.2.0 | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` | Tag resolved with git ls-remote |
 | actions/setup-python | v7.1.0 | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | Tag resolved with git ls-remote |
+
+## Continuous integration {#ci}
+
+| Run | Commit | Result |
+|---|---|---|
+| [ci run 50333560124](https://github.com/PaulDuvall/agentic-factory-reference-architecture/actions/runs/50333560124) | `9406b5d` | The checks, site and PDF jobs passed on 2026-12-18 |
 
 ## Sources read {#sources}
 

@@ -81,9 +81,12 @@ TENANT fills 21 of the 49 MUST slots. It has no deploy, and 22 of its slots foll
 
 ## Open questions
 
-`OPEN-QUESTIONS.md` holds 26 rows, each with the choice made, the alternative and why. On 2026-12-18 Paul answered the six that needed him first: Q2, Q3, Q5, Q6, C1 and C2. The other 20 stand as recorded until he answers them.
+`OPEN-QUESTIONS.md` holds 27 rows, each with the choice made, the alternative and why. On 2026-12-18 Paul answered the six that needed him first: Q2, Q3, Q5, Q6, C1 and C2. The other 21 stand as recorded until he answers them.
 
 ## Next steps for Paul
 
-1. Apply `notes/handoff.md` to FACTORY and TENANT.
-2. Tag `v0.1.0` once the answers land.
+Paul tagged `v0.1.0` at `5bea373` on 2026-12-18. The FACTORY part of the handoff landed the same day at FACTORY `8a0bdce`.
+
+1. Decide `OPEN-QUESTIONS.md` C6: the model on FACTORY's receipt.
+2. Apply H3 and H6 in `notes/handoff.md` to TENANT.
+3. Re-pin `conformance/factory.yaml` to FACTORY's new `main` in the next version.

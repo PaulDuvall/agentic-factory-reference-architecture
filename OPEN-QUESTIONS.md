@@ -35,6 +35,7 @@ When two sources disagree, the newer one was preferred. The conflict is recorded
 | C3 | DPRA requires an SBOM. None of the three posts names one | The DPRA SBOM row maps to no equivalent | Add an SBOM slot | No newer source asks for one. The agent bill of materials covers agent inputs, not the artifact's packages |
 | C4 | The spine post's URL says "7 stages"; its title says "7 Zones" | Called them zones, as the title and `PROMPT.md` do | Call them stages | "Stage" means a pipeline stage only in this repository |
 | C5 | DPRA rolls back automatically in Prod. The posts do not name rollback; `PROMPT.md`'s tracer profile does | `z6-automatic-rollback` is MUST and a tracer slot | SHOULD, beside progressive deploy | The tracer profile in `PROMPT.md` names it for field service |
+| C6 | AFRA's receipt schema rejects a model `not recorded` (SPEC-RA-001-R21). It accepts an agent-written value labelled `reported`. FACTORY's owner decision D05 keeps the model `not recorded`, because nothing attests it | Kept R21. FACTORY's `z4-receipt` stays partial, and handoff item H4 was not filed in FACTORY | File H4 in FACTORY to revisit D05, or let R21 accept `not recorded` | D05 is Paul's decision, and only he can reverse it or change R21 |
 
 ## Architecture choices the sources leave open
 

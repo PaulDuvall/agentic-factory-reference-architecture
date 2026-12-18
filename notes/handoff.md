@@ -1,6 +1,8 @@
 # Handoff to FACTORY and TENANT
 
-Use this list to change FACTORY and TENANT so they line up with the architecture. This run made none of these changes. It read both repositories at their pins and pushed to neither.
+Use this list to change FACTORY and TENANT so they line up with the architecture. The unattended run made none of these changes. It read both repositories at their pins and pushed to neither.
+
+On 2026-12-18, at Paul's request, a later session applied H1 and H2's data half to FACTORY, and filed the rest as FACTORY backlog items. FACTORY's `main` took them at `8a0bdce`, and its pipeline passed there. FACTORY's `docs/notes/afra-handoff.md` maps each gap to its item. TENANT is unchanged.
 
 | Pin | Repository | Commit |
 |---|---|---|
@@ -9,43 +11,43 @@ Use this list to change FACTORY and TENANT so they line up with the architecture
 
 ## Asked for in `PROMPT.md`
 
-| # | Repository | Change | Why |
-|---|---|---|---|
-| H1 | FACTORY | Add a README line that names the architecture version it conforms to, 0.1.0, and links to `conformance/factory.yaml` in this repository | A reader of FACTORY can then find its slot statuses without knowing this repository exists |
-| H2 | FACTORY | Add a field to each `practices.yaml` entry naming the slot IDs it serves, and a check that fails when an entry names none or names an unknown ID | The mapping lives only here today. P10 and P29 map to no slot; see `OPEN-QUESTIONS.md` A5 |
-| H3 | TENANT | Replace the README, which holds only `# factory-tenant-export`, with what the repository is, the factory release it pins, and a link to `conformance/factory-tenant-export.yaml` here | A customer reading the reference tenant learns nothing from it today |
+| # | Repository | Change | Why | Status |
+|---|---|---|---|---|
+| H1 | FACTORY | Add a README line that names the architecture version it conforms to, 0.1.0, and links to `conformance/factory.yaml` in this repository | A reader of FACTORY can then find its slot statuses without knowing this repository exists | Done in FACTORY `16032d1` |
+| H2 | FACTORY | Add a field to each `practices.yaml` entry naming the slot IDs it serves, and a check that fails when an entry names none or names an unknown ID | The mapping lives only here today. P10 and P29 map to no slot; see `OPEN-QUESTIONS.md` A5 | Data done in FACTORY `5c9d68c`. The check is FACTORY backlog item `factory-sls`, since it changes a protected path |
+| H3 | TENANT | Replace the README, which holds only `# factory-tenant-export`, with what the repository is, the factory release it pins, and a link to `conformance/factory-tenant-export.yaml` here | A customer reading the reference tenant learns nothing from it today | Open |
 
 ## FACTORY's baseline gaps
 
 20 of the 49 MUST slots are not filled at the pin. Each row is a candidate backlog item; the status and note come from `conformance/factory.yaml`.
 
-| Slot | Status | What would fill it |
-|---|---|---|
-| `z2-agent-sandbox` | partial | Branch rules that stop a cloud session pushing to main |
-| `z3-check-runner` | partial | Backlog `s3p`: run the checks of record from code the candidate cannot change |
-| `z3-permission-diff` | gap | A check that compares proposed access policies with a baseline and fails on new access |
-| `z3-scope` | partial | Backlog `x2r`: require every change to align with a signed task |
-| `z3-dependency-stockroom` | partial | A vetted, pinned artifact repository in front of the public registry |
-| `z4-check-attestations` | partial | Sign each check result against the artifact digest |
-| `z4-receipt` | partial | Attest the model (deviation D05), and add signed check results and the factory release |
-| `z4-signer-isolation` | partial | Decision 0002 Phase 3: a separate signer repository called by SHA |
-| `z5-deploy-admission` | partial | Verify every required check from signed results, once `z4-check-attestations` is filled |
-| `z5-release-approval-tiers` | partial | Risk-based routing, and a second approver for the class that needs two |
-| `z6-redacted-telemetry` | gap | Redacted, read-only telemetry for the agent |
-| `z6-sandboxed-diagnosis` | gap | Diagnosis of production failures inside the sandbox |
-| `z6-findings-schema` | partial | Production findings returned through the schema issue triage already uses |
-| `z6-automatic-rollback` | gap | Rollback on an error threshold, once there is a production service |
-| `z7-security-account` | gap | A separate security account for detection and the factory pipeline |
-| `z7-factory-pipeline` | partial | A factory pipeline, separate from the application pipeline, that the agent cannot write |
-| `z7-drift-detection` | partial | A drift monitor that freezes deploys |
-| `z7-break-glass` | partial | Break-glass access that expires on its own |
-| `z7-factory-change-approval` | partial | Measure human involvement after code exists as a defect |
-| `z7-factory-release` | partial | Name the factory release on the receipt, and have admission check it |
+| Slot | Status | What would fill it | FACTORY backlog item |
+|---|---|---|---|
+| `z2-agent-sandbox` | partial | Branch rules that stop a cloud session pushing to main | `who-gets-the-keys-s3p` |
+| `z3-check-runner` | partial | Backlog `s3p`: run the checks of record from code the candidate cannot change | `who-gets-the-keys-s3p` |
+| `z3-permission-diff` | gap | A check that compares proposed access policies with a baseline and fails on new access | `factory-pmd` |
+| `z3-scope` | partial | Backlog `x2r`: require every change to align with a signed task | `who-gets-the-keys-x2r` |
+| `z3-dependency-stockroom` | partial | A vetted, pinned artifact repository in front of the public registry | `factory-dsr` |
+| `z4-check-attestations` | partial | Sign each check result against the artifact digest | `who-gets-the-keys-e6r` |
+| `z4-receipt` | partial | Attest the model (deviation D05), and add signed check results and the factory release | `who-gets-the-keys-e6r` |
+| `z4-signer-isolation` | partial | Decision 0002 Phase 3: a separate signer repository called by SHA | `factory-sgn` |
+| `z5-deploy-admission` | partial | Verify every required check from signed results, once `z4-check-attestations` is filled | `who-gets-the-keys-e6r`, `who-gets-the-keys-g4e` |
+| `z5-release-approval-tiers` | partial | Risk-based routing, and a second approver for the class that needs two | `who-gets-the-keys-g4e` |
+| `z6-redacted-telemetry` | gap | Redacted, read-only telemetry for the agent | `factory-fld` |
+| `z6-sandboxed-diagnosis` | gap | Diagnosis of production failures inside the sandbox | `factory-fld` |
+| `z6-findings-schema` | partial | Production findings returned through the schema issue triage already uses | `factory-fld` |
+| `z6-automatic-rollback` | gap | Rollback on an error threshold, once there is a production service | `factory-fld` |
+| `z7-security-account` | gap | A separate security account for detection and the factory pipeline | `factory-sec` |
+| `z7-factory-pipeline` | partial | A factory pipeline, separate from the application pipeline, that the agent cannot write | `factory-vrf` |
+| `z7-drift-detection` | partial | A drift monitor that freezes deploys | `factory-dft` |
+| `z7-break-glass` | partial | Break-glass access that expires on its own | `factory-bgx` |
+| `z7-factory-change-approval` | partial | Measure human involvement after code exists as a defect | `who-gets-the-keys-m8d` |
+| `z7-factory-release` | partial | Name the factory release on the receipt, and have admission check it | `factory-vrf`, `factory-rel` |
 
 ## Other findings from the run
 
-| # | Repository | Finding | Suggested change |
-|---|---|---|---|
-| H4 | FACTORY | The receipt records `MODEL not recorded`. This repository's receipt schema rejects that value (SPEC-RA-001-R21) | Record the model from a source the agent cannot write, and mark its basis as attested |
-| H5 | FACTORY | `tenant.json` names its protected paths as a file path, `specs/protected-paths.txt`, while `floors.json` lists them inline | Pick one form, so a tenant contract translates without reading a second file |
-| H6 | TENANT | `deploy` is `none`, and 28 of 49 MUST slots are not filled. Many follow FACTORY's status through `via: factory` | Add a deploy target when FACTORY's producer and deploy reach tenants (decision 0011, items F to H) |
+| # | Repository | Finding | Suggested change | Status |
+|---|---|---|---|---|
+| H4 | FACTORY | The receipt records `MODEL not recorded`. This repository's receipt schema rejects that value (SPEC-RA-001-R21) | Record the model from a source the agent cannot write, and mark its basis as attested | Not filed. It conflicts with FACTORY owner decision D05. See `OPEN-QUESTIONS.md` C6 |
+| H5 | FACTORY | `tenant.json` names its protected paths as a file path, `specs/protected-paths.txt`, while `floors.json` lists them inline | Pick one form, so a tenant contract translates without reading a second file | Withdrawn on 2026-12-18 as a misread. `tenant.json` names the file that holds the protected-path list. `floors.json` sets the paths that list must cover |
+| H6 | TENANT | `deploy` is `none`, and 28 of 49 MUST slots are not filled. Many follow FACTORY's status through `via: factory` | Add a deploy target when FACTORY's producer and deploy reach tenants (decision 0011, items F to H) | Open |

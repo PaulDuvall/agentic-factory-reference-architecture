@@ -1,0 +1,3 @@
+The producer starts the agent without a person at a terminal. FACTORY [decision 0004](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/decisions/0004-factory-model.md#runner-producer-phase-d) runs the agent headless from one task file, with fixed flags.
+
+The output is a patch, and the [checks](3-stations.md#z3-check-runner) decide what happens to it. The producer holds model access only, as the execution plane in [decision 0011](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/decisions/0011-factory-and-tenants.md#four-planes) describes.

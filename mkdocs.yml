@@ -1,0 +1,51 @@
+# Site for the generated pages under docs/. Build with: mkdocs build --strict
+site_name: Agentic Factory Reference Architecture
+site_description: Tool-agnostic slots, invariants and evidence for a secure agentic software factory.
+repo_url: https://github.com/PaulDuvall/agentic-factory-reference-architecture
+repo_name: agentic-factory-reference-architecture
+edit_uri: ""
+docs_dir: docs
+strict: true
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - toc.follow
+markdown_extensions:
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+nav:
+  - Home: index.md
+  - Zones:
+      - zones/1-engineering.md
+      - zones/2-head-of-the-line.md
+      - zones/3-stations.md
+      - zones/4-traceability.md
+      - zones/5-shipping-dock.md
+      - zones/6-field-service.md
+      - zones/7-plant-security.md
+  - Architecture types:
+      - types/delivery-line.md
+      - types/factory-line.md
+      - types/tenant-contract.md
+  - Profiles: profiles.md
+  - Principals: principals.md
+  - Metrics: metrics.md
+  - Interfaces: interfaces.md
+  - Coverage: coverage.md
+  - Implementations:
+      - implementations/factory.md
+      - implementations/factory-tenant-export.md
+      - implementations/template.md
+  - Relation to other reference architectures: relation.md
+  - Verification: verification.md

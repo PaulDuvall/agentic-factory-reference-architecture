@@ -1,0 +1,3 @@
+The [stations](https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks) count only if code the change cannot edit runs them. [Decision 0011](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/decisions/0011-factory-and-tenants.md#four-planes) keeps check code in the factory, pinned by SHA, and runs it on every push.
+
+The receipt post's [scenario B18](https://www.paulmduvall.com/no-receipt-no-deploy/#the-agent-loosens-its-own-checks) shows the risk. One added line in the pipeline file lets a failed check stop failing the job. Running checks from outside the tenant closes that route.

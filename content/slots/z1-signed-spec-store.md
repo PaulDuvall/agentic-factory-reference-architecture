@@ -1,0 +1,3 @@
+The spec is the first artifact a person signs, and every later station checks against it. [Zone 1 of the spine post](https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#1-engineering-signed-spec) says a human signs the spec. The agent can propose spec changes but cannot loosen its own guardrails.
+
+FACTORY [decision 0004](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/decisions/0004-factory-model.md#signed-intent-checked-delivery-owner-decision-2026-11-16) starts every delivery from signed intent. If the agent could write this store, every check downstream would measure the change against the agent's own words.

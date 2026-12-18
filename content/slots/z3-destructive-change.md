@@ -1,0 +1,3 @@
+An agent with no production access can still ship a destructive change through generated code. The [checks post](https://www.paulmduvall.com/automated-checks-in-agentic-factories/#infrastructure-and-pipeline) asks for a check on plans and migrations. It fails on deleting or replacing stateful resources, or dropping tables or columns.
+
+When builders mean the change, a human approves it and the receipt records the approval. This is the irreversible action the [spine post](https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#5-shipping-dock-production-admission) says a human approves. Do not rely on a resource-level protection flag alone, since the agent can delete it with the resource.

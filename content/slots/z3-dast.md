@@ -1,0 +1,3 @@
+The [spine post](https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks) lists DAST among the checks to keep. It tests the running application from outside, before it reaches production.
+
+[DPRA](https://github.com/aws-samples/aws-deployment-pipeline-reference-architecture/blob/eade93a043c39302d2fbb17b9a36acc0045fc761/docs/application-pipeline/index.md#test-gamma) marks DAST recommended rather than required. This architecture follows the newer spine post and makes it MUST. The conflict is logged in [OPEN-QUESTIONS.md](https://github.com/PaulDuvall/agentic-factory-reference-architecture/blob/main/OPEN-QUESTIONS.md).

@@ -1,0 +1,11 @@
+# PDF build of the same site, as DPRA offers. Build with: mkdocs build -f mkdocs-pdf.yml
+# Not strict: mkdocs-with-pdf 0.9.3 reports its own rewritten in-page anchors as errors.
+# The HTML build in mkdocs.yml stays strict and validates every link and anchor.
+INHERIT: mkdocs.yml
+strict: false
+plugins:
+  - search
+  - with-pdf:
+      author: Agentic Factory Reference Architecture
+      cover_subtitle: Slots, invariants and evidence
+      output_path: pdf/agentic-factory-reference-architecture.pdf

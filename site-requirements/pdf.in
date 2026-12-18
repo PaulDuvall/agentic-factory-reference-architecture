@@ -1,0 +1,2 @@
+-r site.in
+mkdocs-with-pdf==0.9.3

@@ -15,7 +15,7 @@ Use this report to see what the unattended run of `PROMPT.md` built, what it cou
 | Principals and metrics | 8 principals, 9 source-named metrics | `architecture/principals.yaml`, `architecture/metrics.yaml` |
 | Schemas | 13, JSON Schema 2020-12, including receipt claims and the tenant contract | `schemas/` |
 | Conformance files | FACTORY, TENANT and a template that lists every slot as gap | `conformance/` |
-| Crosswalks | DPRA 34 rows, CNCF Secure Software Factory 24 rows, SLSA v1.2 Build track 12 rows. Agent Baseline not fetched | `crosswalks/` |
+| Crosswalks | DPRA 34 rows, CNCF Secure Software Factory 24 rows, SLSA v1.2 Build track 12 rows, Agent Baseline 106 rows | `crosswalks/` |
 | Narrative fragments | 82: introduction, 7 zones, 3 types, 63 slots and 8 page intros | `content/` |
 | Generated pages | 21 pages under `docs/`, plus `README.md` | `scripts/generate.ts` |
 | Checks | 13, in the order `PROMPT.md` sets, stopping at the first failure | `scripts/checks.ts` |
@@ -23,13 +23,15 @@ Use this report to see what the unattended run of `PROMPT.md` built, what it cou
 | Site | MkDocs Material, built with `--strict` and anchor validation; a PDF build as DPRA offers | `mkdocs.yml`, `mkdocs-pdf.yml`, `site-requirements/` |
 | CI | `permissions: {}`, every action pinned by full SHA, no cache | `.github/workflows/ci.yml` |
 
-28 slots have no row in any crosswalk. Most are agent-specific, such as the sandbox, the task card and the independent validator.
+15 slots have no row in any crosswalk, such as the independent validator and break-glass access. Before the Agent Baseline mapping, 28 had none. That mapping alone covers 13 slots, including the sandbox, the credential boundary and the task card.
+
+One mapped row shows a difference, not a gap. The Agent Baseline paper lets a prompt, message or ticket start a run. AFRA lets only a signed spec or task change start work.
 
 ## What failed or was worked around
 
 | Item | What happened | What the run did |
 |---|---|---|
-| Agent Baseline | The proxy refused `agentbaseline.org`. The session's tool policy refused a scrape through another service | Recorded the URL and error in `crosswalks/agent-baseline.yaml` with no rows. `OPEN-QUESTIONS.md` R4 |
+| Agent Baseline | The proxy refused `agentbaseline.org`. The session's tool policy refused a scrape through another service | Read the paper from `agentbaseline/agentbaseline` at `d842a1b` and mapped it. `OPEN-QUESTIONS.md` R4 |
 | DPRA and SLSA sites | The proxy refused `aws-samples.github.io` and `slsa.dev` | Read both from their source repositories, pinned by SHA. `OPEN-QUESTIONS.md` R3 |
 | PDF strict mode | mkdocs-with-pdf 0.9.3 counts its own rewritten anchors as 35 errors | The PDF builds without strict mode. The HTML build stays strict. `OPEN-QUESTIONS.md` R5 |
 | `PROMPT.md` | Not in the repository at the start | Committed from the opening message. `OPEN-QUESTIONS.md` R1 |
@@ -89,11 +91,9 @@ TENANT fills 21 of the 50 MUST slots. It has no deploy, and 22 of its slots foll
 | Q5 | Who owns the receipt schema |
 | Q6 | Whether the shipping dock keeps its own tracer row |
 | C1, C2 | DAST is MUST and progressive deploy is SHOULD, against DPRA's levels |
-| R4 | The Agent Baseline crosswalk has no rows. Its paper is now pinned but not yet mapped |
 
 ## Next steps for Paul
 
 1. Answer the rows above in `OPEN-QUESTIONS.md`.
-2. Map the pinned Agent Baseline paper, `agentbaseline/agentbaseline/software-factory/software-factory.md` at `d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283`, into `crosswalks/agent-baseline.yaml`.
-3. Apply `notes/handoff.md` to FACTORY and TENANT.
-4. Tag `v0.1.0` once the answers land.
+2. Apply `notes/handoff.md` to FACTORY and TENANT.
+3. Tag `v0.1.0` once the answers land.

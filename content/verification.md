@@ -44,7 +44,7 @@ Every version, pin and SHA below was checked on 2026-12-18 against the source na
 | DPRA, aws-samples/aws-deployment-pipeline-reference-architecture | `eade93a043c39302d2fbb17b9a36acc0045fc761` | Cloned. The published site was refused by the network proxy. |
 | CNCF Secure Software Factory, cncf/tag-security | `5fb87f474808e02e7786d7c5548e65ffc1a6e29e` | Cloned |
 | SLSA v1.2, slsa-framework/slsa | `ae7fc76215004e8fae250c877eff8919bf048e3b` | Cloned. The published site was refused by the network proxy. |
-| Agent Baseline reference architecture | None | Not read. The network proxy refused the host. See [OPEN-QUESTIONS.md](https://github.com/PaulDuvall/agentic-factory-reference-architecture/blob/main/OPEN-QUESTIONS.md). |
+| Agent Baseline, agentbaseline/agentbaseline | `d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283` | Cloned. The published site was refused by the network proxy. |
 
 ## Tool names {#tool-names}
 

@@ -1,13 +1,609 @@
 # Crosswalk: maps each control of an external architecture to AFRA slot IDs, or to no-equivalent.
 id: "agent-baseline"
-title: "Agent Baseline reference architecture"
-publisher: "agentbaseline.org"
-version: "Version 1"
+title: "The Secure Software Factory: A Reference Architecture"
+publisher: "Agent Baseline (agentbaseline/agentbaseline)"
+version: "Version 1, October 13, 2026"
 url: "https://agentbaseline.org/reference-architecture"
 read_from:
-  - https://agentbaseline.org/reference-architecture
+  - agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283
+  - agentbaseline/agentbaseline/software-factory/boundaries.yaml@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283
+  - agentbaseline/agentbaseline/software-factory/levels.yaml@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283
 read_on: "2026-12-18"
-status: not-fetched
-fetch_error: "The session's network proxy refused agentbaseline.org (HTTP 403 on CONNECT), and the tool policy refused a scrape through another service. On 2026-12-18 the source was found on GitHub and pinned at agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283, SHA-256 1ff29872bbb029b5b48f448e3a0e91d89be8feb82bf84a14ef6aaa61ad6a1e47. A scan found no hidden Unicode characters. Its controls are not yet mapped, and no rows were mapped from memory."
-scope: "Not yet read. The pinned paper's title and version line match the source PROMPT.md names. The crosswalk stays empty until its controls are mapped."
-rows: []
+status: read
+scope: "The paper sets runtime controls for autonomous agents across four boundaries: sandbox, network, supply chain, and identity and access. It adds execution and observability, and three autonomy levels. AFRA covers the delivery line: signed intent, task cards, checks of record, signed receipts, deploy admission and plant security. Where the two overlap, AFRA's slots act at build and delivery time, and the paper's controls act on each run. Kill switches, grant revocation, resource and spend budgets, and drift watching have no AFRA slot. The 21 rows that cite Agent Baseline control IDs map from the names the paper gives; the controls' own definitions were not read. The site agentbaseline.org was unreachable, so the paper was read from GitHub at a pinned commit."
+rows:
+  - id: two-layer-control-principle
+    section: "Why autonomy changes security"
+    control: "A factory needs two layers of control. Outside the loop, the runtime determines what the agent can actually do."
+    maps_to: [z2-agent-sandbox, z2-egress-allowlist, z2-credential-boundary]
+    note: "Principle-level fit. AFRA zone 2 enforces limits outside the agent, but the paper states the principle, not a slot."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#why-autonomy-changes-security
+  - id: trusted-enforcement-and-factory-config
+    section: "Threat model and trust assumptions"
+    control: "The execution layer and the factory's own code and configuration are trusted, and change only through review, never during a run."
+    maps_to: [z1-factory-pin, z7-factory-pipeline]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#threat-model-and-trust-assumptions
+  - id: four-security-boundaries
+    section: "The four security boundaries"
+    control: "Sandbox, network, supply chain, and identity and access, each holding independently of the agent."
+    maps_to: no-equivalent
+    note: "AFRA uses seven zones on a delivery line, not four runtime boundaries. Names are listed in boundaries.yaml."
+    source: agentbaseline/agentbaseline/software-factory/boundaries.yaml@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283
+  - id: boundary-sandbox-invariant
+    section: "Sandbox: where its code runs"
+    control: "Agent code runs only in an isolated sandbox it can't change or escape, with no access to the host or other tasks, and that isolation is tested."
+    maps_to: [z2-agent-sandbox]
+    note: "AFRA gives read-only specs and no route to trunk or production. It does not require escape testing."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox-where-its-code-runs
+  - id: boundary-network-invariant
+    section: "Network: which systems and operations it can reach"
+    control: "Once the sandbox starts, nothing gets in or out except through paths the agent can't reconfigure or bypass."
+    maps_to: [z2-egress-allowlist]
+    note: "AFRA allowlists hosts. The paper also enforces down to operation and resource, and requires inbound denial."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#network-which-systems-and-operations-it-can-reach
+  - id: boundary-supply-chain-invariant
+    section: "Supply chain: which components and sources it can use"
+    control: "Everything the factory is built from, takes in, or reaches comes from approved sources the agent didn't choose."
+    maps_to: [z3-dependency-allowlist, z3-dependency-stockroom]
+    note: "Covers packages. The paper also covers images, harnesses, skills, models and MCP servers, which AFRA does not name."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#supply-chain-which-components-and-sources-it-can-use
+  - id: boundary-supply-chain-no-credentials
+    section: "Supply chain: which components and sources it can use"
+    control: "Nothing entering the sandbox carries credentials."
+    maps_to: [z2-credential-boundary, z3-secrets]
+    note: "z3-secrets fails a change that puts a secret in the working tree. It does not screen inputs or responses entering the sandbox."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#supply-chain-which-components-and-sources-it-can-use
+  - id: boundary-identity-never-holds-credentials
+    section: "Identity and access: who the agent acts for and what it may do"
+    control: "An agent never holds credentials, and can't grant itself more, whatever its inputs say."
+    maps_to: [z2-credential-boundary]
+    note: "AFRA keeps production, signing and deploy credentials away from the agent. It does not cover self-grant of runtime access."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access-who-the-agent-acts-for-and-what-it-may-do
+  - id: boundary-identity-task-scoped-access
+    section: "Identity and access: who the agent acts for and what it may do"
+    control: "An agent can use only the access granted for its task."
+    maps_to: [z1-task-card, z3-scope]
+    note: "Partial. AFRA scopes by task card and file paths. The paper scopes runtime access through an authorization service."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access-who-the-agent-acts-for-and-what-it-may-do
+  - id: boundary-identity-high-impact-approval
+    section: "Identity and access: who the agent acts for and what it may do"
+    control: "High-impact actions need approval the agent can't give."
+    maps_to: [z1-approver-hardware-key, z5-release-approval-tiers]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access-who-the-agent-acts-for-and-what-it-may-do
+  - id: boundary-identity-factory-controls-approval
+    section: "Identity and access: who the agent acts for and what it may do"
+    control: "Changes to the factory's own controls need approval the agent can't give."
+    maps_to: [z7-approval-policy, z3-signature-verification]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access-who-the-agent-acts-for-and-what-it-may-do
+  - id: boundary-identity-no-change-during-run
+    section: "Identity and access: who the agent acts for and what it may do"
+    control: "The factory doesn't change during a run."
+    maps_to: [z1-factory-pin]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access-who-the-agent-acts-for-and-what-it-may-do
+  - id: execution-start-stop-invariant
+    section: "Execution"
+    control: "Agents start and stop only through the execution layer, inside all four boundaries, and an agent doesn't start if a required enforcement point is down."
+    maps_to: [z2-signed-task-producer]
+    note: "Partial. AFRA starts the agent from a signed task card. It has no check that an enforcement point is up."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#execution
+  - id: observability-tamper-evident-record-invariant
+    section: "Observability"
+    control: "Every run leaves a tamper-evident record, out of any agent's reach, and a run that can't produce it fails closed."
+    maps_to: [z4-receipt, z4-check-attestations]
+    note: "AFRA's receipt is one per change, not one per run. The paper requires events from every boundary."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#observability
+  - id: execution-kill-switch
+    section: "Execution"
+    control: "Agents can be stopped on demand through the execution layer."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#execution
+  - id: observability-runtime-monitoring
+    section: "Observability"
+    control: "Monitoring catches agents that thrash or drift while work is underway."
+    maps_to: no-equivalent
+    note: "AFRA's z7-drift-detection finds configuration drift, not agent drift from its task."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#observability
+  - id: three-levels-of-autonomy
+    section: "Three levels of autonomy"
+    control: "Human-Orchestrated, Workflow-Orchestrated and Agent-Orchestrated factory levels."
+    maps_to: no-equivalent
+    note: "AFRA defines no autonomy levels. The paper's four boundaries stay the same across all three."
+    source: agentbaseline/agentbaseline/software-factory/levels.yaml@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283
+  - id: level-1-developer-reviews-result
+    section: "Level 1: Human-Orchestrated Factory"
+    control: "The developer reviews the result instead of approving each command."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#level-1-human-orchestrated-factory
+  - id: level-2-fresh-sandbox-per-run
+    section: "Level 2: Workflow-Orchestrated Factory"
+    control: "Every run gets a fresh sandbox."
+    maps_to: [z2-agent-sandbox]
+    note: "Partial. z2-agent-sandbox does not require a fresh sandbox for each run."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#level-2-workflow-orchestrated-factory
+  - id: level-3-orchestrator-proposes-not-grants
+    section: "Level 3: Agent-Orchestrated Factory"
+    control: "The orchestrator proposes each task's profile and scope, and the authorization service alone grants access."
+    maps_to: [z1-task-card]
+    note: "Partial. AFRA's task card is written by the team, not proposed by an orchestrator and granted by a separate service."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#level-3-agent-orchestrated-factory
+  - id: level-3-monitoring-agent
+    section: "Level 3: Agent-Orchestrated Factory"
+    control: "A monitoring agent watches signals and work in progress, and can flag and request but never grant or approve."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#level-3-agent-orchestrated-factory
+  - id: level-3-deploys-follow-approval-and-rollback
+    section: "Level 3: Agent-Orchestrated Factory"
+    control: "Deploys follow the same approval rules as any high-impact action and can be rolled back."
+    maps_to: [z5-release-approval-tiers, z6-automatic-rollback]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#level-3-agent-orchestrated-factory
+  - id: level-3-dark-factory-approval
+    section: "Level 3: Agent-Orchestrated Factory"
+    control: "A dark factory approves bounded classes of work automatically as results show they are reliable, with a person still accountable."
+    maps_to: [z5-release-approval-tiers]
+    note: "Partial. AFRA sets zero, one or two human approvals per change class in signed policy."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#level-3-agent-orchestrated-factory
+  - id: profile-authenticated-tamper-evident
+    section: "Profiles & Configuration"
+    control: "From Level 2 onward, the profile must be authenticated and tamper-evident, and the runtime refuses to start when it can't verify it."
+    maps_to: [z1-tenant-manifest, z4-agent-bill-of-materials]
+    note: "Partial. AFRA's manifest is one protected file for the tenant. It does not bind a signed profile to the sandbox at launch."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#profiles-configuration
+  - id: authorizing-task-scope-from-trusted-context
+    section: "Authorizing a task"
+    control: "The authorization service anchors each decision in trusted context and sends anything outside policy to a person."
+    maps_to: [z3-scope, z7-approval-policy]
+    note: "Partial. AFRA checks scope against the card and routes loosening to a person. It does not use run identity or signal source."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#authorizing-a-task
+  - id: local-coding-agent-network-rules
+    section: "Securing a local coding agent"
+    control: "Block private networks, cloud metadata endpoints, direct IP connections, unapproved DNS and arbitrary HTTP/S, and run tests that need containers inside the sandbox."
+    maps_to: [z2-egress-allowlist, z2-agent-sandbox]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#securing-a-local-coding-agent
+  - id: local-coding-agent-package-cooldown
+    section: "Securing a local coding agent"
+    control: "New package versions must wait out a cooldown before the agent can install them."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#securing-a-local-coding-agent
+  - id: factory-deepens-across-levels-table
+    section: "How the factory deepens across levels"
+    control: "Each boundary and component deepens from a developer's machine (Level 1) to a fresh sandbox per task (Level 2) to per-agent sandboxes and scope (Level 3)."
+    maps_to: [z2-agent-sandbox]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#how-the-factory-deepens-across-levels
+  - id: ab-outcome-discover
+    section: "Mapping to Agent Baseline"
+    control: "Discover: know every component, agent and profile the factory uses, and keep its code and configuration version-controlled."
+    maps_to: [z4-agent-bill-of-materials, z1-factory-pin]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-outcome-constrain
+    section: "Mapping to Agent Baseline"
+    control: "Constrain: run each agent in a sandbox, behind an egress proxy, with only the access its profile allows."
+    maps_to: [z2-agent-sandbox, z2-egress-allowlist]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-outcome-authorize
+    section: "Mapping to Agent Baseline"
+    control: "Authorize: give each agent its own identity and task-scoped access, with short-lived credentials attached outside the sandbox."
+    maps_to: [z2-credential-boundary, z1-task-card]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-outcome-observe
+    section: "Mapping to Agent Baseline"
+    control: "Observe: record every agent action in an audit log the agent can't reach, and watch for thrash and drift."
+    maps_to: [z4-receipt, z4-transparency-log]
+    note: "Thrash and drift watching has no AFRA equivalent."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-outcome-validate
+    section: "Mapping to Agent Baseline"
+    control: "Validate: check every input before agents use it, and every output before it moves to the next step or ships."
+    maps_to: [z1-untrusted-input-quarantine, z3-check-runner]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-outcome-respond
+    section: "Mapping to Agent Baseline"
+    control: "Respond: revoke an agent's access, stop its sandbox, quarantine what it produced, and roll back a deployed change."
+    maps_to: [z6-automatic-rollback]
+    note: "Partial. Only rollback has a slot. Revocation, sandbox stop and quarantine of outputs have none."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-aut-01-attribution
+    section: "Mapping to Agent Baseline"
+    control: "Action attribution (AUT-01)."
+    level: "Level 1"
+    maps_to: [z4-receipt]
+    note: "Partial. The receipt attributes each change to its intent and inputs, not each agent action."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-aut-02-task-authority
+    section: "Mapping to Agent Baseline"
+    control: "Purpose and task-bound authority (AUT-02)."
+    level: "Level 1"
+    maps_to: [z1-task-card, z3-scope]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-aut-04-jit-credentials
+    section: "Mapping to Agent Baseline"
+    control: "Just-in-time credentials (AUT-04)."
+    level: "Level 1"
+    maps_to: [z2-credential-boundary, z5-deploy-identity]
+    note: "Partial. Only the deploy identity is short-lived. The agent holds no credentials at all."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-con-03-isolated-execution
+    section: "Mapping to Agent Baseline"
+    control: "Isolated execution (CON-03)."
+    level: "Level 1"
+    maps_to: [z2-agent-sandbox]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-val-03-artifact-testing
+    section: "Mapping to Agent Baseline"
+    control: "Testing of agent-generated artifacts (VAL-03)."
+    level: "Level 1"
+    maps_to: [z3-check-runner, z3-acceptance-tests]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-con-01-admission
+    section: "Mapping to Agent Baseline"
+    control: "Admission enforcement (CON-01)."
+    level: "Level 2"
+    maps_to: [z3-dependency-stockroom, z3-dependency-allowlist]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-con-04-capability-profiles
+    section: "Mapping to Agent Baseline"
+    control: "Use-case-scoped capability profiles (CON-04)."
+    level: "Level 2"
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-aut-03-delegation
+    section: "Mapping to Agent Baseline"
+    control: "Delegation attenuation (AUT-03)."
+    level: "Level 2"
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-aut-05-07-approval
+    section: "Mapping to Agent Baseline"
+    control: "Independent approval and step-up verification (AUT-05, AUT-07)."
+    level: "Level 2"
+    maps_to: [z1-approver-hardware-key, z5-release-approval-tiers]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-aut-06-fail-closed
+    section: "Mapping to Agent Baseline"
+    control: "Fail-closed authorization (AUT-06)."
+    level: "Level 2"
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-dis-01-04-registries
+    section: "Mapping to Agent Baseline"
+    control: "Agent and component registries (DIS-01, DIS-04)."
+    level: "Level 2"
+    maps_to: [z4-agent-bill-of-materials]
+    note: "Partial. AFRA lists the skills, settings and packages for each run, pinned by hash. It is not a registry."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-dis-05-composition
+    section: "Mapping to Agent Baseline"
+    control: "Composition mapping (DIS-05)."
+    level: "Level 2"
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-obs-01-02-06-telemetry
+    section: "Mapping to Agent Baseline"
+    control: "Agent-native telemetry and evidence integrity (OBS-01, OBS-06), and end-to-end correlation (OBS-02)."
+    level: "Level 2"
+    maps_to: [z4-receipt, z4-transparency-log, z3-trace]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-val-02-component-testing
+    section: "Mapping to Agent Baseline"
+    control: "First-party component testing (VAL-02)."
+    level: "Level 2"
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-res-01-revocation
+    section: "Mapping to Agent Baseline"
+    control: "Immediate revocation (RES-01)."
+    level: "Level 2"
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-res-02-quarantine
+    section: "Mapping to Agent Baseline"
+    control: "Component quarantine (RES-02)."
+    level: "Level 2"
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-obs-03-04-drift-unintended
+    section: "Mapping to Agent Baseline"
+    control: "Drift monitoring and unintended action detection (OBS-03, OBS-04)."
+    level: "Level 3"
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-val-01-agent-security-testing
+    section: "Mapping to Agent Baseline"
+    control: "Agent-specific security testing (VAL-01)."
+    level: "Level 3"
+    maps_to: no-equivalent
+    note: "AFRA's SAST and DAST test code and running applications, not agent behavior."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-val-04-outcome
+    section: "Mapping to Agent Baseline"
+    control: "Outcome validation (VAL-04)."
+    level: "Level 3"
+    maps_to: [z1-customer-confirmed-criteria]
+    note: "Partial. AFRA records customer confirmation of criteria before code exists. It does not measure outcomes after release."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-res-03-impact-scoping
+    section: "Mapping to Agent Baseline"
+    control: "Impact scoping (RES-03)."
+    level: "Level 3"
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: ab-control-dis-07-discovery
+    section: "Mapping to Agent Baseline"
+    control: "Automated discovery and reconciliation (DIS-07)."
+    level: "Level 3"
+    maps_to: [z7-drift-detection]
+    note: "Partial. AFRA finds changes with no attested run or signed trace."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#mapping-to-agent-baseline
+  - id: app-sandbox-profile-config
+    section: "Sandbox"
+    control: "Configure each sandbox from the agent's profile, which sets its image, isolation level, action policy and resource limits."
+    maps_to: [z2-agent-sandbox]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-isolation-matches-risk
+    section: "Sandbox"
+    control: "Match isolation to the risk of the job: a container for trusted work, and a microVM for untrusted or high-risk code."
+    maps_to: [z2-agent-sandbox]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-hardened-image-refuse
+    section: "Sandbox"
+    control: "Start sandboxes only from a hardened, approved image with authenticated, tamper-evident runtime configuration, and refuse to start when that can't be verified."
+    maps_to: [z2-agent-sandbox]
+    note: "Partial. AFRA's sandbox is an environment the team defines. It does not state image attestation or refusal to start."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-action-policy
+    section: "Sandbox"
+    control: "Enforce the profile's action policy at the boundary: allowed commands, tool calls, processes, and syscalls."
+    maps_to: [z2-agent-sandbox]
+    note: "Partial. AFRA names no command or syscall policy."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-only-needed-data
+    section: "Sandbox"
+    control: "Put only the repositories, files, and data the task needs into the sandbox."
+    maps_to: [z2-agent-sandbox]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-confined-writes
+    section: "Sandbox"
+    control: "Confine writes to the task workspace, mount system paths read-only, and give the agent no access to the host."
+    maps_to: [z2-agent-sandbox]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-unprivileged
+    section: "Sandbox"
+    control: "Run the agent unprivileged, with no root access and no access to the container runtime socket or host devices."
+    maps_to: [z2-agent-sandbox]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-nested-test-isolation
+    section: "Sandbox"
+    control: "Run tests that need containers or services inside the sandbox's own isolation."
+    maps_to: [z2-agent-sandbox]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-resource-time-limits
+    section: "Sandbox"
+    control: "Enforce resource and time limits, so a runaway agent can't exhaust compute or run up cost."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-destroy-mediate-paths
+    section: "Sandbox"
+    control: "Destroy the sandbox when the task ends, and mediate every path in or out."
+    maps_to: [z2-agent-sandbox, z2-egress-allowlist]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-runtime-activity-record
+    section: "Sandbox"
+    control: "Record process, file and network activity from the sandbox runtime, outside the agent's reach."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-sandbox-stop-and-keep-state
+    section: "Sandbox"
+    control: "Be able to stop a sandbox on demand and keep its state as evidence."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
+  - id: app-network-egress-proxy-all-traffic
+    section: "Network"
+    control: "Route all of the agent's traffic through an egress proxy that controls access to inference, registries, APIs and MCPs."
+    maps_to: [z2-egress-allowlist]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#network
+  - id: app-network-block-uninspectable
+    section: "Network"
+    control: "Block traffic the proxy can't inspect or attribute, such as raw sockets, direct IP connections and DNS to unapproved resolvers, and block cloud metadata endpoints."
+    maps_to: [z2-egress-allowlist]
+    note: "Partial. AFRA allowlists hosts. It does not name raw sockets, DNS or metadata endpoints."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#network
+  - id: app-network-default-deny
+    section: "Network"
+    control: "Start from default-deny, and allow only approved destinations permitted by the agent's profile."
+    maps_to: [z2-egress-allowlist]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#network
+  - id: app-network-credentials-at-proxy
+    section: "Network"
+    control: "Attach credentials at the proxy, only to authorized requests, and never pass them into the sandbox."
+    maps_to: [z2-credential-boundary]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#network
+  - id: app-network-protocol-aware-enforcement
+    section: "Network"
+    control: "Enforce each authorization decision down to the API, operation and resource."
+    maps_to: [z2-egress-allowlist]
+    note: "Partial. AFRA enforces at host level, not operation or resource level."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#network
+  - id: app-network-internal-systems-via-gateway
+    section: "Network"
+    control: "Give agents access to internal systems through the egress proxy or a gateway on that network, not by placing the sandbox on the network."
+    maps_to: [z2-egress-allowlist]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#network
+  - id: app-network-inbound-deny
+    section: "Network"
+    control: "Deny inbound traffic by default, and host the factory where it isn't reachable from outside."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#network
+  - id: app-network-block-side-channels
+    section: "Network"
+    control: "Block channels agents could use to communicate with each other outside sanctioned paths."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#network
+  - id: app-network-log-and-monitor
+    section: "Network"
+    control: "Log and monitor traffic, since thrash and drift often show up here first."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#network
+  - id: app-supply-approved-verified-components
+    section: "Supply chain"
+    control: "Build each sandbox only from approved, verified components, including its image, harness, skills and tools, with skills pinned to approved, scanned versions."
+    maps_to: [z4-agent-bill-of-materials]
+    note: "Partial. AFRA records what the agent received for a run. It does not approve the image or harness before the run."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#supply-chain
+  - id: app-supply-admission-point-runtime
+    section: "Supply chain"
+    control: "Admit packages, dependencies and models during a run only through an admission point that serves approved versions and hides unsafe ones."
+    maps_to: [z3-dependency-stockroom, z3-dependency-allowlist]
+    note: "Models are not covered by AFRA's dependency slots."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#supply-chain
+  - id: app-supply-approved-source-set
+    section: "Supply chain"
+    control: "Keep an approved set of sources the agent may reach, such as MCP servers, APIs and registries."
+    maps_to: [z2-egress-allowlist, z3-dependency-allowlist]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#supply-chain
+  - id: app-supply-block-compromised-components
+    section: "Supply chain"
+    control: "Block any component found to be compromised across the whole factory."
+    maps_to: [z3-sca]
+    note: "Partial. AFRA fails locked dependencies with a known vulnerability, unless a signed waiver covers them."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#supply-chain
+  - id: app-supply-provenance-on-artifacts
+    section: "Supply chain"
+    control: "Attach provenance to every artifact the factory produces, such as an SBOM and build attestations, recording the agent, profile, component versions and policy."
+    maps_to: [z4-build-provenance, z4-receipt, z4-agent-bill-of-materials]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#supply-chain
+  - id: app-supply-screen-credentials-both-ways
+    section: "Supply chain"
+    control: "Screen source code, task data and downstream responses for embedded credentials and remove them before they cross into the sandbox."
+    maps_to: [z2-credential-boundary, z3-secrets]
+    note: "Partial. z3-secrets fails a change that adds a secret to the working tree, not inputs and responses."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#supply-chain
+  - id: app-supply-validate-inputs
+    section: "Supply chain"
+    control: "Validate the structure, provenance and type of prompts, PRDs, tickets and signals before the factory acts on them, and add heuristic injection detection where useful."
+    maps_to: [z1-untrusted-input-quarantine, z1-input-provenance, z3-agent-context-scan]
+    note: "Partial. AFRA scans context files for hidden characters. It does not name injection detection."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#supply-chain
+  - id: app-identity-check-requester
+    section: "Identity and access"
+    control: "Before a run starts, check that the person or system asking may use the factory."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access
+  - id: app-identity-own-agent-identity
+    section: "Identity and access"
+    control: "Give every agent its own identity, and record it alongside the identity of any person, agent, ticket or signal it acts for."
+    maps_to: [z4-receipt]
+    note: "Partial. AFRA's receipt binds intent and inputs per change. It does not define an agent identity."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access
+  - id: app-identity-short-lived-task-credentials
+    section: "Identity and access"
+    control: "Issue short-lived, task-scoped credentials only after authorization, and keep them at the proxy."
+    maps_to: [z2-credential-boundary, z5-deploy-identity]
+    note: "Partial. z5-deploy-identity covers short-lived deploy identity only."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access
+  - id: app-identity-bounded-scope-authorization
+    section: "Identity and access"
+    control: "Have the runtime authorization service authorize a bounded scope for each task, weighing the task, profile, delegation, and organizational policy."
+    maps_to: [z1-task-card, z3-scope]
+    note: "Partial. AFRA scopes by card and path. It has no runtime authorization service."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access
+  - id: app-identity-high-impact-step-up
+    section: "Identity and access"
+    control: "Route high-impact actions, such as a deploy or a push to a protected branch, to independent approval or step-up verification."
+    maps_to: [z5-release-approval-tiers, z1-approver-hardware-key, z3-signature-verification]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access
+  - id: app-identity-revoke-grants
+    section: "Identity and access"
+    control: "Offer the ability to revoke any agent's grants at any time through the runtime authorization service."
+    maps_to: no-equivalent
+    note: "z7-break-glass covers emergency human production access, not revocation of agent grants."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access
+  - id: app-identity-audit-log-of-grants
+    section: "Identity and access"
+    control: "Keep a tamper-evident audit log of every grant and action, outside the agent's reach."
+    maps_to: [z4-transparency-log, z4-receipt]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access
+  - id: app-inference-model-gateway-allowlist
+    section: "Inference"
+    control: "Route all inference through the egress proxy to a model gateway, and allow only the models on the approved list and in the agent's profile."
+    maps_to: [z2-egress-allowlist]
+    note: "Partial. AFRA allowlists hosts. Approved models and the gateway are not named."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#inference
+  - id: app-inference-rate-and-spend-budgets
+    section: "Inference"
+    control: "Set rate limits and token and spend budgets per task and per agent."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#inference
+  - id: app-inference-guardrails-optional
+    section: "Inference"
+    control: "Optionally apply guardrails or filters to prompts and responses as defense in depth, while treating responses as untrusted input."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#inference
+  - id: app-inference-data-handling
+    section: "Inference"
+    control: "Apply the organization's data-handling rules to what is sent for inference."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#inference
+  - id: app-execution-receive-request
+    section: "Execution"
+    control: "Receive the request, whether a prompt, a team channel message or a new ticket."
+    maps_to: [z1-signed-spec-store, z1-task-card]
+    note: "Partial, and a difference. The paper lets a prompt, message or ticket start a run. Under z1-untrusted-input-quarantine, only a signed spec or task change starts work."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#execution-1
+  - id: app-execution-profile-start
+    section: "Execution"
+    control: "Start every agent with the profile for its job, and only with access the runtime authorization service has granted."
+    maps_to: [z2-signed-task-producer, z1-task-card]
+    note: "Partial. AFRA has no profile concept or separate authorization grant."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#execution-1
+  - id: app-execution-sequence-work
+    section: "Execution"
+    control: "Sequence the work through the workflow, and decide when artifacts are ready to advance to review and deployment."
+    maps_to: [z3-check-runner]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#execution-1
+  - id: app-execution-failure-handling
+    section: "Execution"
+    control: "Handle failure by retrying failed steps, stopping a run that can't succeed, and leaving a clean record either way."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#execution-1
+  - id: app-observability-define-security-events
+    section: "Observability"
+    control: "Define the security-relevant events each boundary and the execution layer must record, and test that runs record them."
+    maps_to: [z4-receipt]
+    note: "Partial. AFRA's receipt covers one change. It does not define a list of events per boundary."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#observability-1
+  - id: app-observability-run-identifier-link
+    section: "Observability"
+    control: "Link every boundary's records by a shared run identifier."
+    maps_to: [z4-receipt, z3-trace]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#observability-1
+  - id: app-observability-tamper-evident-combined
+    section: "Observability"
+    control: "Keep the combined record tamper-evident and outside any agent's reach."
+    maps_to: [z4-transparency-log, z4-signer-isolation]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#observability-1
+  - id: app-observability-version-config
+    section: "Observability"
+    control: "Version the factory's design configuration and keep prior versions, so every run traces to the exact policy it ran under."
+    maps_to: [z7-factory-release, z1-factory-pin]
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#observability-1
+  - id: app-observability-evals-and-metrics
+    section: "Observability"
+    control: "Track evals and run metrics, such as pass rate, retries per run, time and cost."
+    maps_to: no-equivalent
+    note: "z6-andon-circuit-breaker tracks defects and reverts, not evals, retries or cost."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#observability-1
+  - id: app-observability-evals-before-promotion
+    section: "Observability"
+    control: "Use evals and run metrics to determine whether changes to the factory's skills, tools, models and workflows improve outcomes before promoting them."
+    maps_to: [z7-factory-release]
+    note: "Partial. AFRA versions the factory so tenants adopt changes deliberately. It has no eval check."
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#observability-1
+  - id: app-observability-thrash-drift-watch
+    section: "Observability"
+    control: "Watch for thrash, drift and declining performance, and correct or stop agents that show them."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#observability-1
+  - id: app-observability-capture-prompts
+    section: "Observability"
+    control: "Capture prompts and responses so runs can be evaluated, and protect them with access controls, retention limits and encryption."
+    maps_to: no-equivalent
+    source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#observability-1

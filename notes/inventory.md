@@ -191,5 +191,5 @@ Not in the seed list, each cited from the checks post: IaC, destructive change, 
 |---|---|---|
 | DPRA | `aws-samples/aws-deployment-pipeline-reference-architecture@eade93a043c39302d2fbb17b9a36acc0045fc761`, cloned over git. The site host was refused by this session's proxy | Read |
 | CNCF SSF | `cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e` | Read |
-| Agent Baseline | https://agentbaseline.org/reference-architecture: refused by the proxy (HTTP 403 on CONNECT); a scrape through another service was also refused | Not read |
+| Agent Baseline | `agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283`, cloned over git on 2026-12-18. The site host was refused by this session's proxy | Read |
 | SLSA | `slsa-framework/slsa`, branch `releases/v1.2` at `ae7fc76215004e8fae250c877eff8919bf048e3b`; `www/_data/versions.yml` on `main` names v1.2 as current | Read |

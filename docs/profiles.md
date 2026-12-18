@@ -18,7 +18,7 @@ One control per zone, from the owner's tracer-bullet scope stated 2026-12-03. Th
 | 2 | The agent runs with no production credentials. | [`z2-credential-boundary`](zones/2-head-of-the-line.md#z2-credential-boundary) |
 | 3 | Automated behavioral acceptance tests traced to the spec's criteria. | [`z3-acceptance-tests`](zones/3-stations.md#z3-acceptance-tests), [`z3-trace`](zones/3-stations.md#z3-trace) |
 | 4 | One signed attestation that the tests passed on the exact build. | [`z4-check-attestations`](zones/4-traceability.md#z4-check-attestations) |
-| 5 | Deploy refuses an artifact without that attestation. | [`z5-admission-verifier`](zones/5-shipping-dock.md#z5-admission-verifier) |
+| 5 | Deploy refuses an artifact without that attestation. | [`z5-deploy-admission`](zones/5-shipping-dock.md#z5-deploy-admission) |
 | 6 | Error rate triggers automatic rollback; the failure becomes a new acceptance criterion. | [`z6-findings-schema`](zones/6-field-service.md#z6-findings-schema), [`z6-automatic-rollback`](zones/6-field-service.md#z6-automatic-rollback) |
 | 7 | The agent cannot write the pipeline definition; a security account alerts on any change; a human reviews each alert. | [`z7-security-account`](zones/7-plant-security.md#z7-security-account), [`z7-factory-pipeline`](zones/7-plant-security.md#z7-factory-pipeline), [`z7-drift-detection`](zones/7-plant-security.md#z7-drift-detection) |
 
@@ -30,7 +30,7 @@ One control per zone, from the owner's tracer-bullet scope stated 2026-12-03. Th
 | 3 | [`z3-acceptance-tests`](zones/3-stations.md#z3-acceptance-tests) | MUST |
 | 3 | [`z3-trace`](zones/3-stations.md#z3-trace) | MUST |
 | 4 | [`z4-check-attestations`](zones/4-traceability.md#z4-check-attestations) | MUST |
-| 5 | [`z5-admission-verifier`](zones/5-shipping-dock.md#z5-admission-verifier) | MUST |
+| 5 | [`z5-deploy-admission`](zones/5-shipping-dock.md#z5-deploy-admission) | MUST |
 | 6 | [`z6-findings-schema`](zones/6-field-service.md#z6-findings-schema) | MUST |
 | 6 | [`z6-automatic-rollback`](zones/6-field-service.md#z6-automatic-rollback) | MUST |
 | 7 | [`z7-security-account`](zones/7-plant-security.md#z7-security-account) | MUST |
@@ -68,7 +68,7 @@ Every MUST slot. A factory a team can run in production. 49 slots.
 | 3 | [`z3-iac`](zones/3-stations.md#z3-iac) | MUST |
 | 3 | [`z3-destructive-change`](zones/3-stations.md#z3-destructive-change) | MUST |
 | 3 | [`z3-permission-diff`](zones/3-stations.md#z3-permission-diff) | MUST |
-| 3 | [`z3-workflow-hardening`](zones/3-stations.md#z3-workflow-hardening) | MUST |
+| 3 | [`z3-pipeline-hardening`](zones/3-stations.md#z3-pipeline-hardening) | MUST |
 | 3 | [`z3-mutation`](zones/3-stations.md#z3-mutation) | MUST |
 | 3 | [`z3-ratchet`](zones/3-stations.md#z3-ratchet) | MUST |
 | 3 | [`z3-signature-verification`](zones/3-stations.md#z3-signature-verification) | MUST |
@@ -80,7 +80,7 @@ Every MUST slot. A factory a team can run in production. 49 slots.
 | 4 | [`z4-check-attestations`](zones/4-traceability.md#z4-check-attestations) | MUST |
 | 4 | [`z4-receipt`](zones/4-traceability.md#z4-receipt) | MUST |
 | 4 | [`z4-signer-isolation`](zones/4-traceability.md#z4-signer-isolation) | MUST |
-| 5 | [`z5-admission-verifier`](zones/5-shipping-dock.md#z5-admission-verifier) | MUST |
+| 5 | [`z5-deploy-admission`](zones/5-shipping-dock.md#z5-deploy-admission) | MUST |
 | 5 | [`z5-deploy-identity`](zones/5-shipping-dock.md#z5-deploy-identity) | MUST |
 | 5 | [`z5-release-approval-tiers`](zones/5-shipping-dock.md#z5-release-approval-tiers) | MUST |
 | 6 | [`z6-redacted-telemetry`](zones/6-field-service.md#z6-redacted-telemetry) | MUST |
@@ -92,7 +92,7 @@ Every MUST slot. A factory a team can run in production. 49 slots.
 | 7 | [`z7-drift-detection`](zones/7-plant-security.md#z7-drift-detection) | MUST |
 | 7 | [`z7-break-glass`](zones/7-plant-security.md#z7-break-glass) | MUST |
 | 7 | [`z7-org-guardrails`](zones/7-plant-security.md#z7-org-guardrails) | MUST |
-| 7 | [`z7-approval-policy`](zones/7-plant-security.md#z7-approval-policy) | MUST |
+| 7 | [`z7-factory-change-approval`](zones/7-plant-security.md#z7-factory-change-approval) | MUST |
 | 7 | [`z7-factory-release`](zones/7-plant-security.md#z7-factory-release) | MUST |
 
 Sources: [PaulDuvall/agentic-factory-reference-architecture: PROMPT.md#profiles @ b005877](https://github.com/PaulDuvall/agentic-factory-reference-architecture/blob/b0058778889f52d74eeab7b78dac6a213bd67e97/PROMPT.md#profiles)
@@ -128,7 +128,7 @@ Every MUST and SHOULD slot. The target state. 63 slots.
 | 3 | [`z3-iac`](zones/3-stations.md#z3-iac) | MUST |
 | 3 | [`z3-destructive-change`](zones/3-stations.md#z3-destructive-change) | MUST |
 | 3 | [`z3-permission-diff`](zones/3-stations.md#z3-permission-diff) | MUST |
-| 3 | [`z3-workflow-hardening`](zones/3-stations.md#z3-workflow-hardening) | MUST |
+| 3 | [`z3-pipeline-hardening`](zones/3-stations.md#z3-pipeline-hardening) | MUST |
 | 3 | [`z3-dast`](zones/3-stations.md#z3-dast) | SHOULD |
 | 3 | [`z3-mutation`](zones/3-stations.md#z3-mutation) | MUST |
 | 3 | [`z3-ratchet`](zones/3-stations.md#z3-ratchet) | MUST |
@@ -149,7 +149,7 @@ Every MUST and SHOULD slot. The target state. 63 slots.
 | 4 | [`z4-signer-isolation`](zones/4-traceability.md#z4-signer-isolation) | MUST |
 | 4 | [`z4-transparency-log`](zones/4-traceability.md#z4-transparency-log) | SHOULD |
 | 4 | [`z4-agent-bill-of-materials`](zones/4-traceability.md#z4-agent-bill-of-materials) | SHOULD |
-| 5 | [`z5-admission-verifier`](zones/5-shipping-dock.md#z5-admission-verifier) | MUST |
+| 5 | [`z5-deploy-admission`](zones/5-shipping-dock.md#z5-deploy-admission) | MUST |
 | 5 | [`z5-deploy-identity`](zones/5-shipping-dock.md#z5-deploy-identity) | MUST |
 | 5 | [`z5-release-approval-tiers`](zones/5-shipping-dock.md#z5-release-approval-tiers) | MUST |
 | 5 | [`z5-progressive-deploy`](zones/5-shipping-dock.md#z5-progressive-deploy) | SHOULD |
@@ -163,7 +163,7 @@ Every MUST and SHOULD slot. The target state. 63 slots.
 | 7 | [`z7-drift-detection`](zones/7-plant-security.md#z7-drift-detection) | MUST |
 | 7 | [`z7-break-glass`](zones/7-plant-security.md#z7-break-glass) | MUST |
 | 7 | [`z7-org-guardrails`](zones/7-plant-security.md#z7-org-guardrails) | MUST |
-| 7 | [`z7-approval-policy`](zones/7-plant-security.md#z7-approval-policy) | MUST |
+| 7 | [`z7-factory-change-approval`](zones/7-plant-security.md#z7-factory-change-approval) | MUST |
 | 7 | [`z7-factory-release`](zones/7-plant-security.md#z7-factory-release) | MUST |
 | 7 | [`z7-control-tests`](zones/7-plant-security.md#z7-control-tests) | SHOULD |
 

@@ -30,7 +30,7 @@ Sources: [www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-fact
 | [`z7-drift-detection`](#z7-drift-detection) | Drift detection | verification | MUST | tracer, baseline, full |
 | [`z7-break-glass`](#z7-break-glass) | Break-glass access | admission | MUST | baseline, full |
 | [`z7-org-guardrails`](#z7-org-guardrails) | Organization guardrails | admission | MUST | baseline, full |
-| [`z7-approval-policy`](#z7-approval-policy) | Factory change approval | policy | MUST | baseline, full |
+| [`z7-factory-change-approval`](#z7-factory-change-approval) | Factory change approval | policy | MUST | baseline, full |
 | [`z7-factory-release`](#z7-factory-release) | Factory release | policy | MUST | baseline, full |
 | [`z7-control-tests`](#z7-control-tests) | Control tests | verification | SHOULD | full |
 
@@ -235,9 +235,9 @@ No source names an example tool for this slot.
 
 Sources: [PaulDuvall/factory: infra/org/main.tf @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/infra/org/main.tf); [PaulDuvall/factory: README.md#who-holds-which-keys @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/README.md#who-holds-which-keys); [PaulDuvall/factory: scenarios/scenarios.yaml @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml)
 
-## Factory change approval {#z7-approval-policy}
+## Factory change approval {#z7-factory-change-approval}
 
-`z7-approval-policy` is a MUST slot in the policy plane. Routes changes to the factory by risk, sends any loosening to a person, and counts each human touch after code exists as a defect to analyze.
+`z7-factory-change-approval` is a MUST slot in the policy plane. Routes changes to the factory by risk, sends any loosening to a person, and counts each human touch after code exists as a defect to analyze.
 
 Approvals to the factory are based on risk. The [spine post](https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#7-plant-security-watching-the-pipeline) suggests one or two human approvals for application pipeline changes. The factory pipeline itself stays fully automated.
 
@@ -258,14 +258,14 @@ Loosening a check always goes to a person. FACTORY's [factory log](https://githu
 | On-ramp start | Require two approvals on pipeline changes, and log every approval and rejection. |
 | On-ramp target | Each approval is measured for cry wolf and miss wolf, and the evidence moves classes between tiers. |
 
-### Invariants {#z7-approval-policy-invariants}
+### Invariants {#z7-factory-change-approval-invariants}
 
 - A change to the application pipeline shall need one or two human approvals, set by its risk in signed policy.
 - WHEN a change loosens a check, it shall go to a person for approval.
 - Each human approval, each rejection after the checks passed and each escaped defect shall be logged.
 - Each human touch after code exists shall be analyzed as a defect and shall end in a new check or a tighter spec.
 
-### Implementations {#z7-approval-policy-implementations}
+### Implementations {#z7-factory-change-approval-implementations}
 
 | Implementation | Status | Notes |
 |---|---|---|

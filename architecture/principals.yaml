@@ -40,7 +40,7 @@ principals:
     cannot:
       - Be assumed from any other workflow, ref or environment.
       - Hold a signing key.
-    slots: [z5-deploy-identity, z5-admission-verifier]
+    slots: [z5-deploy-identity, z5-deploy-admission]
     sources:
       - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
       - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#four-planes

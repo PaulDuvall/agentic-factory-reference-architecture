@@ -30,7 +30,7 @@ rows:
   - id: mgmt-policy-management
     section: "Management components"
     control: "Policy Management Framework"
-    maps_to: [z3-floors, z5-admission-verifier]
+    maps_to: [z3-floors, z5-deploy-admission]
     source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#policy-management-framework
   - id: mgmt-attestors-observers
     section: "Management components"
@@ -47,7 +47,7 @@ rows:
   - id: dist-admission-controller
     section: "Distribution components"
     control: "Admission Controller"
-    maps_to: [z5-admission-verifier, z3-dependency-stockroom, z2-egress-allowlist]
+    maps_to: [z5-deploy-admission, z3-dependency-stockroom, z2-egress-allowlist]
     note: "The paper admits dependencies into the build and jails user code with an admit-nothing network policy, as well as gating deploys."
     source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#admission-controller
   - id: input-source-code
@@ -74,7 +74,7 @@ rows:
   - id: input-pipeline-definitions
     section: "Inputs"
     control: "Pipeline Definitions"
-    maps_to: [z7-factory-pipeline, z3-signature-verification, z3-workflow-hardening]
+    maps_to: [z7-factory-pipeline, z3-signature-verification, z3-pipeline-hardening]
     source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#pipeline-definitions
   - id: output-artefacts
     section: "Outputs"
@@ -106,7 +106,7 @@ rows:
   - id: stage-1-data-flow
     section: "Functionality"
     control: "Stage 1: Secure the data flow in the pipeline"
-    maps_to: [z3-workflow-hardening]
+    maps_to: [z3-pipeline-hardening]
     note: "AFRA's matching invariant forbids a cache shared between untrusted jobs and deploy."
     source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#stage-1-secure-the-data-flow-in-the-pipeline
   - id: stage-2-configuration

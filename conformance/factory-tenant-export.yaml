@@ -177,7 +177,7 @@ slots:
     paths: []
     proving_scenarios: []
     notes: ""
-  z3-workflow-hardening:
+  z3-pipeline-hardening:
     status: filled
     via: factory
     tools: [zizmor]
@@ -313,7 +313,7 @@ slots:
     proving_scenarios: []
     notes: ""
   # Zone 5
-  z5-admission-verifier:
+  z5-deploy-admission:
     status: gap
     tools: []
     paths: [tenant.json]
@@ -400,7 +400,7 @@ slots:
     paths: []
     proving_scenarios: []
     notes: deploy is none.
-  z7-approval-policy:
+  z7-factory-change-approval:
     status: gap
     tools: []
     paths: []

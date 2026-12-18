@@ -44,7 +44,7 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | 3 | [`z3-iac`](zones/3-stations.md#z3-iac) | MUST | filled | filled |
 | 3 | [`z3-destructive-change`](zones/3-stations.md#z3-destructive-change) | MUST | gap | filled |
 | 3 | [`z3-permission-diff`](zones/3-stations.md#z3-permission-diff) | MUST | gap | gap |
-| 3 | [`z3-workflow-hardening`](zones/3-stations.md#z3-workflow-hardening) | MUST | filled | filled |
+| 3 | [`z3-pipeline-hardening`](zones/3-stations.md#z3-pipeline-hardening) | MUST | filled | filled |
 | 3 | [`z3-dast`](zones/3-stations.md#z3-dast) | SHOULD | gap | gap |
 | 3 | [`z3-mutation`](zones/3-stations.md#z3-mutation) | MUST | filled | filled |
 | 3 | [`z3-ratchet`](zones/3-stations.md#z3-ratchet) | MUST | filled | filled |
@@ -65,7 +65,7 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | 4 | [`z4-signer-isolation`](zones/4-traceability.md#z4-signer-isolation) | MUST | gap | partial |
 | 4 | [`z4-transparency-log`](zones/4-traceability.md#z4-transparency-log) | SHOULD | partial | partial |
 | 4 | [`z4-agent-bill-of-materials`](zones/4-traceability.md#z4-agent-bill-of-materials) | SHOULD | gap | gap |
-| 5 | [`z5-admission-verifier`](zones/5-shipping-dock.md#z5-admission-verifier) | MUST | gap | partial |
+| 5 | [`z5-deploy-admission`](zones/5-shipping-dock.md#z5-deploy-admission) | MUST | gap | partial |
 | 5 | [`z5-deploy-identity`](zones/5-shipping-dock.md#z5-deploy-identity) | MUST | gap | filled |
 | 5 | [`z5-release-approval-tiers`](zones/5-shipping-dock.md#z5-release-approval-tiers) | MUST | gap | partial |
 | 5 | [`z5-progressive-deploy`](zones/5-shipping-dock.md#z5-progressive-deploy) | SHOULD | gap | gap |
@@ -79,6 +79,6 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | 7 | [`z7-drift-detection`](zones/7-plant-security.md#z7-drift-detection) | MUST | gap | partial |
 | 7 | [`z7-break-glass`](zones/7-plant-security.md#z7-break-glass) | MUST | gap | partial |
 | 7 | [`z7-org-guardrails`](zones/7-plant-security.md#z7-org-guardrails) | MUST | gap | filled |
-| 7 | [`z7-approval-policy`](zones/7-plant-security.md#z7-approval-policy) | MUST | gap | partial |
+| 7 | [`z7-factory-change-approval`](zones/7-plant-security.md#z7-factory-change-approval) | MUST | gap | partial |
 | 7 | [`z7-factory-release`](zones/7-plant-security.md#z7-factory-release) | MUST | partial | partial |
 | 7 | [`z7-control-tests`](zones/7-plant-security.md#z7-control-tests) | SHOULD | gap | filled |

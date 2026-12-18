@@ -29,7 +29,7 @@ Use this list to change FACTORY and TENANT so they line up with the architecture
 | `z4-check-attestations` | partial | Sign each check result against the artifact digest |
 | `z4-receipt` | partial | Attest the model (deviation D05), and add signed check results and the factory release |
 | `z4-signer-isolation` | partial | Decision 0002 Phase 3: a separate signer repository called by SHA |
-| `z5-admission-verifier` | partial | Verify every required check from signed results, once `z4-check-attestations` is filled |
+| `z5-deploy-admission` | partial | Verify every required check from signed results, once `z4-check-attestations` is filled |
 | `z5-release-approval-tiers` | partial | Risk-based routing, and a second approver for the class that needs two |
 | `z6-redacted-telemetry` | gap | Redacted, read-only telemetry for the agent |
 | `z6-sandboxed-diagnosis` | gap | Diagnosis of production failures inside the sandbox |
@@ -39,7 +39,7 @@ Use this list to change FACTORY and TENANT so they line up with the architecture
 | `z7-factory-pipeline` | partial | A factory pipeline, separate from the application pipeline, that the agent cannot write |
 | `z7-drift-detection` | partial | A drift monitor that freezes deploys |
 | `z7-break-glass` | partial | Break-glass access that expires on its own |
-| `z7-approval-policy` | partial | Measure human involvement after code exists as a defect |
+| `z7-factory-change-approval` | partial | Measure human involvement after code exists as a defect |
 | `z7-factory-release` | partial | Name the factory release on the receipt, and have admission check it |
 
 ## Other findings from the run

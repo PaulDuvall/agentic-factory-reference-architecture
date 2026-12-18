@@ -34,7 +34,7 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 | [`z4-check-attestations`](../zones/4-traceability.md#z4-check-attestations) | gap | No check result is signed. |
 | [`z4-receipt`](../zones/4-traceability.md#z4-receipt) | gap | Not in v0.1.0. |
 | [`z4-signer-isolation`](../zones/4-traceability.md#z4-signer-isolation) | gap | The attest job is in the tenant's own workflow. It is a protected path, but the signer is not in a repository the tenant cannot write. |
-| [`z5-admission-verifier`](../zones/5-shipping-dock.md#z5-admission-verifier) | gap | deploy is none. |
+| [`z5-deploy-admission`](../zones/5-shipping-dock.md#z5-deploy-admission) | gap | deploy is none. |
 | [`z5-deploy-identity`](../zones/5-shipping-dock.md#z5-deploy-identity) | gap | deploy is none. |
 | [`z5-release-approval-tiers`](../zones/5-shipping-dock.md#z5-release-approval-tiers) | gap | Approvals cover specs and protected paths only; no tiers. |
 | [`z6-redacted-telemetry`](../zones/6-field-service.md#z6-redacted-telemetry) | gap |  |
@@ -46,7 +46,7 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 | [`z7-drift-detection`](../zones/7-plant-security.md#z7-drift-detection) | gap |  |
 | [`z7-break-glass`](../zones/7-plant-security.md#z7-break-glass) | gap | deploy is none. |
 | [`z7-org-guardrails`](../zones/7-plant-security.md#z7-org-guardrails) | gap | deploy is none. |
-| [`z7-approval-policy`](../zones/7-plant-security.md#z7-approval-policy) | gap |  |
+| [`z7-factory-change-approval`](../zones/7-plant-security.md#z7-factory-change-approval) | gap |  |
 | [`z7-factory-release`](../zones/7-plant-security.md#z7-factory-release) | partial | The tenant pins v0.1.0, and the release notes record its compatibility run at 341d372. No receipt names the release. |
 
 ## Every slot {#every-slot}
@@ -78,7 +78,7 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 | 3 | [`z3-iac`](../zones/3-stations.md#z3-iac) | MUST | filled (via factory) | Terraform fmt and validate, tflint | [`infra/sandbox/main.tf`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/infra/sandbox/main.tf) |  |  |
 | 3 | [`z3-destructive-change`](../zones/3-stations.md#z3-destructive-change) | MUST | gap |  | [`infra/sandbox/main.tf`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/infra/sandbox/main.tf) |  | The irreversible check runs in the factory's deploy job, which v0.1.0 does not offer. |
 | 3 | [`z3-permission-diff`](../zones/3-stations.md#z3-permission-diff) | MUST | gap |  |  |  |  |
-| 3 | [`z3-workflow-hardening`](../zones/3-stations.md#z3-workflow-hardening) | MUST | filled (via factory) | zizmor | [`.github/workflows/factory.yml`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/.github/workflows/factory.yml) |  |  |
+| 3 | [`z3-pipeline-hardening`](../zones/3-stations.md#z3-pipeline-hardening) | MUST | filled (via factory) | zizmor | [`.github/workflows/factory.yml`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/.github/workflows/factory.yml) |  |  |
 | 3 | [`z3-dast`](../zones/3-stations.md#z3-dast) | SHOULD | gap |  |  |  | No deployed endpoint. |
 | 3 | [`z3-mutation`](../zones/3-stations.md#z3-mutation) | MUST | filled (via factory) | Stryker | [`stryker.config.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/stryker.config.json), [`tenant.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/tenant.json) |  | mutation_break 95, the floor. |
 | 3 | [`z3-ratchet`](../zones/3-stations.md#z3-ratchet) | MUST | filled (via factory) | ratchet check | [`stryker.config.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/stryker.config.json) |  |  |
@@ -99,7 +99,7 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 | 4 | [`z4-signer-isolation`](../zones/4-traceability.md#z4-signer-isolation) | MUST | gap |  | [`.github/workflows/factory.yml`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/.github/workflows/factory.yml) |  | The attest job is in the tenant's own workflow. It is a protected path, but the signer is not in a repository the tenant cannot write. |
 | 4 | [`z4-transparency-log`](../zones/4-traceability.md#z4-transparency-log) | SHOULD | partial | Rekor | [`.github/workflows/factory.yml`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/.github/workflows/factory.yml) |  | Inference. A public repository's attestations go to Sigstore's public-good log. Nothing checks the entry. |
 | 4 | [`z4-agent-bill-of-materials`](../zones/4-traceability.md#z4-agent-bill-of-materials) | SHOULD | gap |  |  |  |  |
-| 5 | [`z5-admission-verifier`](../zones/5-shipping-dock.md#z5-admission-verifier) | MUST | gap |  | [`tenant.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/tenant.json) |  | deploy is none. |
+| 5 | [`z5-deploy-admission`](../zones/5-shipping-dock.md#z5-deploy-admission) | MUST | gap |  | [`tenant.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/tenant.json) |  | deploy is none. |
 | 5 | [`z5-deploy-identity`](../zones/5-shipping-dock.md#z5-deploy-identity) | MUST | gap |  | [`tenant.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/tenant.json) |  | deploy is none. |
 | 5 | [`z5-release-approval-tiers`](../zones/5-shipping-dock.md#z5-release-approval-tiers) | MUST | gap |  |  |  | Approvals cover specs and protected paths only; no tiers. |
 | 5 | [`z5-progressive-deploy`](../zones/5-shipping-dock.md#z5-progressive-deploy) | SHOULD | gap |  |  |  | deploy is none. |
@@ -113,6 +113,6 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 | 7 | [`z7-drift-detection`](../zones/7-plant-security.md#z7-drift-detection) | MUST | gap |  |  |  |  |
 | 7 | [`z7-break-glass`](../zones/7-plant-security.md#z7-break-glass) | MUST | gap |  |  |  | deploy is none. |
 | 7 | [`z7-org-guardrails`](../zones/7-plant-security.md#z7-org-guardrails) | MUST | gap |  |  |  | deploy is none. |
-| 7 | [`z7-approval-policy`](../zones/7-plant-security.md#z7-approval-policy) | MUST | gap |  |  |  |  |
+| 7 | [`z7-factory-change-approval`](../zones/7-plant-security.md#z7-factory-change-approval) | MUST | gap |  |  |  |  |
 | 7 | [`z7-factory-release`](../zones/7-plant-security.md#z7-factory-release) | MUST | partial (via factory) | factory release v0.1.0 | [`.github/workflows/factory.yml`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/.github/workflows/factory.yml) |  | The tenant pins v0.1.0, and the release notes record its compatibility run at 341d372. No receipt names the release. |
 | 7 | [`z7-control-tests`](../zones/7-plant-security.md#z7-control-tests) | SHOULD | gap |  |  |  | No scenario has run against the tenant (decision 0011, item H). |

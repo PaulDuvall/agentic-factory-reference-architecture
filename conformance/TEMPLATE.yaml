@@ -165,7 +165,7 @@ slots:
     paths: []
     proving_scenarios: []
     notes: ""
-  z3-workflow-hardening:  # MUST: Pipeline definition hardening
+  z3-pipeline-hardening:  # MUST: Pipeline definition hardening
     status: gap
     tools: []
     paths: []
@@ -293,7 +293,7 @@ slots:
     proving_scenarios: []
     notes: ""
   # Zone 5
-  z5-admission-verifier:  # MUST: Deploy admission
+  z5-deploy-admission:  # MUST: Deploy admission
     status: gap
     tools: []
     paths: []
@@ -379,7 +379,7 @@ slots:
     paths: []
     proving_scenarios: []
     notes: ""
-  z7-approval-policy:  # MUST: Factory change approval
+  z7-factory-change-approval:  # MUST: Factory change approval
     status: gap
     tools: []
     paths: []

@@ -39,7 +39,7 @@ Use [Engineering](../zones/1-engineering.md) through [Field service](../zones/6-
 | 3 | [`z3-iac`](../zones/3-stations.md#z3-iac) | Infrastructure as code scanning | verification | MUST |
 | 3 | [`z3-destructive-change`](../zones/3-stations.md#z3-destructive-change) | Destructive change | verification | MUST |
 | 3 | [`z3-permission-diff`](../zones/3-stations.md#z3-permission-diff) | Permission diff | verification | MUST |
-| 3 | [`z3-workflow-hardening`](../zones/3-stations.md#z3-workflow-hardening) | Pipeline definition hardening | verification | MUST |
+| 3 | [`z3-pipeline-hardening`](../zones/3-stations.md#z3-pipeline-hardening) | Pipeline definition hardening | verification | MUST |
 | 3 | [`z3-dast`](../zones/3-stations.md#z3-dast) | Dynamic application security testing | verification | SHOULD |
 | 3 | [`z3-mutation`](../zones/3-stations.md#z3-mutation) | Mutation testing | verification | MUST |
 | 3 | [`z3-ratchet`](../zones/3-stations.md#z3-ratchet) | Threshold ratchet | verification | MUST |
@@ -59,7 +59,7 @@ Use [Engineering](../zones/1-engineering.md) through [Field service](../zones/6-
 | 4 | [`z4-signer-isolation`](../zones/4-traceability.md#z4-signer-isolation) | Signer isolation | admission | MUST |
 | 4 | [`z4-transparency-log`](../zones/4-traceability.md#z4-transparency-log) | Transparency log | verification | SHOULD |
 | 4 | [`z4-agent-bill-of-materials`](../zones/4-traceability.md#z4-agent-bill-of-materials) | Agent bill of materials | verification | SHOULD |
-| 5 | [`z5-admission-verifier`](../zones/5-shipping-dock.md#z5-admission-verifier) | Deploy admission | admission | MUST |
+| 5 | [`z5-deploy-admission`](../zones/5-shipping-dock.md#z5-deploy-admission) | Deploy admission | admission | MUST |
 | 5 | [`z5-deploy-identity`](../zones/5-shipping-dock.md#z5-deploy-identity) | Deploy identity | admission | MUST |
 | 5 | [`z5-release-approval-tiers`](../zones/5-shipping-dock.md#z5-release-approval-tiers) | Release approval tiers | policy | MUST |
 | 5 | [`z5-progressive-deploy`](../zones/5-shipping-dock.md#z5-progressive-deploy) | Progressive deploy | admission | SHOULD |

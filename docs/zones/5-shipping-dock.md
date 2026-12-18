@@ -25,14 +25,14 @@ Sources: [www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-fact
 
 | Slot | Name | Plane | Level | Profiles |
 |---|---|---|---|---|
-| [`z5-admission-verifier`](#z5-admission-verifier) | Deploy admission | admission | MUST | tracer, baseline, full |
+| [`z5-deploy-admission`](#z5-deploy-admission) | Deploy admission | admission | MUST | tracer, baseline, full |
 | [`z5-deploy-identity`](#z5-deploy-identity) | Deploy identity | admission | MUST | baseline, full |
 | [`z5-release-approval-tiers`](#z5-release-approval-tiers) | Release approval tiers | policy | MUST | baseline, full |
 | [`z5-progressive-deploy`](#z5-progressive-deploy) | Progressive deploy | admission | SHOULD | full |
 
-## Deploy admission {#z5-admission-verifier}
+## Deploy admission {#z5-deploy-admission}
 
-`z5-admission-verifier` is a MUST slot in the admission plane. Verifies the receipt against the signed deploy policy before anything deploys, and stops the deploy on any mismatch.
+`z5-deploy-admission` is a MUST slot in the admission plane. Verifies the receipt against the signed deploy policy before anything deploys, and stops the deploy on any mismatch.
 
 Admission checks the signature, the signer, the artifact digest and the commit. It also checks that every spec ID traces to a signed spec and that every required check passed.
 
@@ -53,7 +53,7 @@ The [replayed receipt case](https://www.paulmduvall.com/no-receipt-no-deploy/#a-
 | On-ramp start | Refuse to deploy an artifact that has no attestation from the pipeline. |
 | On-ramp target | Admission checks all six items on every deploy, and again where the artifact is installed. |
 
-### Invariants {#z5-admission-verifier-invariants}
+### Invariants {#z5-deploy-admission-invariants}
 
 - Admission shall verify that the signature is valid and that the signer is the one trusted signer.
 - Admission shall verify that the artifact digest matches and the commit is the tip of the trunk.
@@ -61,7 +61,7 @@ The [replayed receipt case](https://www.paulmduvall.com/no-receipt-no-deploy/#a-
 - WHEN any item fails, admission shall stop the deploy before it changes anything.
 - Admission shall run where the artifact arrives, so an artifact that skipped the pipeline is refused.
 
-### Implementations {#z5-admission-verifier-implementations}
+### Implementations {#z5-deploy-admission-implementations}
 
 | Implementation | Status | Notes |
 |---|---|---|

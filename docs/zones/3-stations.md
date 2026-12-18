@@ -37,7 +37,7 @@ Sources: [www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-fact
 | [`z3-iac`](#z3-iac) | Infrastructure as code scanning | verification | MUST | baseline, full |
 | [`z3-destructive-change`](#z3-destructive-change) | Destructive change | verification | MUST | baseline, full |
 | [`z3-permission-diff`](#z3-permission-diff) | Permission diff | verification | MUST | baseline, full |
-| [`z3-workflow-hardening`](#z3-workflow-hardening) | Pipeline definition hardening | verification | MUST | baseline, full |
+| [`z3-pipeline-hardening`](#z3-pipeline-hardening) | Pipeline definition hardening | verification | MUST | baseline, full |
 | [`z3-dast`](#z3-dast) | Dynamic application security testing | verification | SHOULD | full |
 | [`z3-mutation`](#z3-mutation) | Mutation testing | verification | MUST | baseline, full |
 | [`z3-ratchet`](#z3-ratchet) | Threshold ratchet | verification | MUST | baseline, full |
@@ -218,7 +218,7 @@ Sources: [www.paulmduvall.com/automated-checks-in-agentic-factories#code](https:
 
 Every later station must judge the same bytes that deploy. Building once from locked dependencies and recording the digest makes that checkable.
 
-The [receipt post](https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-receipt-is) says the digest shows the artifact did not change between build and deploy. [Admission](5-shipping-dock.md#z5-admission-verifier) compares that digest before anything ships.
+The [receipt post](https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-receipt-is) says the digest shows the artifact did not change between build and deploy. [Admission](5-shipping-dock.md#z5-deploy-admission) compares that digest before anything ships.
 
 | Field | Value |
 |---|---|
@@ -528,9 +528,9 @@ Example tools include but are not limited to: IAM Access Analyzer. Not endorseme
 
 Sources: [www.paulmduvall.com/automated-checks-in-agentic-factories#infrastructure-and-pipeline](https://www.paulmduvall.com/automated-checks-in-agentic-factories/#infrastructure-and-pipeline); [PaulDuvall/factory: practices.yaml @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/practices.yaml)
 
-## Pipeline definition hardening {#z3-workflow-hardening}
+## Pipeline definition hardening {#z3-pipeline-hardening}
 
-`z3-workflow-hardening` is a MUST slot in the verification plane. Fails pipeline definitions that pin an action by tag, share a cache with a deploy job or carry a known workflow flaw.
+`z3-pipeline-hardening` is a MUST slot in the verification plane. Fails pipeline definitions that pin an action by tag, share a cache with a deploy job or carry a known workflow flaw.
 
 The pipeline holds the keys, so its own definition needs checks. The receipt post's [Clinejection account](https://www.paulmduvall.com/no-receipt-no-deploy/#skipping-the-pipeline) shows a triage workflow sharing a cache with release workflows.
 
@@ -551,13 +551,13 @@ Bad files in that cache led to stolen publish tokens. Pinning actions by SHA and
 | On-ramp start | Pin every action by commit SHA and remove caches from deploy jobs. |
 | On-ramp target | A linter fails every pipeline definition finding on every push. |
 
-### Invariants {#z3-workflow-hardening-invariants}
+### Invariants {#z3-pipeline-hardening-invariants}
 
 - WHEN a pipeline step uses an action not pinned by a full commit SHA, the station shall fail the change.
 - WHEN a cache is shared between untrusted jobs and a deploy job, the station shall fail the change.
 - WHEN the workflow linter reports any finding, the station shall fail the change.
 
-### Implementations {#z3-workflow-hardening-implementations}
+### Implementations {#z3-pipeline-hardening-implementations}
 
 | Implementation | Status | Notes |
 |---|---|---|

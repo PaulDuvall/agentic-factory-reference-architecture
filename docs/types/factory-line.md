@@ -20,7 +20,7 @@ Whether zone 7 detection needs its own plane is an open question in [OPEN-QUESTI
 | 1 | [`z1-factory-pin`](../zones/1-engineering.md#z1-factory-pin) | Factory pin | policy | MUST |
 | 2 | [`z2-signed-task-producer`](../zones/2-head-of-the-line.md#z2-signed-task-producer) | Signed-task producer | execution | MUST |
 | 3 | [`z3-permission-diff`](../zones/3-stations.md#z3-permission-diff) | Permission diff | verification | MUST |
-| 3 | [`z3-workflow-hardening`](../zones/3-stations.md#z3-workflow-hardening) | Pipeline definition hardening | verification | MUST |
+| 3 | [`z3-pipeline-hardening`](../zones/3-stations.md#z3-pipeline-hardening) | Pipeline definition hardening | verification | MUST |
 | 3 | [`z3-signature-verification`](../zones/3-stations.md#z3-signature-verification) | Signature verification | verification | MUST |
 | 3 | [`z3-floors`](../zones/3-stations.md#z3-floors) | Factory floors | policy | MUST |
 | 4 | [`z4-signer-isolation`](../zones/4-traceability.md#z4-signer-isolation) | Signer isolation | admission | MUST |
@@ -32,7 +32,7 @@ Whether zone 7 detection needs its own plane is an open question in [OPEN-QUESTI
 | 7 | [`z7-drift-detection`](../zones/7-plant-security.md#z7-drift-detection) | Drift detection | verification | MUST |
 | 7 | [`z7-break-glass`](../zones/7-plant-security.md#z7-break-glass) | Break-glass access | admission | MUST |
 | 7 | [`z7-org-guardrails`](../zones/7-plant-security.md#z7-org-guardrails) | Organization guardrails | admission | MUST |
-| 7 | [`z7-approval-policy`](../zones/7-plant-security.md#z7-approval-policy) | Factory change approval | policy | MUST |
+| 7 | [`z7-factory-change-approval`](../zones/7-plant-security.md#z7-factory-change-approval) | Factory change approval | policy | MUST |
 | 7 | [`z7-factory-release`](../zones/7-plant-security.md#z7-factory-release) | Factory release | policy | MUST |
 | 7 | [`z7-control-tests`](../zones/7-plant-security.md#z7-control-tests) | Control tests | verification | SHOULD |
 

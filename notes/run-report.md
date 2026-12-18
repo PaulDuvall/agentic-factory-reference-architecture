@@ -53,7 +53,7 @@ At commit `80df813`, FACTORY fills 29 of the 49 MUST slots. 20 are not filled: 1
 | `z4-check-attestations` | partial | Check results come from the run log, and nothing signs them |
 | `z4-receipt` | partial | Model not recorded; no signed check results, factory version or skill line |
 | `z4-signer-isolation` | partial | The signer is in the repository it signs |
-| `z5-admission-verifier` | partial | "Every required check passed" is not verified from signed evidence |
+| `z5-deploy-admission` | partial | "Every required check passed" is not verified from signed evidence |
 | `z5-release-approval-tiers` | partial | Risk-based routing is not shown; one approver |
 | `z6-redacted-telemetry` | gap | No agent reads production telemetry |
 | `z6-sandboxed-diagnosis` | gap | Not shown |
@@ -63,7 +63,7 @@ At commit `80df813`, FACTORY fills 29 of the 49 MUST slots. 20 are not filled: 1
 | `z7-factory-pipeline` | partial | Pipeline changes need a signature, but there is no separate factory pipeline |
 | `z7-drift-detection` | partial | Production drift is not shown, and nothing freezes deploys |
 | `z7-break-glass` | partial | Access does not expire on its own |
-| `z7-approval-policy` | partial | Human involvement is not measured as a defect |
+| `z7-factory-change-approval` | partial | Human involvement is not measured as a defect |
 | `z7-factory-release` | partial | The receipt does not name the release |
 
 How the gaps line up with FACTORY's own `practices.yaml`:
@@ -85,6 +85,5 @@ TENANT fills 21 of the 49 MUST slots. It has no deploy, and 22 of its slots foll
 
 ## Next steps for Paul
 
-1. Review the slot IDs in `notes/slot-review.md`. They can change freely while the version is 0.x.
-2. Apply `notes/handoff.md` to FACTORY and TENANT.
-3. Tag `v0.1.0` once the answers land.
+1. Apply `notes/handoff.md` to FACTORY and TENANT.
+2. Tag `v0.1.0` once the answers land.

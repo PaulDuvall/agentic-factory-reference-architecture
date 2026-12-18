@@ -2,18 +2,20 @@
 
 Phase 2 of `PROMPT.md`. Use this page to review every slot's zone, plane, level and profiles in one place before the IDs freeze at 1.0.0. The source of record is `architecture/slots.yaml`; this table was written from it on 2026-12-18 and is not regenerated.
 
+Paul reviewed the IDs on 2026-12-18. Three were renamed to match their slot names: `z5-admission-verifier` became `z5-deploy-admission`, `z3-workflow-hardening` became `z3-pipeline-hardening`, and `z7-approval-policy` became `z7-factory-change-approval`. Per his answer to C1, `z3-dast` is now SHOULD.
+
 ## Counts
 
 | Zone | MUST | SHOULD | Tracer |
 |---|---|---|---|
 | 1 Engineering | 8 | 1 | 2 |
 | 2 Head of the line | 4 | 0 | 1 |
-| 3 Stations | 20 | 7 | 2 |
+| 3 Stations | 19 | 8 | 2 |
 | 4 Traceability | 4 | 2 | 1 |
 | 5 Shipping dock | 3 | 1 | 1 |
 | 6 Field service | 4 | 1 | 2 |
 | 7 Plant security | 7 | 1 | 3 |
-| Total | 50 | 13 | 12 |
+| Total | 49 | 14 | 12 |
 
 ## Changes from the seed list
 
@@ -30,7 +32,7 @@ Phase 2 of `PROMPT.md`. Use this page to review every slot's zone, plane, level 
 | Added | `z3-permission-diff`, `z3-test-integrity`, `z3-independent-tests`, `z3-agent-context-scan` | Checks post stations not in the seed list |
 | Added | `z4-agent-bill-of-materials` | Receipt post, section 2; decision 0002 SKILL line |
 | Added | `z7-control-tests` | Checks post, "Test the checks themselves" |
-| Renamed | `z7-approval-policy` is "Factory change approval" | Spine zone 7 routes factory changes by risk; `z5-release-approval-tiers` covers release approvals |
+| Renamed | `z7-factory-change-approval` is "Factory change approval" | Spine zone 7 routes factory changes by risk; `z5-release-approval-tiers` covers release approvals |
 
 No seed slot was dropped for want of a citation.
 
@@ -63,7 +65,7 @@ No seed slot was dropped for want of a citation.
 | `z3-iac` | 3 | verification | MUST | baseline, full |
 | `z3-destructive-change` | 3 | verification | MUST | baseline, full |
 | `z3-permission-diff` | 3 | verification | MUST | baseline, full |
-| `z3-workflow-hardening` | 3 | verification | MUST | baseline, full |
+| `z3-pipeline-hardening` | 3 | verification | MUST | baseline, full |
 | `z3-dast` | 3 | verification | SHOULD | full |
 | `z3-mutation` | 3 | verification | MUST | baseline, full |
 | `z3-ratchet` | 3 | verification | MUST | baseline, full |
@@ -84,7 +86,7 @@ No seed slot was dropped for want of a citation.
 | `z4-signer-isolation` | 4 | admission | MUST | baseline, full |
 | `z4-transparency-log` | 4 | verification | SHOULD | full |
 | `z4-agent-bill-of-materials` | 4 | verification | SHOULD | full |
-| `z5-admission-verifier` | 5 | admission | MUST | tracer, baseline, full |
+| `z5-deploy-admission` | 5 | admission | MUST | tracer, baseline, full |
 | `z5-deploy-identity` | 5 | admission | MUST | baseline, full |
 | `z5-release-approval-tiers` | 5 | policy | MUST | baseline, full |
 | `z5-progressive-deploy` | 5 | admission | SHOULD | full |
@@ -98,6 +100,6 @@ No seed slot was dropped for want of a citation.
 | `z7-drift-detection` | 7 | verification | MUST | tracer, baseline, full |
 | `z7-break-glass` | 7 | admission | MUST | baseline, full |
 | `z7-org-guardrails` | 7 | admission | MUST | baseline, full |
-| `z7-approval-policy` | 7 | policy | MUST | baseline, full |
+| `z7-factory-change-approval` | 7 | policy | MUST | baseline, full |
 | `z7-factory-release` | 7 | policy | MUST | baseline, full |
 | `z7-control-tests` | 7 | verification | SHOULD | full |

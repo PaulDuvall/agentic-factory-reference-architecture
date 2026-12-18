@@ -60,7 +60,7 @@ rows:
     section: "Build platform"
     control: "Isolated"
     level: "L3"
-    maps_to: [z4-signer-isolation, z3-workflow-hardening]
+    maps_to: [z4-signer-isolation, z3-pipeline-hardening]
     note: "Covers secret isolation and cache poisoning between builds."
     source: slsa-framework/slsa/spec/build-requirements.md@ae7fc76215004e8fae250c877eff8919bf048e3b#isolated
   - id: platform-security-best-practices
@@ -73,12 +73,12 @@ rows:
   - id: verify-build-level
     section: "Verifying artifacts"
     control: "Step 1: Check SLSA Build level"
-    maps_to: [z5-admission-verifier]
+    maps_to: [z5-deploy-admission]
     source: slsa-framework/slsa/spec/verifying-artifacts.md@ae7fc76215004e8fae250c877eff8919bf048e3b#step-1-check-slsa-build-level
   - id: verify-expectations
     section: "Verifying artifacts"
     control: "Step 2: Check expectations"
-    maps_to: [z5-admission-verifier]
+    maps_to: [z5-deploy-admission]
     note: "AFRA's admission also compares the commit with the tip of the trunk, as SLSA's expectations do with the source."
     source: slsa-framework/slsa/spec/verifying-artifacts.md@ae7fc76215004e8fae250c877eff8919bf048e3b#step-2-check-expectations
   - id: verify-dependencies

@@ -73,7 +73,7 @@ rows:
   - id: boundary-identity-factory-controls-approval
     section: "Identity and access: who the agent acts for and what it may do"
     control: "Changes to the factory's own controls need approval the agent can't give."
-    maps_to: [z7-approval-policy, z3-signature-verification]
+    maps_to: [z7-factory-change-approval, z3-signature-verification]
     source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#identity-and-access-who-the-agent-acts-for-and-what-it-may-do
   - id: boundary-identity-no-change-during-run
     section: "Identity and access: who the agent acts for and what it may do"
@@ -151,7 +151,7 @@ rows:
   - id: authorizing-task-scope-from-trusted-context
     section: "Authorizing a task"
     control: "The authorization service anchors each decision in trusted context and sends anything outside policy to a person."
-    maps_to: [z3-scope, z7-approval-policy]
+    maps_to: [z3-scope, z7-factory-change-approval]
     note: "Partial. AFRA checks scope against the card and routes loosening to a person. It does not use run identity or signal source."
     source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#authorizing-a-task
   - id: local-coding-agent-network-rules

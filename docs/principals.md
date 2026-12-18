@@ -41,7 +41,7 @@ Sources: [PaulDuvall/factory: README.md#who-holds-which-keys @ 80df813](https://
 | Plan and apply the tenant's infrastructure from one named environment. | Be assumed from any other workflow, ref or environment. |
 | Hold short-lived federated credentials issued to the factory's workflow. | Hold a signing key. |
 
-Enforced by: [`z5-deploy-identity`](zones/5-shipping-dock.md#z5-deploy-identity), [`z5-admission-verifier`](zones/5-shipping-dock.md#z5-admission-verifier).
+Enforced by: [`z5-deploy-identity`](zones/5-shipping-dock.md#z5-deploy-identity), [`z5-deploy-admission`](zones/5-shipping-dock.md#z5-deploy-admission).
 
 Sources: [PaulDuvall/factory: README.md#who-holds-which-keys @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/README.md#who-holds-which-keys); [PaulDuvall/factory: docs/decisions/0011-factory-and-tenants.md#four-planes @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/decisions/0011-factory-and-tenants.md#four-planes); [www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory#5-shipping-dock-production-admission](https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#5-shipping-dock-production-admission)
 

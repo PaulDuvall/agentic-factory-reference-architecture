@@ -190,7 +190,7 @@ slots:
     proving_scenarios: []
     practices: [P37]
     notes: Not shown. No policy analysis runs on access policy changes.
-  z3-workflow-hardening:
+  z3-pipeline-hardening:
     status: filled
     tools: [zizmor]
     paths: [.github/workflows/pipeline.yml, scripts/checks.ts]
@@ -334,7 +334,7 @@ slots:
     proving_scenarios: []
     notes: Decision 0002 marks the skill line none.
   # Zone 5
-  z5-admission-verifier:
+  z5-deploy-admission:
     status: partial
     tools: [gh attestation verify]
     paths: [.github/workflows/pipeline.yml, scripts/checks.ts]
@@ -432,7 +432,7 @@ slots:
     proving_scenarios: [B11]
     practices: [P24]
     notes: B11 runs in the sandbox account and its run is not recorded.
-  z7-approval-policy:
+  z7-factory-change-approval:
     status: partial
     tools: [factory log]
     paths: [docs/factory-log.md, docs/decisions/0010-approval-policy.md]

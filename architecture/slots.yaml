@@ -798,7 +798,7 @@ slots:
     sources:
       - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#infrastructure-and-pipeline
       - PaulDuvall/factory/practices.yaml@80df81396252cb65f92acc922827a9aea63b5a96
-  - id: z3-workflow-hardening
+  - id: z3-pipeline-hardening
     name: Pipeline definition hardening
     zone: 3
     plane: verification
@@ -1460,7 +1460,7 @@ slots:
       - https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-receipt-is
       - PaulDuvall/factory/docs/decisions/0002-agent-receipt.md@80df81396252cb65f92acc922827a9aea63b5a96#context
   # Zone 5: Shipping dock
-  - id: z5-admission-verifier
+  - id: z5-deploy-admission
     name: Deploy admission
     zone: 5
     plane: admission
@@ -1916,7 +1916,7 @@ slots:
       - PaulDuvall/factory/infra/org/main.tf@80df81396252cb65f92acc922827a9aea63b5a96
       - PaulDuvall/factory/README.md@80df81396252cb65f92acc922827a9aea63b5a96#who-holds-which-keys
       - PaulDuvall/factory/scenarios/scenarios.yaml@80df81396252cb65f92acc922827a9aea63b5a96
-  - id: z7-approval-policy
+  - id: z7-factory-change-approval
     name: Factory change approval
     zone: 7
     plane: policy

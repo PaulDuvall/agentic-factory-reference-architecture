@@ -198,7 +198,7 @@ rows:
     control: "Dynamic Application Security Testing (DAST)"
     level: "recommended"
     maps_to: [z3-dast]
-    note: "DPRA recommends DAST; the spine post lists it among checks to keep, so AFRA makes it MUST. Logged in OPEN-QUESTIONS.md."
+    note: "DPRA recommends DAST, and AFRA makes it SHOULD to match, though the spine post lists it among checks to keep. Logged in OPEN-QUESTIONS.md."
     source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-gamma
   - id: prod-manual-approval
     section: "Prod"

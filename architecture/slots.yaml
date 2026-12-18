@@ -834,8 +834,8 @@ slots:
     zone: 3
     plane: verification
     types: [delivery-line]
-    level: MUST
-    profiles: [baseline, full]
+    level: SHOULD
+    profiles: [full]
     purpose: Tests the running application from outside for security flaws before it reaches production.
     invariants:
       - WHEN the dynamic scan reports a finding at or above the set severity against a pre-production deployment, the station shall fail the change.

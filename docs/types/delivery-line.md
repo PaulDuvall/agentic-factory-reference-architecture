@@ -40,7 +40,7 @@ Use [Engineering](../zones/1-engineering.md) through [Field service](../zones/6-
 | 3 | [`z3-destructive-change`](../zones/3-stations.md#z3-destructive-change) | Destructive change | verification | MUST |
 | 3 | [`z3-permission-diff`](../zones/3-stations.md#z3-permission-diff) | Permission diff | verification | MUST |
 | 3 | [`z3-workflow-hardening`](../zones/3-stations.md#z3-workflow-hardening) | Pipeline definition hardening | verification | MUST |
-| 3 | [`z3-dast`](../zones/3-stations.md#z3-dast) | Dynamic application security testing | verification | MUST |
+| 3 | [`z3-dast`](../zones/3-stations.md#z3-dast) | Dynamic application security testing | verification | SHOULD |
 | 3 | [`z3-mutation`](../zones/3-stations.md#z3-mutation) | Mutation testing | verification | MUST |
 | 3 | [`z3-ratchet`](../zones/3-stations.md#z3-ratchet) | Threshold ratchet | verification | MUST |
 | 3 | [`z3-property-tests`](../zones/3-stations.md#z3-property-tests) | Property tests | verification | SHOULD |

@@ -41,7 +41,7 @@ Sources: [PaulDuvall/agentic-factory-reference-architecture: PROMPT.md#profiles 
 
 ## Baseline {#baseline}
 
-Every MUST slot. A factory a team can run in production. 50 slots.
+Every MUST slot. A factory a team can run in production. 49 slots.
 
 | Zone | Slot | Level |
 |---|---|---|
@@ -69,7 +69,6 @@ Every MUST slot. A factory a team can run in production. 50 slots.
 | 3 | [`z3-destructive-change`](zones/3-stations.md#z3-destructive-change) | MUST |
 | 3 | [`z3-permission-diff`](zones/3-stations.md#z3-permission-diff) | MUST |
 | 3 | [`z3-workflow-hardening`](zones/3-stations.md#z3-workflow-hardening) | MUST |
-| 3 | [`z3-dast`](zones/3-stations.md#z3-dast) | MUST |
 | 3 | [`z3-mutation`](zones/3-stations.md#z3-mutation) | MUST |
 | 3 | [`z3-ratchet`](zones/3-stations.md#z3-ratchet) | MUST |
 | 3 | [`z3-signature-verification`](zones/3-stations.md#z3-signature-verification) | MUST |
@@ -130,7 +129,7 @@ Every MUST and SHOULD slot. The target state. 63 slots.
 | 3 | [`z3-destructive-change`](zones/3-stations.md#z3-destructive-change) | MUST |
 | 3 | [`z3-permission-diff`](zones/3-stations.md#z3-permission-diff) | MUST |
 | 3 | [`z3-workflow-hardening`](zones/3-stations.md#z3-workflow-hardening) | MUST |
-| 3 | [`z3-dast`](zones/3-stations.md#z3-dast) | MUST |
+| 3 | [`z3-dast`](zones/3-stations.md#z3-dast) | SHOULD |
 | 3 | [`z3-mutation`](zones/3-stations.md#z3-mutation) | MUST |
 | 3 | [`z3-ratchet`](zones/3-stations.md#z3-ratchet) | MUST |
 | 3 | [`z3-property-tests`](zones/3-stations.md#z3-property-tests) | SHOULD |

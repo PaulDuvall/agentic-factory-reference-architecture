@@ -64,7 +64,7 @@ No seed slot was dropped for want of a citation.
 | `z3-destructive-change` | 3 | verification | MUST | baseline, full |
 | `z3-permission-diff` | 3 | verification | MUST | baseline, full |
 | `z3-workflow-hardening` | 3 | verification | MUST | baseline, full |
-| `z3-dast` | 3 | verification | MUST | baseline, full |
+| `z3-dast` | 3 | verification | SHOULD | full |
 | `z3-mutation` | 3 | verification | MUST | baseline, full |
 | `z3-ratchet` | 3 | verification | MUST | baseline, full |
 | `z3-property-tests` | 3 | verification | SHOULD | full |

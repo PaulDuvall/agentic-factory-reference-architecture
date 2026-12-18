@@ -38,7 +38,7 @@ Sources: [www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-fact
 | [`z3-destructive-change`](#z3-destructive-change) | Destructive change | verification | MUST | baseline, full |
 | [`z3-permission-diff`](#z3-permission-diff) | Permission diff | verification | MUST | baseline, full |
 | [`z3-workflow-hardening`](#z3-workflow-hardening) | Pipeline definition hardening | verification | MUST | baseline, full |
-| [`z3-dast`](#z3-dast) | Dynamic application security testing | verification | MUST | baseline, full |
+| [`z3-dast`](#z3-dast) | Dynamic application security testing | verification | SHOULD | full |
 | [`z3-mutation`](#z3-mutation) | Mutation testing | verification | MUST | baseline, full |
 | [`z3-ratchet`](#z3-ratchet) | Threshold ratchet | verification | MUST | baseline, full |
 | [`z3-property-tests`](#z3-property-tests) | Property tests | verification | SHOULD | full |
@@ -570,16 +570,16 @@ Sources: [www.paulmduvall.com/no-receipt-no-deploy#skipping-the-pipeline](https:
 
 ## Dynamic application security testing {#z3-dast}
 
-`z3-dast` is a MUST slot in the verification plane. Tests the running application from outside for security flaws before it reaches production.
+`z3-dast` is a SHOULD slot in the verification plane. Tests the running application from outside for security flaws before it reaches production.
 
 The [spine post](https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/#3-stations-automated-checks) lists DAST among the checks to keep. It tests the running application from outside, before it reaches production.
 
-[DPRA](https://github.com/aws-samples/aws-deployment-pipeline-reference-architecture/blob/eade93a043c39302d2fbb17b9a36acc0045fc761/docs/application-pipeline/index.md#test-gamma) marks DAST recommended rather than required. This architecture follows the newer spine post and makes it MUST. The conflict is logged in [OPEN-QUESTIONS.md](https://github.com/PaulDuvall/agentic-factory-reference-architecture/blob/main/OPEN-QUESTIONS.md).
+[DPRA](https://github.com/aws-samples/aws-deployment-pipeline-reference-architecture/blob/eade93a043c39302d2fbb17b9a36acc0045fc761/docs/application-pipeline/index.md#test-gamma) marks DAST recommended rather than required. This architecture makes it SHOULD, as DPRA does, though the newer spine post lists it among the checks to keep. The choice is logged in [OPEN-QUESTIONS.md](https://github.com/PaulDuvall/agentic-factory-reference-architecture/blob/main/OPEN-QUESTIONS.md).
 
 | Field | Value |
 |---|---|
 | Types | [delivery-line](../types/delivery-line.md) |
-| Profiles | baseline, full |
+| Profiles | full |
 | Inputs | A deployed pre-production endpoint. |
 | Outputs | Pass, or the finding. |
 | Evidence | The station's name, version and result on the results claim. |

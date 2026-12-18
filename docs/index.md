@@ -49,7 +49,7 @@ A zone is where a control sits on the line. Each zone page lists its slots, thei
 |---|---|---|---|---|
 | 1 | [Engineering](zones/1-engineering.md) | Where work comes from: customer conversations, email, Slack, production signals. Turning intent into a spec with unambiguous acceptance criteria. Everything that enters before it can drive work: issues, docs, URLs, dependencies. | 8 | 1 |
 | 2 | [Head of the line](zones/2-head-of-the-line.md) | Where and how the agent writes code. | 4 | 0 |
-| 3 | [Stations](zones/3-stations.md) | All verification, from seconds in hooks to minutes in CI. | 20 | 7 |
+| 3 | [Stations](zones/3-stations.md) | All verification, from seconds in hooks to minutes in CI. | 19 | 8 |
 | 4 | [Traceability](zones/4-traceability.md) | The evidence the checks produce. | 4 | 2 |
 | 5 | [Shipping dock](zones/5-shipping-dock.md) | What reaches production, and who holds the credentials. | 3 | 1 |
 | 6 | [Field service](zones/6-field-service.md) | What happens after release, and how it comes back as work. | 4 | 1 |

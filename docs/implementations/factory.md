@@ -16,14 +16,13 @@ Use this page to see how factory fills each slot at one pinned commit, and which
 
 ## Baseline gaps {#baseline-gaps}
 
-21 of 50 MUST slots are not filled.
+20 of 49 MUST slots are not filled.
 
 | Slot | Status | Notes |
 |---|---|---|
 | [`z2-agent-sandbox`](../zones/2-head-of-the-line.md#z2-agent-sandbox) | partial | Decision 0004 records that a cloud session can push to main until branch rules restrict it, and that cloud threads in a project ignore the repository's settings. |
 | [`z3-check-runner`](../zones/3-stations.md#z3-check-runner) | partial | Until backlog item s3p lands, every check runs from the commit it judges, so a change to the pipeline file also applies to the checks that judge it. |
 | [`z3-permission-diff`](../zones/3-stations.md#z3-permission-diff) | gap | Not shown. No policy analysis runs on access policy changes. |
-| [`z3-dast`](../zones/3-stations.md#z3-dast) | gap | Not shown. No deployed endpoint is tested. |
 | [`z3-scope`](../zones/3-stations.md#z3-scope) | partial | The scope check judges only commits that carry a Task trailer. Until backlog item x2r lands, a commit without one is not required to align with a task. |
 | [`z3-dependency-stockroom`](../zones/3-stations.md#z3-dependency-stockroom) | partial | Lockfile hashes pin every package; there is no private mirror. |
 | [`z4-check-attestations`](../zones/4-traceability.md#z4-check-attestations) | partial | Run 114's check results come from the run log, and nothing signs them. |
@@ -72,7 +71,7 @@ Use this page to see how factory fills each slot at one pinned commit, and which
 | 3 | [`z3-destructive-change`](../zones/3-stations.md#z3-destructive-change) | MUST | filled | irreversible check over the Terraform plan | [`infra/sandbox/main.tf`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/infra/sandbox/main.tf), [`scripts/checks.ts`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scripts/checks.ts) | B14 | The check runs in the deploy job before apply. B14 runs in the sandbox account and its run is not recorded. |
 | 3 | [`z3-permission-diff`](../zones/3-stations.md#z3-permission-diff) | MUST | gap |  | [`practices.yaml`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/practices.yaml) |  | Not shown. No policy analysis runs on access policy changes. |
 | 3 | [`z3-workflow-hardening`](../zones/3-stations.md#z3-workflow-hardening) | MUST | filled | zizmor | [`.github/workflows/pipeline.yml`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/.github/workflows/pipeline.yml), [`scripts/checks.ts`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scripts/checks.ts) | B8a, B8b |  |
-| 3 | [`z3-dast`](../zones/3-stations.md#z3-dast) | MUST | gap |  | [`practices.yaml`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/practices.yaml) |  | Not shown. No deployed endpoint is tested. |
+| 3 | [`z3-dast`](../zones/3-stations.md#z3-dast) | SHOULD | gap |  | [`practices.yaml`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/practices.yaml) |  | Not shown. No deployed endpoint is tested. |
 | 3 | [`z3-mutation`](../zones/3-stations.md#z3-mutation) | MUST | filled | Stryker | [`stryker.config.json`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/stryker.config.json), [`floors.json`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/floors.json) | B2 | Break threshold 95. |
 | 3 | [`z3-ratchet`](../zones/3-stations.md#z3-ratchet) | MUST | filled | ratchet check | [`stryker.config.json`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/stryker.config.json), [`scripts/checks.ts`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scripts/checks.ts) | B7 |  |
 | 3 | [`z3-property-tests`](../zones/3-stations.md#z3-property-tests) | SHOULD | filled | fast-check | [`test/export.property.test.ts`](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/test/export.property.test.ts) |  | Good case only; no B scenario breaks a property. |

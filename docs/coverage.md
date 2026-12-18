@@ -12,8 +12,8 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 
 | Implementation | MUST slots | All slots |
 |---|---|---|
-| [factory-tenant-export](implementations/factory-tenant-export.md) | 21 filled, 5 partial, 24 gap, 0 waived | 22 filled, 7 partial, 34 gap, 0 waived |
-| [factory](implementations/factory.md) | 29 filled, 15 partial, 6 gap, 0 waived | 32 filled, 19 partial, 12 gap, 0 waived |
+| [factory-tenant-export](implementations/factory-tenant-export.md) | 21 filled, 5 partial, 23 gap, 0 waived | 22 filled, 7 partial, 34 gap, 0 waived |
+| [factory](implementations/factory.md) | 29 filled, 15 partial, 5 gap, 0 waived | 32 filled, 19 partial, 12 gap, 0 waived |
 
 ## Matrix {#matrix}
 
@@ -45,7 +45,7 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | 3 | [`z3-destructive-change`](zones/3-stations.md#z3-destructive-change) | MUST | gap | filled |
 | 3 | [`z3-permission-diff`](zones/3-stations.md#z3-permission-diff) | MUST | gap | gap |
 | 3 | [`z3-workflow-hardening`](zones/3-stations.md#z3-workflow-hardening) | MUST | filled | filled |
-| 3 | [`z3-dast`](zones/3-stations.md#z3-dast) | MUST | gap | gap |
+| 3 | [`z3-dast`](zones/3-stations.md#z3-dast) | SHOULD | gap | gap |
 | 3 | [`z3-mutation`](zones/3-stations.md#z3-mutation) | MUST | filled | filled |
 | 3 | [`z3-ratchet`](zones/3-stations.md#z3-ratchet) | MUST | filled | filled |
 | 3 | [`z3-property-tests`](zones/3-stations.md#z3-property-tests) | SHOULD | filled | filled |

@@ -11,7 +11,7 @@ Use this report to see what the unattended run of `PROMPT.md` built, what it cou
 | Item | Count or state | Where |
 |---|---|---|
 | Zones, planes, types, profiles | 7, 4, 3, 3 | `architecture/` |
-| Slots | 63: 50 MUST, 13 SHOULD, 12 in the tracer profile, at least one tracer slot per zone | `architecture/slots.yaml`, reviewed in `notes/slot-review.md` |
+| Slots | 63: 49 MUST, 14 SHOULD, 12 in the tracer profile, at least one tracer slot per zone | `architecture/slots.yaml`, reviewed in `notes/slot-review.md` |
 | Principals and metrics | 8 principals, 9 source-named metrics | `architecture/principals.yaml`, `architecture/metrics.yaml` |
 | Schemas | 13, JSON Schema 2020-12, including receipt claims and the tenant contract | `schemas/` |
 | Conformance files | FACTORY, TENANT and a template that lists every slot as gap | `conformance/` |
@@ -41,14 +41,13 @@ No push to FACTORY or TENANT was made. No push was rejected.
 
 ## FACTORY against the baseline profile
 
-At commit `80df813`, FACTORY fills 29 of the 50 MUST slots. 21 are not filled: 15 partial and 6 gap. Across all 63 slots it has 32 filled, 19 partial and 12 gap.
+At commit `80df813`, FACTORY fills 29 of the 49 MUST slots. 20 are not filled: 15 partial and 5 gap. Across all 63 slots it has 32 filled, 19 partial and 12 gap.
 
 | Slot | Status | Note from `conformance/factory.yaml` |
 |---|---|---|
 | `z2-agent-sandbox` | partial | A cloud session can push to main until branch rules restrict it |
 | `z3-check-runner` | partial | Until backlog `s3p` lands, checks run from the commit they judge |
 | `z3-permission-diff` | gap | No policy analysis runs on access policy changes |
-| `z3-dast` | gap | No deployed endpoint is tested |
 | `z3-scope` | partial | Only commits with a Task trailer are judged, until backlog `x2r` lands |
 | `z3-dependency-stockroom` | partial | Lockfile hashes pin every package; there is no private mirror |
 | `z4-check-attestations` | partial | Check results come from the run log, and nothing signs them |
@@ -73,12 +72,12 @@ How the gaps line up with FACTORY's own `practices.yaml`:
 |---|---|
 | Every practice FACTORY marks partial or not-shown sits on a slot that is not filled | Holds. The `refs` check enforces it (SPEC-RA-001-R17) |
 | Practices marked partial or not-shown that no slot cites | P10 and P29 only. See `OPEN-QUESTIONS.md` A5 |
-| Unfilled MUST slots that cite such a practice | 11 of 21 |
-| Unfilled MUST slots whose practices FACTORY rates higher | 10 of 21. Their status rests on FACTORY's decisions, backlog items `s3p` and `x2r`, and run 114's receipt |
+| Unfilled MUST slots that cite such a practice | 10 of 20 |
+| Unfilled MUST slots whose practices FACTORY rates higher | 10 of 20. Their status rests on FACTORY's decisions, backlog items `s3p` and `x2r`, and run 114's receipt |
 
 `notes/handoff.md` turns each row into a candidate change.
 
-TENANT fills 21 of the 50 MUST slots. It has no deploy, and 22 of its slots follow FACTORY's status.
+TENANT fills 21 of the 49 MUST slots. It has no deploy, and 22 of its slots follow FACTORY's status.
 
 ## Open questions
 
@@ -86,7 +85,7 @@ TENANT fills 21 of the 50 MUST slots. It has no deploy, and 22 of its slots foll
 
 | Row | Question |
 |---|---|
-| C1, C2 | DAST is MUST and progressive deploy is SHOULD, against DPRA's levels |
+| C2 | Progressive deploy is SHOULD, against DPRA's required level |
 
 ## Next steps for Paul
 

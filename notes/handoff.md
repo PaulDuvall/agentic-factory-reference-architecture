@@ -17,14 +17,13 @@ Use this list to change FACTORY and TENANT so they line up with the architecture
 
 ## FACTORY's baseline gaps
 
-21 of the 50 MUST slots are not filled at the pin. Each row is a candidate backlog item; the status and note come from `conformance/factory.yaml`.
+20 of the 49 MUST slots are not filled at the pin. Each row is a candidate backlog item; the status and note come from `conformance/factory.yaml`.
 
 | Slot | Status | What would fill it |
 |---|---|---|
 | `z2-agent-sandbox` | partial | Branch rules that stop a cloud session pushing to main |
 | `z3-check-runner` | partial | Backlog `s3p`: run the checks of record from code the candidate cannot change |
 | `z3-permission-diff` | gap | A check that compares proposed access policies with a baseline and fails on new access |
-| `z3-dast` | gap | A test of a deployed endpoint from outside |
 | `z3-scope` | partial | Backlog `x2r`: require every change to align with a signed task |
 | `z3-dependency-stockroom` | partial | A vetted, pinned artifact repository in front of the public registry |
 | `z4-check-attestations` | partial | Sign each check result against the artifact digest |
@@ -49,4 +48,4 @@ Use this list to change FACTORY and TENANT so they line up with the architecture
 |---|---|---|---|
 | H4 | FACTORY | The receipt records `MODEL not recorded`. This repository's receipt schema rejects that value (SPEC-RA-001-R21) | Record the model from a source the agent cannot write, and mark its basis as attested |
 | H5 | FACTORY | `tenant.json` names its protected paths as a file path, `specs/protected-paths.txt`, while `floors.json` lists them inline | Pick one form, so a tenant contract translates without reading a second file |
-| H6 | TENANT | `deploy` is `none`, and 29 of 50 MUST slots are not filled. Many follow FACTORY's status through `via: factory` | Add a deploy target when FACTORY's producer and deploy reach tenants (decision 0011, items F to H) |
+| H6 | TENANT | `deploy` is `none`, and 28 of 49 MUST slots are not filled. Many follow FACTORY's status through `via: factory` | Add a deploy target when FACTORY's producer and deploy reach tenants (decision 0011, items F to H) |

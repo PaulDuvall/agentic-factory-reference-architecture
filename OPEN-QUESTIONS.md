@@ -30,7 +30,7 @@ When two sources disagree, the newer one was preferred. The conflict is recorded
 
 | # | Conflict | Choice made | Alternative | Why |
 |---|---|---|---|---|
-| C1 | DPRA marks DAST recommended in Test (Gamma). The spine post lists DAST among the checks to keep | `z3-dast` is MUST | SHOULD, as DPRA has it | The spine post, dated 2026-11-20, is newer than DPRA's commit of 2026-02-18 |
+| C1 | DPRA marks DAST recommended in Test (Gamma). The spine post lists DAST among the checks to keep | Answered by Paul on 2026-12-18: `z3-dast` is SHOULD, as DPRA has it, and sits only in the full profile | MUST, as the newer spine post implies | Paul's answer sets aside the newer-source rule for this row. The spine post, dated 2026-11-20, is newer than DPRA's commit of 2026-02-18. FACTORY's unfilled MUST slots drop from 21 to 20 |
 | C2 | DPRA requires progressive deployment in Prod. The posts do not name it | `z5-progressive-deploy` is SHOULD | MUST, as DPRA has it | The newer sources do not require it. FACTORY's README lists its example tools under "Not shown" |
 | C3 | DPRA requires an SBOM. None of the three posts names one | The DPRA SBOM row maps to no equivalent | Add an SBOM slot | No newer source asks for one. The agent bill of materials covers agent inputs, not the artifact's packages |
 | C4 | The spine post's URL says "7 stages"; its title says "7 Zones" | Called them zones, as the title and `PROMPT.md` do | Call them stages | "Stage" means a pipeline stage only in this repository |

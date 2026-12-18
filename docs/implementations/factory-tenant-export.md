@@ -16,7 +16,7 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 
 ## Baseline gaps {#baseline-gaps}
 
-29 of 50 MUST slots are not filled.
+28 of 49 MUST slots are not filled.
 
 | Slot | Status | Notes |
 |---|---|---|
@@ -29,7 +29,6 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 | [`z2-signed-task-producer`](../zones/2-head-of-the-line.md#z2-signed-task-producer) | gap | Not in v0.1.0. |
 | [`z3-destructive-change`](../zones/3-stations.md#z3-destructive-change) | gap | The irreversible check runs in the factory's deploy job, which v0.1.0 does not offer. |
 | [`z3-permission-diff`](../zones/3-stations.md#z3-permission-diff) | gap |  |
-| [`z3-dast`](../zones/3-stations.md#z3-dast) | gap | No deployed endpoint. |
 | [`z3-scope`](../zones/3-stations.md#z3-scope) | gap | Not in v0.1.0. |
 | [`z3-dependency-stockroom`](../zones/3-stations.md#z3-dependency-stockroom) | partial | No private mirror. |
 | [`z4-check-attestations`](../zones/4-traceability.md#z4-check-attestations) | gap | No check result is signed. |
@@ -80,7 +79,7 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 | 3 | [`z3-destructive-change`](../zones/3-stations.md#z3-destructive-change) | MUST | gap |  | [`infra/sandbox/main.tf`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/infra/sandbox/main.tf) |  | The irreversible check runs in the factory's deploy job, which v0.1.0 does not offer. |
 | 3 | [`z3-permission-diff`](../zones/3-stations.md#z3-permission-diff) | MUST | gap |  |  |  |  |
 | 3 | [`z3-workflow-hardening`](../zones/3-stations.md#z3-workflow-hardening) | MUST | filled (via factory) | zizmor | [`.github/workflows/factory.yml`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/.github/workflows/factory.yml) |  |  |
-| 3 | [`z3-dast`](../zones/3-stations.md#z3-dast) | MUST | gap |  |  |  | No deployed endpoint. |
+| 3 | [`z3-dast`](../zones/3-stations.md#z3-dast) | SHOULD | gap |  |  |  | No deployed endpoint. |
 | 3 | [`z3-mutation`](../zones/3-stations.md#z3-mutation) | MUST | filled (via factory) | Stryker | [`stryker.config.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/stryker.config.json), [`tenant.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/tenant.json) |  | mutation_break 95, the floor. |
 | 3 | [`z3-ratchet`](../zones/3-stations.md#z3-ratchet) | MUST | filled (via factory) | ratchet check | [`stryker.config.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/stryker.config.json) |  |  |
 | 3 | [`z3-property-tests`](../zones/3-stations.md#z3-property-tests) | SHOULD | filled (via factory) | fast-check | [`test/export.property.test.ts`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/test/export.property.test.ts) |  |  |

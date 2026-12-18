@@ -171,7 +171,7 @@ slots:
     paths: []
     proving_scenarios: []
     notes: ""
-  z3-dast:  # MUST: Dynamic application security testing
+  z3-dast:  # SHOULD: Dynamic application security testing
     status: gap
     tools: []
     paths: []

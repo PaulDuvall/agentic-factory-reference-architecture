@@ -1,6 +1,6 @@
 # Open questions
 
-Everything this run could not settle from the sources. Each row gives the choice made, the alternative, and why. Nothing here is resolved for Paul; each row waits on his answer.
+Everything this run could not settle from the sources. Each row gives the choice made, the alternative, and why. A row Paul has answered says so in its Choice made column. Every other row waits on his answer.
 
 ## Run conditions
 
@@ -18,7 +18,7 @@ Everything this run could not settle from the sources. Each row gives the choice
 | # | Question | Choice made | Alternative | Why |
 |---|---|---|---|---|
 | Q1 | Repository name and short name | Kept `agentic-factory-reference-architecture`, short name AFRA | A shorter repository name | The repository already exists under that name, and CLAUDE.md uses AFRA |
-| Q2 | Licence. DPRA puts its documents under CC BY-SA 4.0 and its sample code under MIT-0. FACTORY is MIT | Added no licence file | CC BY-SA 4.0 for documents and MIT-0 for code, as DPRA does; or MIT, as FACTORY does | A licence is the owner's legal choice, and no source settles it |
+| Q2 | Licence. DPRA puts its documents under CC BY-SA 4.0 and its sample code under MIT-0. FACTORY is MIT | Answered by Paul on 2026-12-18: MIT for the whole repository, in `LICENSE`, with FACTORY's copyright line | CC BY-SA 4.0 for documents and MIT-0 for code, as DPRA does | One licence matches FACTORY and allows the most reuse. Share-alike would add friction for customers who publish their own adapted versions |
 | Q3 | Does zone 7 detection need a fifth plane? | Kept four planes and put the detection slots in the verification plane | Add a detection plane | Decision 0011 names four planes. `PROMPT.md` says to add no fifth plane and log the fit |
 | Q4 | Are three architecture types enough? | Kept delivery-line, factory-line and tenant-contract | Add a type for the producer or for detection | Every slot fits at least one of the three, and no source names a fourth |
 | Q5 | Who owns the receipt schema? Decision 0011 point 4 puts it in the factory's policy plane. This architecture defines abstract receipt claims | `schemas/receipt.schema.json` states the claims only, with no format, signer or tool | Defer to FACTORY's schema and define nothing here | Customers need the claims to map their own receipts. The format stays the implementation's |

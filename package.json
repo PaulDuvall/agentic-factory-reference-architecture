@@ -2,6 +2,7 @@
   "name": "agentic-factory-reference-architecture",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Agentic Factory Reference Architecture (AFRA): slots, invariants and evidence for a secure agentic software factory.",
   "engines": {

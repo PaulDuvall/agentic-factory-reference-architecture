@@ -86,7 +86,6 @@ TENANT fills 21 of the 50 MUST slots. It has no deploy, and 22 of its slots foll
 
 | Row | Question |
 |---|---|
-| Q2 | Licence: no licence file was added |
 | Q3 | Whether zone 7 detection needs a fifth plane |
 | Q5 | Who owns the receipt schema |
 | Q6 | Whether the shipping dock keeps its own tracer row |

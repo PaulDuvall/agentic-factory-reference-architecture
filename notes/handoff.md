@@ -2,7 +2,7 @@
 
 Use this list to change FACTORY and TENANT so they line up with the architecture. The unattended run made none of these changes. It read both repositories at their pins and pushed to neither.
 
-On 2026-12-18, at Paul's request, a later session applied H1 and H2's data half to FACTORY, and filed the rest as FACTORY backlog items. FACTORY's `main` took them at `8a0bdce`, and its pipeline passed there. FACTORY's `docs/notes/afra-handoff.md` maps each gap to its item. TENANT is unchanged.
+On 2026-12-18, at Paul's request, a later session applied H1 and H2's data half to FACTORY, and filed the rest as FACTORY backlog items. FACTORY's `main` took them at `8a0bdce`, and its pipeline passed there. FACTORY's `docs/notes/afra-handoff.md` maps each gap to its item. Later that day Paul chose to revisit FACTORY's deviation D05, and FACTORY filed H4 as backlog item `factory-mdl` at `566d963`. TENANT is unchanged.
 
 | Pin | Repository | Commit |
 |---|---|---|
@@ -29,7 +29,7 @@ On 2026-12-18, at Paul's request, a later session applied H1 and H2's data half 
 | `z3-scope` | partial | Backlog `x2r`: require every change to align with a signed task | `who-gets-the-keys-x2r` |
 | `z3-dependency-stockroom` | partial | A vetted, pinned artifact repository in front of the public registry | `factory-dsr` |
 | `z4-check-attestations` | partial | Sign each check result against the artifact digest | `who-gets-the-keys-e6r` |
-| `z4-receipt` | partial | Attest the model (deviation D05), and add signed check results and the factory release | `who-gets-the-keys-e6r` |
+| `z4-receipt` | partial | Attest the model (deviation D05), and add signed check results and the factory release | `who-gets-the-keys-e6r`, `factory-mdl` |
 | `z4-signer-isolation` | partial | Decision 0002 Phase 3: a separate signer repository called by SHA | `factory-sgn` |
 | `z5-deploy-admission` | partial | Verify every required check from signed results, once `z4-check-attestations` is filled | `who-gets-the-keys-e6r`, `who-gets-the-keys-g4e` |
 | `z5-release-approval-tiers` | partial | Risk-based routing, and a second approver for the class that needs two | `who-gets-the-keys-g4e` |
@@ -48,6 +48,6 @@ On 2026-12-18, at Paul's request, a later session applied H1 and H2's data half 
 
 | # | Repository | Finding | Suggested change | Status |
 |---|---|---|---|---|
-| H4 | FACTORY | The receipt records `MODEL not recorded`. This repository's receipt schema rejects that value (SPEC-RA-001-R21) | Record the model from a source the agent cannot write, and mark its basis as attested | Not filed. It conflicts with FACTORY owner decision D05. See `OPEN-QUESTIONS.md` C6 |
+| H4 | FACTORY | The receipt records `MODEL not recorded`. This repository's receipt schema rejects that value (SPEC-RA-001-R21) | Record the model from a source the agent cannot write, and mark its basis as attested | Filed in FACTORY `566d963` as `factory-mdl`, after Paul chose to revisit D05 (`OPEN-QUESTIONS.md` C6). It covers producer commits. Commits from interactive sessions keep `not recorded`; see C7 |
 | H5 | FACTORY | `tenant.json` names its protected paths as a file path, `specs/protected-paths.txt`, while `floors.json` lists them inline | Pick one form, so a tenant contract translates without reading a second file | Withdrawn on 2026-12-18 as a misread. `tenant.json` names the file that holds the protected-path list. `floors.json` sets the paths that list must cover |
 | H6 | TENANT | `deploy` is `none`, and 28 of 49 MUST slots are not filled. Many follow FACTORY's status through `via: factory` | Add a deploy target when FACTORY's producer and deploy reach tenants (decision 0011, items F to H) | Open |

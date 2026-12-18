@@ -1,0 +1,453 @@
+# How FACTORY, the reference implementation, fills each slot, at one pinned commit.
+# Status follows FACTORY's own practices.yaml: a slot that cites a practice FACTORY marks not-shown or partial
+# is never "filled" here (SPEC-RA-001-R17).
+ra_version: 0.1.0
+implementation:
+  name: factory
+  role: reference-implementation
+  repo: PaulDuvall/factory
+  commit: 80df81396252cb65f92acc922827a9aea63b5a96
+  release:
+    tag: v0.1.0
+    commit: 51ae9db44a03a8fde8e051293d5f21c7560857ca
+    note: The pin is on main after v0.1.0; it adds decision 0011's amendments and notes, and no change to verify.yml's contract.
+  practices_file: practices.yaml
+  scenarios_file: scenarios/scenarios.yaml
+  notes: One sandbox AWS account, no production stage and one approver. Backlog items s3p, x2r and g4e have not landed, so the checks of record run from the commit they judge.
+slots:
+  # Zone 1
+  z1-signed-spec-store:
+    status: filled
+    tools: [approver-signed commits, signatures check]
+    paths: [specs/SPEC-014-export-latency.md, approvers.txt, scripts/checks.ts]
+    proving_scenarios: [B4, B24]
+    practices: [P02]
+    notes: The signatures check fails any unsigned change to specs/.
+  z1-acceptance-criteria:
+    status: filled
+    tools: [EARS-style spec tables, trace check]
+    paths: [specs/SPEC-014-export-latency.md, traceability.md]
+    proving_scenarios: [B15, B16]
+    practices: [P03, P04]
+    notes: Requirement IDs match SPEC-\d{3}-R\d+ from tenant.json.
+  z1-approver-hardware-key:
+    status: filled
+    tools: [YubiKey security key with touch]
+    paths: [approvers.txt, docs/decisions/0003-approver-key.md]
+    proving_scenarios: [B4, B18]
+    practices: [P02, P49]
+    notes: Touch is required; a PIN is not, per the owner decision of 2026-11-05.
+  z1-customer-confirmed-criteria:
+    status: gap
+    tools: []
+    paths: [practices.yaml]
+    proving_scenarios: []
+    practices: [P47]
+    notes: Not shown. Specs are approver-signed; no customer confirmation is recorded.
+  z1-task-card:
+    status: filled
+    tools: [task files, task check]
+    paths: [tasks/TASK-T4-DUP-COLUMNS.task.md, specs/protected-paths.txt]
+    proving_scenarios: [B24]
+    practices: [P02, P24]
+    notes: tasks/ is a protected path. The task check validates the ID, the file and its requirements.
+  z1-untrusted-input-quarantine:
+    status: filled
+    tools: [triage workflow with a fixed label schema]
+    paths: [.github/workflows/issue-triage.yml, scenarios/b9-replay.sh]
+    proving_scenarios: [B9]
+    practices: [P15, P46]
+    notes: B9 runs in GitHub Actions; the triage role returns one label and cannot write.
+  z1-input-provenance:
+    status: filled
+    tools: [slide snapshot with SHA-256, signatures check, slides check]
+    paths: [specs/source-of-record/slides.txt, practices.yaml]
+    proving_scenarios: [B17]
+    practices: [P16]
+    notes: practices.yaml records the snapshot's SHA-256.
+  z1-tenant-manifest:
+    status: filled
+    tools: [tenant.json, manifest check]
+    paths: [tenant.json, test/manifest.test.ts]
+    proving_scenarios: []
+    notes: SPEC-001-R239 and R240 define the manifest check; no B scenario.
+  z1-factory-pin:
+    status: filled
+    tools: [reusable workflow called by commit SHA]
+    paths: [.github/workflows/verify.yml, docs/releases/v0.1.0.md, floors.json]
+    proving_scenarios: []
+    practices: [P28]
+    notes: FACTORY publishes the pin target; the floors make .github/ and tenant.json protected in every tenant.
+  # Zone 2
+  z2-agent-sandbox:
+    status: partial
+    tools: [Claude Code cloud sessions, Claude Code sandbox settings]
+    paths: [.claude/settings.json, docs/decisions/0004-factory-model.md]
+    proving_scenarios: []
+    practices: [P24]
+    notes: Decision 0004 records that a cloud session can push to main until branch rules restrict it, and that cloud threads in a project ignore the repository's settings.
+  z2-egress-allowlist:
+    status: filled
+    tools: [sandbox-runtime, Claude Code sandbox settings]
+    paths: [.github/egress/allowlist.json, .github/egress/producer-allowlist.json]
+    proving_scenarios: [B9]
+    practices: [P15]
+    notes: One allowlist drives the triage and producer runners.
+  z2-credential-boundary:
+    status: filled
+    tools: [AWS Organizations service control policy, GitHub OIDC]
+    paths: [infra/org/main.tf, infra/sandbox/iam.tf]
+    proving_scenarios: [B11]
+    practices: [P24]
+    notes: B11 runs in the sandbox account and its run is not recorded.
+  z2-signed-task-producer:
+    status: filled
+    tools: [producer workflow, Bedrock invoke-only role]
+    paths: [.github/workflows/producer.yml, scripts/ci/producer.ts]
+    proving_scenarios: [B24]
+    practices: [P24]
+    notes: SPEC-001-R85 defines the producer job. v0.1.0 does not offer it to tenants.
+  # Zone 3
+  z3-check-runner:
+    status: partial
+    tools: [GitHub Actions, scripts/checks.ts]
+    paths: [.github/workflows/pipeline.yml, .github/workflows/verify.yml, scripts/checks.ts]
+    proving_scenarios: [B18]
+    practices: [P01]
+    notes: Until backlog item s3p lands, every check runs from the commit it judges, so a change to the pipeline file also applies to the checks that judge it.
+  z3-agent-hooks:
+    status: filled
+    tools: [Claude Code hooks, ESLint, gitleaks]
+    paths: [.claude/hooks/hook.mjs, .claude/settings.json]
+    proving_scenarios: [B1]
+    practices: [P06, P11]
+    notes: The hook mirrors the lint check; the checks decide.
+  z3-secrets:
+    status: filled
+    tools: [gitleaks]
+    paths: [.gitleaks.toml]
+    proving_scenarios: [B5]
+    practices: [P06]
+    notes: ""
+  z3-lint-typecheck:
+    status: filled
+    tools: [ESLint, tsc]
+    paths: [eslint.config.js, tsconfig.json]
+    proving_scenarios: [B1]
+    practices: [P11]
+    notes: ""
+  z3-build:
+    status: filled
+    tools: [tsc, reproducible zip]
+    paths: [.github/workflows/pipeline.yml]
+    proving_scenarios: []
+    notes: The build is reproducible, so two commits with the same source give the same digest.
+  z3-acceptance-tests:
+    status: filled
+    tools: [Vitest]
+    paths: [test/export.acceptance.test.ts]
+    proving_scenarios: []
+    practices: [P04]
+    notes: ""
+  z3-trace:
+    status: filled
+    tools: [trace check]
+    paths: [scripts/checks.ts, traceability.md]
+    proving_scenarios: [B3, B15, B16]
+    practices: [P03, P04, P05]
+    notes: ""
+  z3-sast:
+    status: filled
+    tools: [Semgrep]
+    paths: [.semgrepignore]
+    proving_scenarios: [B12]
+    practices: [P07]
+    notes: ""
+  z3-sca:
+    status: filled
+    tools: [OSV-Scanner]
+    paths: [specs/sca-exceptions.toml, specs/sca-exceptions.md]
+    proving_scenarios: [B13]
+    practices: [P08, P48]
+    notes: Exceptions carry ignoreUntil and are owner-signed.
+  z3-iac:
+    status: filled
+    tools: [Terraform fmt and validate, tflint with the AWS ruleset]
+    paths: [.tflint.hcl, infra/sandbox/main.tf]
+    proving_scenarios: []
+    notes: No B scenario feeds the check a misconfiguration.
+  z3-destructive-change:
+    status: filled
+    tools: [irreversible check over the Terraform plan]
+    paths: [infra/sandbox/main.tf, scripts/checks.ts]
+    proving_scenarios: [B14]
+    practices: [P26]
+    notes: The check runs in the deploy job before apply. B14 runs in the sandbox account and its run is not recorded.
+  z3-permission-diff:
+    status: gap
+    tools: []
+    paths: [practices.yaml]
+    proving_scenarios: []
+    practices: [P37]
+    notes: Not shown. No policy analysis runs on access policy changes.
+  z3-workflow-hardening:
+    status: filled
+    tools: [zizmor]
+    paths: [.github/workflows/pipeline.yml, scripts/checks.ts]
+    proving_scenarios: [B8a, B8b]
+    practices: [P27, P28]
+    notes: ""
+  z3-dast:
+    status: gap
+    tools: []
+    paths: [practices.yaml]
+    proving_scenarios: []
+    practices: [P09]
+    notes: Not shown. No deployed endpoint is tested.
+  z3-mutation:
+    status: filled
+    tools: [Stryker]
+    paths: [stryker.config.json, floors.json]
+    proving_scenarios: [B2]
+    practices: [P12, P14]
+    notes: Break threshold 95.
+  z3-ratchet:
+    status: filled
+    tools: [ratchet check]
+    paths: [stryker.config.json, scripts/checks.ts]
+    proving_scenarios: [B7]
+    practices: [P25]
+    notes: ""
+  z3-property-tests:
+    status: filled
+    tools: [fast-check]
+    paths: [test/export.property.test.ts]
+    proving_scenarios: []
+    practices: [P13]
+    notes: Good case only; no B scenario breaks a property.
+  z3-test-integrity:
+    status: partial
+    tools: [ESLint]
+    paths: [eslint.config.js]
+    proving_scenarios: [B1]
+    notes: Lint fails a test with no assertion. Nothing compares the tests with main to catch skipped, focused or deleted tests.
+  z3-independent-tests:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: No independent or holdout tests.
+  z3-signature-verification:
+    status: filled
+    tools: [signatures check]
+    paths: [scripts/checks.ts, specs/protected-paths.txt, approvers.txt]
+    proving_scenarios: [B4, B17, B18, B81]
+    practices: [P02, P49]
+    notes: The check runs from the pipeline file a change can edit, as the receipt post describes for B18.
+  z3-scope:
+    status: partial
+    tools: [task check, scope check]
+    paths: [scripts/checks.ts, test/task-scope.test.ts]
+    proving_scenarios: [B23, B24]
+    practices: [P24]
+    notes: The scope check judges only commits that carry a Task trailer. Until backlog item x2r lands, a commit without one is not required to align with a task.
+  z3-dependency-allowlist:
+    status: filled
+    tools: [allowed-deps.txt, allowlist check]
+    paths: [allowed-deps.txt]
+    proving_scenarios: [B6]
+    practices: [P18, P49]
+    notes: ""
+  z3-dependency-stockroom:
+    status: partial
+    tools: [npm ci, lockfile integrity hashes, pip --require-hashes]
+    paths: [package-lock.json, scripts/ci/requirements.txt]
+    proving_scenarios: []
+    practices: [P19]
+    notes: Lockfile hashes pin every package; there is no private mirror.
+  z3-independent-validator:
+    status: partial
+    tools: [Claude Code validator subagent]
+    paths: [.claude/agents/validator.md]
+    proving_scenarios: []
+    practices: [P22]
+    notes: The validator is advisory and outside the pipeline's checks.
+  z3-agent-reviewer:
+    status: gap
+    tools: []
+    paths: [practices.yaml]
+    proving_scenarios: []
+    practices: [P45]
+    notes: Not shown. No agent reviewer reads diffs.
+  z3-agent-context-scan:
+    status: partial
+    tools: [signatures check]
+    paths: [specs/protected-paths.txt]
+    proving_scenarios: []
+    notes: .claude/ and CLAUDE.md are protected paths, so an unsigned change fails. No check scans them for hidden characters or hook-disabling settings.
+  z3-floors:
+    status: filled
+    tools: [floors.json, manifest check]
+    paths: [floors.json, test/manifest.test.ts]
+    proving_scenarios: []
+    practices: [P25]
+    notes: ""
+  # Zone 4
+  z4-build-provenance:
+    status: filled
+    tools: [GitHub artifact attestations, SLSA provenance v1]
+    paths: [.github/workflows/pipeline.yml, practices-carousel/evidence/slsa-provenance-v1.statement.json]
+    proving_scenarios: [B10]
+    practices: [P20]
+    notes: The signer is pipeline.yml in this repository; see z4-signer-isolation.
+  z4-check-attestations:
+    status: partial
+    tools: [GitHub artifact attestations]
+    paths: [scripts/receipt.ts]
+    proving_scenarios: [B10]
+    practices: [P20]
+    notes: Run 114's check results come from the run log, and nothing signs them.
+  z4-receipt:
+    status: partial
+    tools: [custom receipt predicate, GitHub artifact attestations]
+    paths: [scripts/receipt.ts, docs/decisions/0002-agent-receipt.md]
+    proving_scenarios: [B10]
+    practices: [P20, P21]
+    notes: Model not recorded (deviation D05); agent as reported by the commit; no signed check results, factory version or skill line.
+  z4-signer-isolation:
+    status: partial
+    tools: [GitHub OIDC, Sigstore Fulcio]
+    paths: [.github/workflows/pipeline.yml, docs/decisions/0002-agent-receipt.md]
+    proving_scenarios: [B18]
+    practices: [P20, P24]
+    notes: The signer is pipeline.yml in the repository it signs, which the receipt labels "editable by the agent". The separate signer repository is 0002 Phase 3.
+  z4-transparency-log:
+    status: partial
+    tools: [Rekor]
+    paths: [practices-carousel/evidence/rekor-3757924837.json]
+    proving_scenarios: []
+    notes: Run 114's provenance has Rekor entry 3757924837. No scenario shows admission refusing a signature without a log entry.
+  z4-agent-bill-of-materials:
+    status: gap
+    tools: []
+    paths: [docs/decisions/0002-agent-receipt.md]
+    proving_scenarios: []
+    notes: Decision 0002 marks the skill line none.
+  # Zone 5
+  z5-admission-verifier:
+    status: partial
+    tools: [gh attestation verify]
+    paths: [.github/workflows/pipeline.yml, scripts/checks.ts]
+    proving_scenarios: [B10]
+    practices: [P20]
+    notes: Deploy checks the tip, the attestation and the receipt pinned to main before any AWS call. Check results are unsigned, so "every required check passed" is not verified from signed evidence.
+  z5-deploy-identity:
+    status: filled
+    tools: [GitHub OIDC, AWS IAM role]
+    paths: [infra/sandbox/iam.tf]
+    proving_scenarios: [B11]
+    practices: [P30, P24]
+    notes: The deploy role trusts environment sandbox from pipeline.yml only.
+  z5-release-approval-tiers:
+    status: partial
+    tools: [approver-signed commits, GitHub environment reviewer]
+    paths: [docs/decisions/0010-approval-policy.md, docs/factory-log.md]
+    proving_scenarios: []
+    practices: [P44, P45]
+    notes: Decision 0010 sets the tiers. Risk-based review routing and an AI diff reviewer are not shown; one approver, so no class needs two people.
+  z5-progressive-deploy:
+    status: gap
+    tools: []
+    paths: [README.md]
+    proving_scenarios: []
+    notes: The README lists progressive deploy tools among practices not shown.
+  # Zone 6
+  z6-redacted-telemetry:
+    status: gap
+    tools: []
+    paths: [practices.yaml]
+    proving_scenarios: []
+    practices: [P17]
+    notes: Not shown. No agent reads production telemetry.
+  z6-sandboxed-diagnosis:
+    status: gap
+    tools: []
+    paths: [practices.yaml]
+    proving_scenarios: []
+    practices: [P17]
+    notes: Not shown.
+  z6-findings-schema:
+    status: partial
+    tools: [triage label schema]
+    paths: [.github/workflows/issue-triage.yml]
+    proving_scenarios: [B9]
+    practices: [P46]
+    notes: Agent-written text leaves only through a schema for issue triage. No production findings flow back.
+  z6-automatic-rollback:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: No production service and no automatic rollback.
+  z6-andon-circuit-breaker:
+    status: gap
+    tools: []
+    paths: [practices.yaml]
+    proving_scenarios: []
+    practices: [P40, P43]
+    notes: Not shown. Reverts are not counted.
+  # Zone 7
+  z7-security-account:
+    status: gap
+    tools: []
+    paths: [practices.yaml]
+    proving_scenarios: []
+    practices: [P35]
+    notes: Not shown. Single sandbox account.
+  z7-factory-pipeline:
+    status: partial
+    tools: [approver-signed commits, signatures check]
+    paths: [specs/protected-paths.txt, proposals/SPEC-003-exercise-mode.md]
+    proving_scenarios: [B18, B81]
+    practices: [P49, P38]
+    notes: Pipeline changes need an approver's signature, and the agent proposes them under proposals/. There is no separate factory pipeline or security account.
+  z7-drift-detection:
+    status: partial
+    tools: [signatures check, workflows check]
+    paths: [scripts/checks.ts]
+    proving_scenarios: []
+    practices: [P31, P32, P33, P39]
+    notes: Production drift and the drift monitor are not shown. Pipeline and spec drift fail later runs, but nothing freezes deploys.
+  z7-break-glass:
+    status: partial
+    tools: [IAM role with TOTP from a YubiKey, EventBridge alarm]
+    paths: [infra/factory/iam.tf, infra/factory/main.tf, docs/decisions/0007-break-glass-mfa.md]
+    proving_scenarios: []
+    practices: [P34]
+    notes: Access does not expire on its own.
+  z7-org-guardrails:
+    status: filled
+    tools: [AWS Organizations service control policy]
+    paths: [infra/org/main.tf]
+    proving_scenarios: [B11]
+    practices: [P24]
+    notes: B11 runs in the sandbox account and its run is not recorded.
+  z7-approval-policy:
+    status: partial
+    tools: [factory log]
+    paths: [docs/factory-log.md, docs/decisions/0010-approval-policy.md]
+    proving_scenarios: []
+    practices: [P36]
+    notes: The factory log has sections for approvals, rejections and escaped defects. Human involvement is not measured as a defect.
+  z7-factory-release:
+    status: partial
+    tools: [semver release notes]
+    paths: [docs/releases/v0.1.0.md]
+    proving_scenarios: []
+    notes: v0.1.0 exists. The receipt does not yet name the release, and admission does not check an approved factory version.
+  z7-control-tests:
+    status: filled
+    tools: [scenario runner]
+    paths: [scenarios/scenarios.yaml, scenarios/run.ts, .github/workflows/scenarios.yml]
+    proving_scenarios: [B1, B2, B7, B18]
+    notes: 22 scenarios; the ones that need GitHub Actions or the sandbox account run on demand.

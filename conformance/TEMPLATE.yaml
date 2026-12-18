@@ -1,0 +1,399 @@
+# Copy this file to conformance/<your-implementation>.yaml and fill one entry per slot.
+# Set implementation.commit to the full 40-character SHA you assessed, and remove "template: true".
+# status: filled, partial, gap or waived. A waived MUST slot needs waiver.owner, waiver.reason and waiver.expires.
+# tools: what you use, by name. paths: files at that commit that show it. proving_scenarios: FACTORY B IDs you reproduced.
+ra_version: 0.1.0
+template: true
+implementation:
+  name: your-implementation
+  role: template
+  repo: your-org/your-repo
+  commit: "0000000000000000000000000000000000000000"
+  release: none
+  notes: ""
+slots:
+  # Zone 1
+  z1-signed-spec-store:  # MUST: Signed spec store
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z1-acceptance-criteria:  # MUST: Acceptance criteria
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z1-approver-hardware-key:  # MUST: Approver hardware key
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z1-customer-confirmed-criteria:  # SHOULD: Customer-confirmed criteria
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z1-task-card:  # MUST: Signed task card
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z1-untrusted-input-quarantine:  # MUST: Untrusted-input quarantine
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z1-input-provenance:  # MUST: Input provenance
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z1-tenant-manifest:  # MUST: Tenant manifest
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z1-factory-pin:  # MUST: Factory pin
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  # Zone 2
+  z2-agent-sandbox:  # MUST: Agent sandbox
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z2-egress-allowlist:  # MUST: Egress allowlist
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z2-credential-boundary:  # MUST: Credential boundary
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z2-signed-task-producer:  # MUST: Signed-task producer
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  # Zone 3
+  z3-check-runner:  # MUST: Check runner
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-agent-hooks:  # SHOULD: Agent hooks
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-secrets:  # MUST: Secret scanning
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-lint-typecheck:  # MUST: Lint and type check
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-build:  # MUST: Build once
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-acceptance-tests:  # MUST: Acceptance tests
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-trace:  # MUST: Trace
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-sast:  # MUST: Static application security testing
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-sca:  # MUST: Software composition analysis with expiring waivers
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-iac:  # MUST: Infrastructure as code scanning
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-destructive-change:  # MUST: Destructive change
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-permission-diff:  # MUST: Permission diff
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-workflow-hardening:  # MUST: Pipeline definition hardening
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-dast:  # MUST: Dynamic application security testing
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-mutation:  # MUST: Mutation testing
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-ratchet:  # MUST: Threshold ratchet
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-property-tests:  # SHOULD: Property tests
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-test-integrity:  # SHOULD: Test integrity
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-independent-tests:  # SHOULD: Independent and holdout tests
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-signature-verification:  # MUST: Signature verification
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-scope:  # MUST: Task and scope verification
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-dependency-allowlist:  # MUST: Dependency allowlist
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-dependency-stockroom:  # MUST: Dependency stockroom
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-independent-validator:  # SHOULD: Independent validator
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-agent-reviewer:  # SHOULD: Agent reviewers
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-agent-context-scan:  # SHOULD: Agent context scan
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-floors:  # MUST: Factory floors
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  # Zone 4
+  z4-build-provenance:  # MUST: Build provenance
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z4-check-attestations:  # MUST: Check attestations
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z4-receipt:  # MUST: Receipt
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z4-signer-isolation:  # MUST: Signer isolation
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z4-transparency-log:  # SHOULD: Transparency log
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z4-agent-bill-of-materials:  # SHOULD: Agent bill of materials
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  # Zone 5
+  z5-admission-verifier:  # MUST: Deploy admission
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z5-deploy-identity:  # MUST: Deploy identity
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z5-release-approval-tiers:  # MUST: Release approval tiers
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z5-progressive-deploy:  # SHOULD: Progressive deploy
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  # Zone 6
+  z6-redacted-telemetry:  # MUST: Redacted telemetry
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z6-sandboxed-diagnosis:  # MUST: Sandboxed diagnosis
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z6-findings-schema:  # MUST: Findings schema
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z6-automatic-rollback:  # MUST: Automatic rollback
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z6-andon-circuit-breaker:  # SHOULD: Andon cord and circuit breakers
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  # Zone 7
+  z7-security-account:  # MUST: Separate security account
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z7-factory-pipeline:  # MUST: Factory pipeline
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z7-drift-detection:  # MUST: Drift detection
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z7-break-glass:  # MUST: Break-glass access
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z7-org-guardrails:  # MUST: Organization guardrails
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z7-approval-policy:  # MUST: Factory change approval
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z7-factory-release:  # MUST: Factory release
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z7-control-tests:  # SHOULD: Control tests
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""

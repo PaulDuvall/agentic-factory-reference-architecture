@@ -1,0 +1,421 @@
+# How TENANT, the reference tenant, fills each slot, at one pinned commit. TENANT gets most stations by calling
+# FACTORY's verify workflow at release v0.1.0; those entries say "via: factory". Paths are TENANT's own.
+ra_version: 0.1.0
+implementation:
+  name: factory-tenant-export
+  role: reference-tenant
+  repo: PaulDuvall/factory-tenant-export
+  commit: 40fbd97fdd18c233cd74f8f1013909ed47dca255
+  release: none
+  factory_pin:
+    repo: PaulDuvall/factory
+    commit: 51ae9db44a03a8fde8e051293d5f21c7560857ca
+    release: v0.1.0
+  notes: The manifest sets deploy to none, and v0.1.0 offers no task check, scope check, receipt, deploy or producer. No FACTORY scenario has run against this tenant yet (decision 0011, item H).
+slots:
+  # Zone 1
+  z1-signed-spec-store:
+    status: filled
+    via: factory
+    tools: [approver-signed commits, signatures check]
+    paths: [specs/SPEC-014-export-latency.md, approvers.txt]
+    proving_scenarios: []
+    notes: The signatures check runs from the factory's checkout, which the tenant cannot edit.
+  z1-acceptance-criteria:
+    status: filled
+    via: factory
+    tools: [EARS-style spec tables, trace check]
+    paths: [specs/SPEC-014-export-latency.md]
+    proving_scenarios: []
+    notes: ""
+  z1-approver-hardware-key:
+    status: filled
+    via: factory
+    tools: [signatures check]
+    paths: [approvers.txt]
+    proving_scenarios: []
+    notes: ""
+  z1-customer-confirmed-criteria:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: No customer confirmation is recorded.
+  z1-task-card:
+    status: gap
+    tools: []
+    paths: [specs/protected-paths.txt]
+    proving_scenarios: []
+    notes: tasks/ is protected, but the tenant has no task cards and v0.1.0 runs no task check.
+  z1-untrusted-input-quarantine:
+    status: partial
+    tools: []
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: The only trigger is a push, so no untrusted text starts work. No reader with a fixed schema exists.
+  z1-input-provenance:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: The spec cites no source of record with a digest.
+  z1-tenant-manifest:
+    status: filled
+    tools: [tenant.json, manifest check]
+    paths: [tenant.json, specs/protected-paths.txt]
+    proving_scenarios: []
+    notes: deploy is none.
+  z1-factory-pin:
+    status: filled
+    tools: [reusable workflow called by commit SHA]
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: Pins verify.yml at 51ae9db, release v0.1.0. .github/ is a protected path.
+  # Zone 2
+  z2-agent-sandbox:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: v0.1.0 offers no producer, and the tenant does not record where its changes are written.
+  z2-egress-allowlist:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: No agent runs in the tenant's workflows.
+  z2-credential-boundary:
+    status: partial
+    tools: []
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: The tenant's workflow holds no cloud credentials, since deploy is none. Nothing records the agent's environment.
+  z2-signed-task-producer:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: Not in v0.1.0.
+  # Zone 3
+  z3-check-runner:
+    status: filled
+    via: factory
+    tools: [verify.yml reusable workflow]
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: verify.yml checks out the factory at its own commit and runs the 16 ordered checks against the tenant, on main and candidate branches.
+  z3-agent-hooks:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: The tenant has no agent settings or hooks.
+  z3-secrets:
+    status: filled
+    via: factory
+    tools: [gitleaks]
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: ""
+  z3-lint-typecheck:
+    status: filled
+    via: factory
+    tools: [ESLint, tsc]
+    paths: [eslint.config.js, tsconfig.json, tenant.json]
+    proving_scenarios: []
+    notes: Commands come from the manifest; the factory runs them.
+  z3-build:
+    status: filled
+    tools: [tsc, reproducible zip]
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: The tenant's own build job, after the checks.
+  z3-acceptance-tests:
+    status: filled
+    via: factory
+    tools: [Vitest]
+    paths: [test/export.acceptance.test.ts]
+    proving_scenarios: []
+    notes: ""
+  z3-trace:
+    status: filled
+    via: factory
+    tools: [trace check, trailers-and-tags adapter]
+    paths: [tenant.json]
+    proving_scenarios: []
+    notes: ""
+  z3-sast:
+    status: filled
+    via: factory
+    tools: [Semgrep]
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: ""
+  z3-sca:
+    status: filled
+    via: factory
+    tools: [OSV-Scanner]
+    paths: [specs/sca-exceptions.toml, specs/sca-exceptions.md]
+    proving_scenarios: []
+    notes: ""
+  z3-iac:
+    status: filled
+    via: factory
+    tools: [Terraform fmt and validate, tflint]
+    paths: [infra/sandbox/main.tf]
+    proving_scenarios: []
+    notes: ""
+  z3-destructive-change:
+    status: gap
+    tools: []
+    paths: [infra/sandbox/main.tf]
+    proving_scenarios: []
+    notes: The irreversible check runs in the factory's deploy job, which v0.1.0 does not offer.
+  z3-permission-diff:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-workflow-hardening:
+    status: filled
+    via: factory
+    tools: [zizmor]
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: ""
+  z3-dast:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: No deployed endpoint.
+  z3-mutation:
+    status: filled
+    via: factory
+    tools: [Stryker]
+    paths: [stryker.config.json, tenant.json]
+    proving_scenarios: []
+    notes: mutation_break 95, the floor.
+  z3-ratchet:
+    status: filled
+    via: factory
+    tools: [ratchet check]
+    paths: [stryker.config.json]
+    proving_scenarios: []
+    notes: ""
+  z3-property-tests:
+    status: filled
+    via: factory
+    tools: [fast-check]
+    paths: [test/export.property.test.ts]
+    proving_scenarios: []
+    notes: ""
+  z3-test-integrity:
+    status: partial
+    via: factory
+    tools: [ESLint]
+    paths: [eslint.config.js]
+    proving_scenarios: []
+    notes: Lint fails a test with no assertion; nothing compares tests with main.
+  z3-independent-tests:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-signature-verification:
+    status: filled
+    via: factory
+    tools: [signatures check]
+    paths: [specs/protected-paths.txt, approvers.txt]
+    proving_scenarios: []
+    notes: Runs from the factory's checkout, so a change to the tenant's workflow cannot weaken it in the same run.
+  z3-scope:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: Not in v0.1.0.
+  z3-dependency-allowlist:
+    status: filled
+    via: factory
+    tools: [allowlist check]
+    paths: [allowed-deps.txt]
+    proving_scenarios: []
+    notes: ""
+  z3-dependency-stockroom:
+    status: partial
+    tools: [npm ci, lockfile integrity hashes]
+    paths: [package-lock.json]
+    proving_scenarios: []
+    notes: No private mirror.
+  z3-independent-validator:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-agent-reviewer:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z3-agent-context-scan:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: The tenant holds no agent context files.
+  z3-floors:
+    status: filled
+    via: factory
+    tools: [manifest check against floors.json]
+    paths: [tenant.json, specs/protected-paths.txt]
+    proving_scenarios: []
+    notes: The manifest keeps the five tenant checks, mutation_break 95, and protects tenant.json, tasks/ and .github/.
+  # Zone 4
+  z4-build-provenance:
+    status: filled
+    tools: [actions/attest-build-provenance]
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: The tenant's own attest job signs SLSA provenance for dist/function.zip.
+  z4-check-attestations:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: No check result is signed.
+  z4-receipt:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: Not in v0.1.0.
+  z4-signer-isolation:
+    status: gap
+    tools: []
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: The attest job is in the tenant's own workflow. It is a protected path, but the signer is not in a repository the tenant cannot write.
+  z4-transparency-log:
+    status: partial
+    tools: [Rekor]
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: Inference. A public repository's attestations go to Sigstore's public-good log. Nothing checks the entry.
+  z4-agent-bill-of-materials:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  # Zone 5
+  z5-admission-verifier:
+    status: gap
+    tools: []
+    paths: [tenant.json]
+    proving_scenarios: []
+    notes: deploy is none.
+  z5-deploy-identity:
+    status: gap
+    tools: []
+    paths: [tenant.json]
+    proving_scenarios: []
+    notes: deploy is none.
+  z5-release-approval-tiers:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: Approvals cover specs and protected paths only; no tiers.
+  z5-progressive-deploy:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: deploy is none.
+  # Zone 6
+  z6-redacted-telemetry:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z6-sandboxed-diagnosis:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z6-findings-schema:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z6-automatic-rollback:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: deploy is none.
+  z6-andon-circuit-breaker:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  # Zone 7
+  z7-security-account:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z7-factory-pipeline:
+    status: partial
+    via: factory
+    tools: [verify.yml pinned by SHA]
+    paths: [.github/workflows/factory.yml, specs/protected-paths.txt]
+    proving_scenarios: []
+    notes: The checks come from a repository the tenant cannot write, and the caller workflow is a protected path. No security account.
+  z7-drift-detection:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z7-break-glass:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: deploy is none.
+  z7-org-guardrails:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: deploy is none.
+  z7-approval-policy:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
+  z7-factory-release:
+    status: partial
+    via: factory
+    tools: [factory release v0.1.0]
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: The tenant pins v0.1.0, and the release notes record its compatibility run at 341d372. No receipt names the release.
+  z7-control-tests:
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: No scenario has run against the tenant (decision 0011, item H).

@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Agentic Factory Reference Architecture (AFRA): slots, invariants and evidence for a secure agentic software factory.",
+  "description": "Tool-agnostic reference architecture for a secure agentic software factory: slots, invariants and evidence. PaulDuvall/factory is its reference implementation, mapped slot by slot in a conformance file pinned to a commit.",
   "engines": {
     "node": ">=24.11.0 <25"
   },

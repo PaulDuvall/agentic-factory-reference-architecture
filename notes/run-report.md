@@ -81,14 +81,10 @@ TENANT fills 21 of the 49 MUST slots. It has no deploy, and 22 of its slots foll
 
 ## Open questions
 
-`OPEN-QUESTIONS.md` holds 26 rows, each with the choice made, the alternative and why. The ones that need Paul first:
-
-| Row | Question |
-|---|---|
-| C2 | Progressive deploy is SHOULD, against DPRA's required level |
+`OPEN-QUESTIONS.md` holds 26 rows, each with the choice made, the alternative and why. On 2026-12-18 Paul answered the six that needed him first: Q2, Q3, Q5, Q6, C1 and C2. The other 20 stand as recorded until he answers them.
 
 ## Next steps for Paul
 
-1. Answer the rows above in `OPEN-QUESTIONS.md`.
+1. Review the slot IDs in `notes/slot-review.md`. They can change freely while the version is 0.x.
 2. Apply `notes/handoff.md` to FACTORY and TENANT.
 3. Tag `v0.1.0` once the answers land.

@@ -2,12 +2,12 @@
 id: "agent-baseline"
 title: "Agent Baseline reference architecture"
 publisher: "agentbaseline.org"
-version: "not read"
+version: "Version 1"
 url: "https://agentbaseline.org/reference-architecture"
 read_from:
   - https://agentbaseline.org/reference-architecture
 read_on: "2026-12-18"
 status: not-fetched
-fetch_error: "The session's network proxy refused agentbaseline.org (HTTP 403 on CONNECT). A scrape through a separate fetching service was also refused by the session's tool policy. No rows were mapped from memory."
-scope: "Not read. The crosswalk stays empty until the page can be fetched and read."
+fetch_error: "The session's network proxy refused agentbaseline.org (HTTP 403 on CONNECT), and the tool policy refused a scrape through another service. On 2026-12-18 the source was found on GitHub and pinned at agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283, SHA-256 1ff29872bbb029b5b48f448e3a0e91d89be8feb82bf84a14ef6aaa61ad6a1e47. A scan found no hidden Unicode characters. Its controls are not yet mapped, and no rows were mapped from memory."
+scope: "Not yet read. The pinned paper's title and version line match the source PROMPT.md names. The crosswalk stays empty until its controls are mapped."
 rows: []

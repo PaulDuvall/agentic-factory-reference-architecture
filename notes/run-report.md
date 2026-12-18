@@ -89,11 +89,11 @@ TENANT fills 21 of the 50 MUST slots. It has no deploy, and 22 of its slots foll
 | Q5 | Who owns the receipt schema |
 | Q6 | Whether the shipping dock keeps its own tracer row |
 | C1, C2 | DAST is MUST and progressive deploy is SHOULD, against DPRA's levels |
-| R4 | The Agent Baseline crosswalk has no rows until the source can be read |
+| R4 | The Agent Baseline crosswalk has no rows. Its paper is now pinned but not yet mapped |
 
 ## Next steps for Paul
 
 1. Answer the rows above in `OPEN-QUESTIONS.md`.
-2. Allow `agentbaseline.org` in the environment's network, then fill `crosswalks/agent-baseline.yaml`.
+2. Map the pinned Agent Baseline paper, `agentbaseline/agentbaseline/software-factory/software-factory.md` at `d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283`, into `crosswalks/agent-baseline.yaml`.
 3. Apply `notes/handoff.md` to FACTORY and TENANT.
 4. Tag `v0.1.0` once the answers land.

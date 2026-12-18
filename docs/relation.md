@@ -12,18 +12,18 @@ Several architectures already cover parts of a secure delivery pipeline. This pa
 
 | Architecture | Publisher | Version | Status | Scope |
 |---|---|---|---|---|
-| [Agent Baseline reference architecture](#agent-baseline) | agentbaseline.org | not read | not-fetched | Not read. The crosswalk stays empty until the page can be fetched and read. |
+| [Agent Baseline reference architecture](#agent-baseline) | agentbaseline.org | Version 1 | not-fetched | Not yet read. The pinned paper's title and version line match the source PROMPT.md names. The crosswalk stays empty until its controls are mapped. |
 | [Secure Software Factory: a reference architecture to securing the software supply chain](#cncf-ssf) | CNCF TAG Security | As published in cncf/tag-security at 5fb87f4; the document says it reflects the state of the art as of early 2022 | read | The Secure Software Factory describes the components, inputs, outputs and stages of a build system that proves the provenance of what it produces. It stops at the published artifact and treats source as trusted input. AFRA covers the same ground in Stations, Traceability and the Shipping dock, and adds where intent comes from, an agent author without authority, and what happens after release. Rows cover the paper's components, inputs, outputs and stages. Appendix C, which maps a separate best-practices paper onto the factory, is not mapped. |
 | [Deployment Pipeline Reference Architecture: application pipeline](#dpra) | Amazon Web Services (aws-samples) | main at eade93a, 2026-02-18 | read | DPRA lists the required and recommended actions of an application pipeline, stage by stage, for code people write. AFRA keeps those stations and adds what an agent changes: who holds the keys, signed intent, evidence the agent cannot forge, admission and plant security. DPRA's actions map mostly to Stations; AFRA zones 1, 2 and 7 have no DPRA counterpart. |
 | [SLSA Build Track](#slsa) | OpenSSF, SLSA project | v1.2 | read | SLSA's Build track sets levels for provenance and build isolation, and says how a consumer verifies an artifact. It does not cover where intent comes from, who writes the code or which checks run. AFRA uses SLSA-style provenance as one input to the receipt. v1.2 also defines a Source track, which this crosswalk does not map. |
 
 ## Agent Baseline reference architecture {#agent-baseline}
 
-[https://agentbaseline.org/reference-architecture](https://agentbaseline.org/reference-architecture). Read on 2026-12-18 from [agentbaseline.org/reference-architecture](https://agentbaseline.org/reference-architecture).
+[https://agentbaseline.org/reference-architecture](https://agentbaseline.org/reference-architecture). Not read. Tried on 2026-12-18 at [agentbaseline.org/reference-architecture](https://agentbaseline.org/reference-architecture).
 
-Not read. The crosswalk stays empty until the page can be fetched and read.
+Not yet read. The pinned paper's title and version line match the source PROMPT.md names. The crosswalk stays empty until its controls are mapped.
 
-Not read. The session's network proxy refused agentbaseline.org (HTTP 403 on CONNECT). A scrape through a separate fetching service was also refused by the session's tool policy. No rows were mapped from memory.
+The session's network proxy refused agentbaseline.org (HTTP 403 on CONNECT), and the tool policy refused a scrape through another service. On 2026-12-18 the source was found on GitHub and pinned at agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283, SHA-256 1ff29872bbb029b5b48f448e3a0e91d89be8feb82bf84a14ef6aaa61ad6a1e47. A scan found no hidden Unicode characters. Its controls are not yet mapped, and no rows were mapped from memory.
 
 ## Secure Software Factory: a reference architecture to securing the software supply chain {#cncf-ssf}
 

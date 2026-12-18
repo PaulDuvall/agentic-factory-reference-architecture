@@ -382,11 +382,13 @@ function relationPage(root: string, model: Model): string {
     });
     const body = c.status === 'read'
       ? ['| Section | Control | Level | Slots | Note | Source |', '|---|---|---|---|---|---|', ...rows]
-      : [`Not read. ${c.fetch_error ?? ''}`];
+      : [c.fetch_error ?? ''];
     return [
       `## ${c.title} {#${c.id}}`,
       '',
-      `${link(c.url, c.url)}. Read on ${c.read_on} from ${c.read_from.map(cite).join('; ')}.`,
+      c.status === 'read'
+        ? `${link(c.url, c.url)}. Read on ${c.read_on} from ${c.read_from.map(cite).join('; ')}.`
+        : `${link(c.url, c.url)}. Not read. Tried on ${c.read_on} at ${c.read_from.map(cite).join('; ')}.`,
       '',
       cell(c.scope),
       '',

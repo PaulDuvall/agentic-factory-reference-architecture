@@ -1,0 +1,142 @@
+# Crosswalk: maps each control of an external architecture to AFRA slot IDs, or to no-equivalent.
+id: "cncf-ssf"
+title: "Secure Software Factory: a reference architecture to securing the software supply chain"
+publisher: "CNCF TAG Security"
+version: "As published in cncf/tag-security at 5fb87f4; the document says it reflects the state of the art as of early 2022"
+url: "https://github.com/cncf/tag-security/blob/main/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md"
+read_from:
+  - cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e
+read_on: "2026-12-18"
+status: read
+scope: "The Secure Software Factory describes the components, inputs, outputs and stages of a build system that proves the provenance of what it produces. It stops at the published artifact and treats source as trusted input. AFRA covers the same ground in Stations, Traceability and the Shipping dock, and adds where intent comes from, an agent author without authority, and what happens after release. Rows cover the paper's components, inputs, outputs and stages. Appendix C, which maps a separate best-practices paper onto the factory, is not mapped."
+rows:
+  - id: core-scheduling-platform
+    section: "Core components"
+    control: "Scheduling and Orchestration Platform"
+    maps_to: no-equivalent
+    note: "AFRA names no platform. Its check runner and build run on one."
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#scheduling-and-orchestration-platform
+  - id: core-pipeline-framework
+    section: "Core components"
+    control: "Pipeline Framework and Tooling"
+    maps_to: [z3-check-runner]
+    note: "The paper also asks that pipeline container images be signature-verified and scanned. FACTORY's matching practice (P29) is not shown and AFRA has no slot for it."
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#pipeline-framework-and-tooling
+  - id: core-build-environments
+    section: "Core components"
+    control: "Build Environments"
+    maps_to: [z3-build, z4-build-provenance]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#build-environments
+  - id: mgmt-policy-management
+    section: "Management components"
+    control: "Policy Management Framework"
+    maps_to: [z3-floors, z5-admission-verifier]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#policy-management-framework
+  - id: mgmt-attestors-observers
+    section: "Management components"
+    control: "Attestors and Observers"
+    maps_to: [z4-build-provenance, z4-check-attestations, z4-signer-isolation]
+    note: "AFRA has no node attestor slot; it binds signing identity to the pipeline's workflow."
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#attestors-and-observers
+  - id: dist-artefact-repository
+    section: "Distribution components"
+    control: "Artefact Repository"
+    maps_to: [z3-build]
+    note: "AFRA requires the stored digest to be the one that deploys; it has no slot for the repository itself."
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#artefact-repository
+  - id: dist-admission-controller
+    section: "Distribution components"
+    control: "Admission Controller"
+    maps_to: [z5-admission-verifier, z3-dependency-stockroom, z2-egress-allowlist]
+    note: "The paper admits dependencies into the build and jails user code with an admit-nothing network policy, as well as gating deploys."
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#admission-controller
+  - id: input-source-code
+    section: "Inputs"
+    control: "Source Code"
+    maps_to: no-equivalent
+    note: "The paper treats source as trusted input. AFRA treats the agent's patch as untrusted and signs intent instead (z1-signed-spec-store)."
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#source-code
+  - id: input-software-dependencies
+    section: "Inputs"
+    control: "Software Dependencies"
+    maps_to: [z3-dependency-stockroom, z3-dependency-allowlist, z3-sca]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#software-dependencies
+  - id: input-user-credentials
+    section: "Inputs"
+    control: "User Credentials"
+    maps_to: [z1-approver-hardware-key, z5-deploy-identity]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#user-credentials
+  - id: input-cryptographic-material
+    section: "Inputs"
+    control: "Cryptographic Material"
+    maps_to: [z4-signer-isolation, z1-approver-hardware-key]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#cryptographic-material
+  - id: input-pipeline-definitions
+    section: "Inputs"
+    control: "Pipeline Definitions"
+    maps_to: [z7-factory-pipeline, z3-signature-verification, z3-workflow-hardening]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#pipeline-definitions
+  - id: output-artefacts
+    section: "Outputs"
+    control: "Artefacts"
+    maps_to: [z3-build, z4-build-provenance]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#artefacts
+  - id: output-public-signing-keys
+    section: "Outputs"
+    control: "Public Signing Keys"
+    maps_to: no-equivalent
+    note: "AFRA names the trusted signer in signed deploy policy; it has no slot for distributing public keys or root certificates."
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#public-signing-keys
+  - id: output-metadata-documents
+    section: "Outputs"
+    control: "Metadata Documents"
+    maps_to: [z4-receipt, z4-check-attestations]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#metadata-documents
+  - id: stage-all-provenance
+    section: "Functionality"
+    control: "All Stages: Attesting Identity of Nodes, Pipeline orchestration, Tasks and Workloads and Establishing Provenance"
+    maps_to: [z4-build-provenance, z4-signer-isolation]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#all-stages-attesting-identity-of-nodes-pipeline-orchestration-tasks-and-workloads-and-establishing-provenance
+  - id: stage-all-admission
+    section: "Functionality"
+    control: "All Stages: Admissions Control for the SSF itself"
+    maps_to: [z7-factory-release, z1-factory-pin]
+    note: "AFRA verifies the factory by release and pinned commit, not by admitting each worker."
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#all-stages-admissions-control-for-the-ssf-itself
+  - id: stage-1-data-flow
+    section: "Functionality"
+    control: "Stage 1: Secure the data flow in the pipeline"
+    maps_to: [z3-workflow-hardening]
+    note: "AFRA's matching invariant forbids a cache shared between untrusted jobs and deploy."
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#stage-1-secure-the-data-flow-in-the-pipeline
+  - id: stage-2-configuration
+    section: "Functionality"
+    control: "Stage 2: Configuration of Pipeline"
+    maps_to: [z7-factory-pipeline, z3-signature-verification]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#stage-2-configuration-of-pipeline
+  - id: stage-3-trigger
+    section: "Functionality"
+    control: "Stage 3: Trigger Pipeline"
+    maps_to: [z3-check-runner, z2-signed-task-producer]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#stage-3-trigger-pipeline
+  - id: stage-4-ingest-source
+    section: "Functionality"
+    control: "Stage 4: Ingest Source for Project"
+    maps_to: [z4-receipt]
+    note: "The receipt binds the commit; AFRA has no separate source-ingest step."
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#stage-4-ingest-source-for-project
+  - id: stage-5-ingest-dependencies
+    section: "Functionality"
+    control: "Stage 5: Ingest Dependencies for Project"
+    maps_to: [z3-dependency-stockroom]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#stage-5-ingest-dependencies-for-project
+  - id: stage-6-run-build
+    section: "Functionality"
+    control: "Stage 6: Run Build for Project"
+    maps_to: [z3-build, z4-build-provenance]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#stage-6-run-build-for-project
+  - id: stage-7-publish-artefact
+    section: "Functionality"
+    control: "Stage 7: Publish Artefact"
+    maps_to: [z4-build-provenance]
+    source: cncf/tag-security/community/working-groups/supply-chain-security/secure-software-factory/secure-software-factory.md@5fb87f474808e02e7786d7c5548e65ffc1a6e29e#stage-7-publish-artefact

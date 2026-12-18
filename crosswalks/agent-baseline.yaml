@@ -1,0 +1,13 @@
+# Crosswalk: maps each control of an external architecture to AFRA slot IDs, or to no-equivalent.
+id: "agent-baseline"
+title: "Agent Baseline reference architecture"
+publisher: "agentbaseline.org"
+version: "not read"
+url: "https://agentbaseline.org/reference-architecture"
+read_from:
+  - https://agentbaseline.org/reference-architecture
+read_on: "2026-12-18"
+status: not-fetched
+fetch_error: "The session's network proxy refused agentbaseline.org (HTTP 403 on CONNECT). A scrape through a separate fetching service was also refused by the session's tool policy. No rows were mapped from memory."
+scope: "Not read. The crosswalk stays empty until the page can be fetched and read."
+rows: []

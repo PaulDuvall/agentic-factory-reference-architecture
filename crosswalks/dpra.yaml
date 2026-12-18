@@ -1,0 +1,228 @@
+# Crosswalk: maps each control of an external architecture to AFRA slot IDs, or to no-equivalent.
+id: "dpra"
+title: "Deployment Pipeline Reference Architecture: application pipeline"
+publisher: "Amazon Web Services (aws-samples)"
+version: "main at eade93a, 2026-02-18"
+url: "https://aws-samples.github.io/aws-deployment-pipeline-reference-architecture/application-pipeline/"
+read_from:
+  - aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761
+read_on: "2026-12-18"
+status: read
+scope: "DPRA lists the required and recommended actions of an application pipeline, stage by stage, for code people write. AFRA keeps those stations and adds what an agent changes: who holds the keys, signed intent, evidence the agent cannot forge, admission and plant security. DPRA's actions map mostly to Stations; AFRA zones 1, 2 and 7 have no DPRA counterpart."
+rows:
+  - id: ld-pre-commit-hooks
+    section: "Local Development"
+    control: "Pre-Commit Hooks"
+    level: "required"
+    maps_to: [z3-agent-hooks, z3-secrets]
+    note: "AFRA treats hooks as feedback; the checks of record decide."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#local-development
+  - id: ld-ide-plugins
+    section: "Local Development"
+    control: "IDE Plugins"
+    level: "recommended"
+    maps_to: [z3-agent-hooks]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#local-development
+  - id: src-application-source-code
+    section: "Source"
+    control: "Application Source Code"
+    level: "required"
+    maps_to: no-equivalent
+    note: "AFRA assumes a versioned repository and adds no slot for application code itself."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#source
+  - id: src-test-source-code
+    section: "Source"
+    control: "Test Source Code"
+    level: "required"
+    maps_to: [z3-acceptance-tests]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#source
+  - id: src-infrastructure-source-code
+    section: "Source"
+    control: "Infrastructure Source Code"
+    level: "required"
+    maps_to: [z3-iac]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#source
+  - id: src-static-assets
+    section: "Source"
+    control: "Static Assets"
+    level: "required"
+    maps_to: no-equivalent
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#source
+  - id: src-dependency-manifests
+    section: "Source"
+    control: "Dependency Manifests"
+    level: "required"
+    maps_to: [z3-dependency-allowlist, z3-dependency-stockroom]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#source
+  - id: src-static-configuration
+    section: "Source"
+    control: "Static Configuration"
+    level: "required"
+    maps_to: no-equivalent
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#source
+  - id: src-database-source-code
+    section: "Source"
+    control: "Database Source Code"
+    level: "recommended"
+    maps_to: [z3-destructive-change]
+    note: "AFRA inspects migrations for destructive changes; it has no slot for the schema code itself."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#source
+  - id: build-build-code
+    section: "Build"
+    control: "Build Code"
+    level: "required"
+    maps_to: [z3-build]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#build
+  - id: build-unit-tests
+    section: "Build"
+    control: "Unit Tests"
+    level: "required"
+    maps_to: [z3-acceptance-tests, z3-mutation]
+    note: "AFRA names behavioral tests traced to requirements; unit tests run in the same test station and mutation testing judges them."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#build
+  - id: build-code-quality
+    section: "Build"
+    control: "Code Quality"
+    level: "required"
+    maps_to: [z3-lint-typecheck]
+    note: "DPRA's reports include code coverage; AFRA does not count coverage as evidence."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#build
+  - id: build-secrets-detection
+    section: "Build"
+    control: "Secrets Detection"
+    level: "required"
+    maps_to: [z3-secrets]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#build
+  - id: build-sast
+    section: "Build"
+    control: "Static Application Security Testing (SAST)"
+    level: "required"
+    maps_to: [z3-sast]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#build
+  - id: build-package-and-store
+    section: "Build"
+    control: "Package and Store Artifact(s)"
+    level: "required"
+    maps_to: [z3-build, z4-build-provenance]
+    note: "Build once, store and sign. AFRA records the digest and signs provenance."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#build
+  - id: build-sca
+    section: "Build"
+    control: "Software Composition Analysis (SCA)"
+    level: "required"
+    maps_to: [z3-sca]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#build
+  - id: build-sbom
+    section: "Build"
+    control: "Software Bill of Materials (SBOM)"
+    level: "required"
+    maps_to: no-equivalent
+    note: "No AFRA source names an artifact SBOM. z4-agent-bill-of-materials lists the agent's inputs, not the artifact's dependencies. Logged in OPEN-QUESTIONS.md."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#build
+  - id: beta-launch-environment
+    section: "Test (Beta)"
+    control: "Launch Environment"
+    level: "recommended"
+    maps_to: no-equivalent
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-beta
+  - id: beta-database-deploy
+    section: "Test (Beta)"
+    control: "Database Deploy"
+    level: "recommended"
+    maps_to: [z3-destructive-change]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-beta
+  - id: beta-deploy-software
+    section: "Test (Beta)"
+    control: "Deploy Software"
+    level: "recommended"
+    maps_to: [z5-admission-verifier]
+    note: "Deploy the stored artifact and verify its signature."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-beta
+  - id: beta-integration-tests
+    section: "Test (Beta)"
+    control: "Integration Tests"
+    level: "required"
+    maps_to: [z3-acceptance-tests, z3-trace]
+    note: "DPRA allows tests linked to requirements; AFRA requires the link."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-beta
+  - id: beta-acceptance-tests
+    section: "Test (Beta)"
+    control: "Acceptance Tests"
+    level: "required"
+    maps_to: [z3-acceptance-tests]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-beta
+  - id: gamma-launch-environment
+    section: "Test (Gamma)"
+    control: "Launch Environment"
+    level: "required"
+    maps_to: no-equivalent
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-gamma
+  - id: gamma-database-deploy
+    section: "Test (Gamma)"
+    control: "Database Deploy"
+    level: "recommended"
+    maps_to: [z3-destructive-change]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-gamma
+  - id: gamma-deploy-software
+    section: "Test (Gamma)"
+    control: "Deploy Software"
+    level: "required"
+    maps_to: [z5-admission-verifier, z5-deploy-identity]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-gamma
+  - id: gamma-monitoring-logging
+    section: "Test (Gamma)"
+    control: "Application Monitoring & Logging"
+    level: "required"
+    maps_to: [z6-automatic-rollback, z6-redacted-telemetry]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-gamma
+  - id: gamma-synthetic-tests
+    section: "Test (Gamma)"
+    control: "Synthetic Tests"
+    level: "required"
+    maps_to: no-equivalent
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-gamma
+  - id: gamma-performance-tests
+    section: "Test (Gamma)"
+    control: "Performance Tests"
+    level: "recommended"
+    maps_to: no-equivalent
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-gamma
+  - id: gamma-resilience-tests
+    section: "Test (Gamma)"
+    control: "Resilience Tests"
+    level: "recommended"
+    maps_to: no-equivalent
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-gamma
+  - id: gamma-dast
+    section: "Test (Gamma)"
+    control: "Dynamic Application Security Testing (DAST)"
+    level: "recommended"
+    maps_to: [z3-dast]
+    note: "DPRA recommends DAST; the spine post lists it among checks to keep, so AFRA makes it MUST. Logged in OPEN-QUESTIONS.md."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-gamma
+  - id: prod-manual-approval
+    section: "Prod"
+    control: "Manual Approval"
+    level: "required"
+    maps_to: [z5-release-approval-tiers]
+    note: "DPRA requires a human approval before every production deploy. AFRA requires one only where signed policy sets a tier."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#prod
+  - id: prod-database-deploy
+    section: "Prod"
+    control: "Database Deploy"
+    level: "recommended"
+    maps_to: [z3-destructive-change]
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#prod
+  - id: prod-progressive-deployment
+    section: "Prod"
+    control: "Progressive Deployment"
+    level: "required"
+    maps_to: [z5-progressive-deploy, z6-automatic-rollback]
+    note: "DPRA requires it; AFRA makes progressive deploy SHOULD because no agentic source requires it. Logged in OPEN-QUESTIONS.md."
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#prod
+  - id: prod-synthetic-tests
+    section: "Prod"
+    control: "Synthetic Tests"
+    level: "recommended"
+    maps_to: no-equivalent
+    source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#prod

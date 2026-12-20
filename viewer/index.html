@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFRA desired and actual state</title>
+<meta name="description" content="Live view of the Agentic Factory Reference Architecture: every slot of the desired state, the status each implementation's conformance file records at its pin, and what changed on the implementation's main since.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--muted:light-dark(#5b6573,#9aa4b1);--line:light-dark(#d5dae0,#2c333c);--panel:light-dark(#f4f6f8,#171c22);--accent:#ffd84a;--hatch:light-dark(#c4cad1,#3a424c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);padding:28px 0 20px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0 0 12px;max-width:30ch}
+.sub{color:var(--muted);margin:0;max-width:75ch}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:16px 0}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{border:1px solid var(--line);border-radius:8px}
+.check{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.check input{width:20px;height:20px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:4px 0 20px}
+.fig{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.fig b{display:block;font-size:32px;line-height:1.1}
+.fig span{font-size:14px;color:var(--muted)}
+.fig.hot{background:var(--accent);border-color:var(--accent);color:#101418}
+.fig.hot span{color:#101418}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);padding-bottom:8px}
+.legend i{display:inline-block;width:22px;height:16px;vertical-align:-3px;margin-right:6px;border:2px solid var(--ink);border-radius:3px;position:relative;overflow:hidden}
+.zone{border-top:1px solid var(--line);padding:18px 0 22px}
+.zone h2{font-size:20px;margin:0 0 2px}
+.zone p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px 10px}
+.tile{position:relative;overflow:visible;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:10px 10px 16px;min-height:84px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.tile .n{font-weight:650;font-size:14px;line-height:1.25}
+.tile .m{font-size:12px;color:var(--muted)}
+.bar{position:absolute;left:0;bottom:0;height:7px;width:0;background:var(--ink);border-radius:0 0 0 3px}
+.s-filled{background:var(--ink);color:var(--bg)}
+.s-filled .m{color:inherit;opacity:.78}
+.s-partial .bar{width:50%}
+.s-gap{border-style:dashed}
+.s-waived{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--hatch) 6px 8px)}
+.s-unrecorded{border-style:dotted;color:var(--muted)}
+.out{opacity:.32}
+.flag{position:absolute;top:-9px;right:8px;background:var(--accent);color:#101418;font-size:11px;font-weight:700;line-height:1.5;padding:0 6px;border-radius:4px}
+.flag.bad{background:#101418;color:var(--accent);outline:2px solid var(--accent)}
+.legend .s-filled{background:var(--ink)}
+.legend .s-gap{border-style:dashed}
+.legend .s-partial .bar,.legend .s-filled .bar{height:4px}
+.legend .s-unrecorded{border-style:dotted}
+.legend .out{opacity:.32}
+.note{background:var(--panel);border-radius:8px;padding:14px 16px;margin:16px 0}
+.err{border-left:4px solid var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:12px;padding:18px 0 40px;font-size:14px;color:var(--muted)}
+footer p{margin:0 0 8px;max-width:90ch}
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 32px);border:1px solid var(--line);border-radius:10px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(16 20 24 / .55)}
+.dh{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.dh h2{margin:0;font-size:22px;line-height:1.2}
+.db{padding:8px 20px 20px}
+.db h3{font-size:15px;margin:18px 0 6px}
+.db ul{margin:0;padding-left:20px}
+.db li{margin:4px 0}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:15px;margin:8px 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.flag-key{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;border-radius:4px;background:#101418;color:var(--accent);outline:2px solid var(--accent)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;border-radius:4px;background:var(--accent);color:#101418}
+@media(prefers-reduced-motion:no-preference){.tile{transition:transform .12s}.tile:hover{transform:translateY(-2px)}}
+@media(max-width:600px){.wrap{padding:0 14px}.tiles{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}.fig b{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 id="headline">Reading the architecture from GitHub</h1>
+    <p class="sub" id="sub">Every tile is a slot the Agentic Factory Reference Architecture asks for. Its fill is the status the implementation's conformance file records at its pinned commit. A yellow tag marks a slot whose evidence changed on the implementation's main since that pin.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls" id="controls" hidden>
+    <div class="seg" id="impls" role="group" aria-label="Implementation"></div>
+    <div class="seg" id="profiles" role="group" aria-label="Profile"></div>
+    <label class="check"><input type="checkbox" id="drift-only"> Only slots that changed at main</label>
+    <button class="btn" id="refresh" type="button">Refresh</button>
+  </div>
+  <div class="figs" id="figs"></div>
+  <div class="legend" id="legend" hidden>
+    <span><i class="s-filled"><span class="bar"></span></i>Filled</span>
+    <span><i class="s-partial"><span class="bar"></span></i>Partial</span>
+    <span><i class="s-gap"></i>Gap</span>
+    <span><i class="s-waived"></i>Waived</span>
+    <span><i class="s-unrecorded"></i>Not recorded</span>
+    <span><i class="out"></i>Outside the chosen profile</span>
+    <span><span class="tag">changed</span> Evidence changed at main</span>
+    <span><span class="flag-key">evidence gone</span> An evidence file was removed or moved</span>
+    <span><span class="flag-key">conflict</span> Filled, but a cited practice is no longer shown at main</span>
+  </div>
+  <div id="status" class="note" role="status">Fetching the slots, the profiles and each conformance file.</div>
+  <div id="zones"></div>
+</main>
+<footer>
+  <div class="wrap" id="sources"></div>
+</footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dh"><h2 id="detail-title"></h2><button class="btn" id="detail-close" type="button">Close</button></div>
+  <div class="db" id="detail-body"></div>
+</dialog>
+<script src="vendor/js-yaml-5.5.1.umd.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

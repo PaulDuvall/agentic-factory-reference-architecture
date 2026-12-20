@@ -12,7 +12,7 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 
 | Implementation | MUST slots | All slots |
 |---|---|---|
-| [factory-tenant-export](implementations/factory-tenant-export.md) | 19 filled, 7 partial, 23 gap, 0 waived | 20 filled, 9 partial, 34 gap, 0 waived |
+| [factory-tenant-export](implementations/factory-tenant-export.md) | 20 filled, 6 partial, 23 gap, 0 waived | 21 filled, 8 partial, 34 gap, 0 waived |
 | [factory](implementations/factory.md) | 28 filled, 16 partial, 5 gap, 0 waived | 31 filled, 20 partial, 12 gap, 0 waived |
 
 ## Matrix {#matrix}
@@ -20,7 +20,7 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | Zone | Slot | Level | [factory-tenant-export](implementations/factory-tenant-export.md) | [factory](implementations/factory.md) |
 |---|---|---|---|---|
 | 1 | [`z1-signed-spec-store`](zones/1-engineering.md#z1-signed-spec-store) | MUST | filled | filled |
-| 1 | [`z1-acceptance-criteria`](zones/1-engineering.md#z1-acceptance-criteria) | MUST | partial | partial |
+| 1 | [`z1-acceptance-criteria`](zones/1-engineering.md#z1-acceptance-criteria) | MUST | filled | partial |
 | 1 | [`z1-approver-hardware-key`](zones/1-engineering.md#z1-approver-hardware-key) | MUST | filled | filled |
 | 1 | [`z1-customer-confirmed-criteria`](zones/1-engineering.md#z1-customer-confirmed-criteria) | SHOULD | gap | gap |
 | 1 | [`z1-task-card`](zones/1-engineering.md#z1-task-card) | MUST | gap | filled |

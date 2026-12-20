@@ -111,7 +111,7 @@ A boundary with no examples leaves the agent to decide which side the limit fall
 
 | Implementation | Status | Notes |
 |---|---|---|
-| [factory-tenant-export](../implementations/factory-tenant-export.md) | partial | Partial since 2026-12-20, when the slot gained a boundary-examples invariant. At this pin, SPEC-014-R4 and R6 state an example on each side of their boundary. SPEC-014-R5 requires a non-empty `columns` array and states none (OPEN-QUESTIONS.md A16). |
+| [factory-tenant-export](../implementations/factory-tenant-export.md) | filled | At this pin, SPEC-014-R4, R5 and R6 state an example on each side of their boundary, and R7 does for "more than once". The slot was partial earlier on 2026-12-20, after it gained a boundary-examples invariant. |
 | [factory](../implementations/factory.md) | partial | Requirement IDs match SPEC-\d{3}-R\d+ from tenant.json. Partial since 2026-12-20, when the slot gained a boundary-examples invariant. SPEC-014-R4 (more than 10,000 rows) and SPEC-014-R6 (within 500 ms) state no example on either side of their boundary. |
 
 Example tools include but are not limited to: Cucumber. Not endorsements.
@@ -354,7 +354,7 @@ The manifest sits on a protected path, so a change to it needs an approver's sig
 
 No source names an example tool for this slot.
 
-Sources: [PaulDuvall/factory: docs/decisions/0011-factory-and-tenants.md#tenant-contract @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/decisions/0011-factory-and-tenants.md#tenant-contract); [PaulDuvall/factory: tenant.json @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/tenant.json); [PaulDuvall/factory-tenant-export: tenant.json @ 67635e7](https://github.com/PaulDuvall/factory-tenant-export/blob/67635e709634c20c310f76eacec97e2e8cb85e55/tenant.json)
+Sources: [PaulDuvall/factory: docs/decisions/0011-factory-and-tenants.md#tenant-contract @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/decisions/0011-factory-and-tenants.md#tenant-contract); [PaulDuvall/factory: tenant.json @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/tenant.json); [PaulDuvall/factory-tenant-export: tenant.json @ 4e38b14](https://github.com/PaulDuvall/factory-tenant-export/blob/4e38b14b4f091300332cf25f9e115e9f4c73e897/tenant.json)
 
 ## Factory pin {#z1-factory-pin}
 
@@ -394,4 +394,4 @@ A pin by SHA means a change on the tenant's branch cannot alter the checks of re
 
 No source names an example tool for this slot.
 
-Sources: [PaulDuvall/factory: docs/decisions/0011-factory-and-tenants.md#repositories @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/decisions/0011-factory-and-tenants.md#repositories); [PaulDuvall/factory: docs/releases/v0.1.0.md @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/releases/v0.1.0.md); [PaulDuvall/factory-tenant-export: .github/workflows/factory.yml @ 67635e7](https://github.com/PaulDuvall/factory-tenant-export/blob/67635e709634c20c310f76eacec97e2e8cb85e55/.github/workflows/factory.yml)
+Sources: [PaulDuvall/factory: docs/decisions/0011-factory-and-tenants.md#repositories @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/decisions/0011-factory-and-tenants.md#repositories); [PaulDuvall/factory: docs/releases/v0.1.0.md @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/releases/v0.1.0.md); [PaulDuvall/factory-tenant-export: .github/workflows/factory.yml @ 4e38b14](https://github.com/PaulDuvall/factory-tenant-export/blob/4e38b14b4f091300332cf25f9e115e9f4c73e897/.github/workflows/factory.yml)

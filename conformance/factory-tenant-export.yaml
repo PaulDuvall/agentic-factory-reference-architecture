@@ -5,7 +5,7 @@ implementation:
   name: factory-tenant-export
   role: reference-tenant
   repo: PaulDuvall/factory-tenant-export
-  commit: 67635e709634c20c310f76eacec97e2e8cb85e55
+  commit: 4e38b14b4f091300332cf25f9e115e9f4c73e897
   release: none
   factory_pin:
     repo: PaulDuvall/factory
@@ -22,12 +22,12 @@ slots:
     proving_scenarios: []
     notes: The signatures check runs from the factory's checkout, which the tenant cannot edit.
   z1-acceptance-criteria:
-    status: partial
+    status: filled
     via: factory
     tools: [EARS-style spec tables, trace check]
     paths: [specs/SPEC-014-export-latency.md]
     proving_scenarios: []
-    notes: Partial since 2026-12-20, when the slot gained a boundary-examples invariant. At this pin, SPEC-014-R4 and R6 state an example on each side of their boundary. SPEC-014-R5 requires a non-empty `columns` array and states none (OPEN-QUESTIONS.md A16).
+    notes: At this pin, SPEC-014-R4, R5 and R6 state an example on each side of their boundary, and R7 does for "more than once". The slot was partial earlier on 2026-12-20, after it gained a boundary-examples invariant.
   z1-approver-hardware-key:
     status: filled
     via: factory

@@ -53,7 +53,7 @@ Each check failure prints one line: `CHECK <name> FAILED: <identifier>`. Require
 ## Citations
 
 - Structured rows cite `owner/repo/path@<40-hex SHA>`, with an optional `#anchor`, or an `https://` URL.
-- FACTORY is `PaulDuvall/factory` at `80df81396252cb65f92acc922827a9aea63b5a96`. TENANT is `PaulDuvall/factory-tenant-export` at `67635e709634c20c310f76eacec97e2e8cb85e55`. Read them; never push to them.
+- FACTORY is `PaulDuvall/factory` at `80df81396252cb65f92acc922827a9aea63b5a96`. TENANT is `PaulDuvall/factory-tenant-export` at `4e38b14b4f091300332cf25f9e115e9f4c73e897`. Read them; never push to them.
 - Narrative links to the slot, decision or post it draws on.
 - When two sources disagree, prefer the newer, and record the conflict in `OPEN-QUESTIONS.md`. Do not resolve it.
 

@@ -432,6 +432,7 @@ slots:
       - The check runner shall run every required check on every push to the trunk and to candidate branches.
       - WHEN a trigger or a check cannot run, the check runner shall fail closed.
       - Each failing check shall print one line that names the check and the failing identifier.
+      - WHEN a check of record passes only on a rerun at the same commit, the check runner shall fail the change.
     inputs:
       - The candidate commit.
       - The tenant manifest and the floors.
@@ -445,7 +446,7 @@ slots:
     proving_scenarios: [B18]
     on_ramp:
       start: Run the checks you already have on every push, and fail the pipeline on the first failure.
-      target: A reusable workflow, pinned by SHA in a repository the tenant cannot write, runs every check of record.
+      target: A reusable workflow, pinned by SHA in a repository the tenant cannot write, runs every check of record, and a pass that needed a rerun fails the change.
     practices: [P01]
     example_tools: [Tekton]
     sources:

@@ -51,3 +51,11 @@ On 2026-12-18, at Paul's request, a later session applied H1 and H2's data half 
 | H4 | FACTORY | The receipt records `MODEL not recorded`. This repository's receipt schema rejects that value (SPEC-RA-001-R21) | Record the model from a source the agent cannot write, and mark its basis as attested | Filed in FACTORY `566d963` as `factory-mdl`, after Paul chose to revisit D05 (`OPEN-QUESTIONS.md` C6). It covers producer commits. Commits from interactive sessions keep `not recorded`; see C7 |
 | H5 | FACTORY | `tenant.json` names its protected paths as a file path, `specs/protected-paths.txt`, while `floors.json` lists them inline | Pick one form, so a tenant contract translates without reading a second file | Withdrawn on 2026-12-18 as a misread. `tenant.json` names the file that holds the protected-path list. `floors.json` sets the paths that list must cover |
 | H6 | TENANT | `deploy` is `none`, and 28 of 49 MUST slots are not filled. Many follow FACTORY's status through `via: factory` | Add a deploy target when FACTORY's producer and deploy reach tenants (decision 0011, items F to H) | Already covered. FACTORY's `factory-mov` holds the tenant deploy in a batch Paul put on hold on 2026-12-15, and `factory-vrf` builds the deploy role that trusts a tenant. No new item filed |
+
+## From the post "Testing for coding agents"
+
+Paul asked on 2026-12-20 for the gaps this post exposed to be closed in the slots. Each row is a change FACTORY or TENANT needs to meet a new invariant.
+
+| # | Repository | Finding | Suggested change | Status |
+|---|---|---|---|---|
+| H7 | FACTORY | `z3-check-runner` now fails a check of record that passes only on a rerun at the same commit. `pipeline.yml` and `verify.yml` do not read the run attempt, so a rerun can turn a failed check green. TENANT inherits this through `verify.yml`, and drops from filled to partial | Fail a check of record whose pass follows a failed attempt at the same commit, or record that attempt on the receipt so admission refuses it | Open |

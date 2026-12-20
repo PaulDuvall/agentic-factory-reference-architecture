@@ -16,7 +16,7 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 
 ## Baseline gaps {#baseline-gaps}
 
-28 of 49 MUST slots are not filled.
+29 of 49 MUST slots are not filled.
 
 | Slot | Status | Notes |
 |---|---|---|
@@ -27,6 +27,7 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 | [`z2-egress-allowlist`](../zones/2-head-of-the-line.md#z2-egress-allowlist) | gap | No agent runs in the tenant's workflows. |
 | [`z2-credential-boundary`](../zones/2-head-of-the-line.md#z2-credential-boundary) | partial | The tenant's workflow holds no cloud credentials, since deploy is none. Nothing records the agent's environment. |
 | [`z2-signed-task-producer`](../zones/2-head-of-the-line.md#z2-signed-task-producer) | gap | Not in v0.1.0. |
+| [`z3-check-runner`](../zones/3-stations.md#z3-check-runner) | partial | verify.yml checks out the factory at its own commit and runs the 16 ordered checks against the tenant, on main and candidate branches. Partial since 2026-12-20, when the check runner gained a rerun invariant. verify.yml at v0.1.0 does not fail a check that passes only on a rerun at the same commit. |
 | [`z3-destructive-change`](../zones/3-stations.md#z3-destructive-change) | gap | The irreversible check runs in the factory's deploy job, which v0.1.0 does not offer. |
 | [`z3-permission-diff`](../zones/3-stations.md#z3-permission-diff) | gap |  |
 | [`z3-scope`](../zones/3-stations.md#z3-scope) | gap | Not in v0.1.0. |
@@ -66,7 +67,7 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 | 2 | [`z2-egress-allowlist`](../zones/2-head-of-the-line.md#z2-egress-allowlist) | MUST | gap |  |  |  | No agent runs in the tenant's workflows. |
 | 2 | [`z2-credential-boundary`](../zones/2-head-of-the-line.md#z2-credential-boundary) | MUST | partial |  | [`.github/workflows/factory.yml`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/.github/workflows/factory.yml) |  | The tenant's workflow holds no cloud credentials, since deploy is none. Nothing records the agent's environment. |
 | 2 | [`z2-signed-task-producer`](../zones/2-head-of-the-line.md#z2-signed-task-producer) | MUST | gap |  |  |  | Not in v0.1.0. |
-| 3 | [`z3-check-runner`](../zones/3-stations.md#z3-check-runner) | MUST | filled (via factory) | verify.yml reusable workflow | [`.github/workflows/factory.yml`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/.github/workflows/factory.yml) |  | verify.yml checks out the factory at its own commit and runs the 16 ordered checks against the tenant, on main and candidate branches. |
+| 3 | [`z3-check-runner`](../zones/3-stations.md#z3-check-runner) | MUST | partial (via factory) | verify.yml reusable workflow | [`.github/workflows/factory.yml`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/.github/workflows/factory.yml) |  | verify.yml checks out the factory at its own commit and runs the 16 ordered checks against the tenant, on main and candidate branches. Partial since 2026-12-20, when the check runner gained a rerun invariant. verify.yml at v0.1.0 does not fail a check that passes only on a rerun at the same commit. |
 | 3 | [`z3-agent-hooks`](../zones/3-stations.md#z3-agent-hooks) | SHOULD | gap |  |  |  | The tenant has no agent settings or hooks. |
 | 3 | [`z3-secrets`](../zones/3-stations.md#z3-secrets) | MUST | filled (via factory) | gitleaks | [`.github/workflows/factory.yml`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/.github/workflows/factory.yml) |  |  |
 | 3 | [`z3-lint-typecheck`](../zones/3-stations.md#z3-lint-typecheck) | MUST | filled (via factory) | ESLint, tsc | [`eslint.config.js`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/eslint.config.js), [`tsconfig.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/tsconfig.json), [`tenant.json`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/tenant.json) |  | Commands come from the manifest; the factory runs them. |

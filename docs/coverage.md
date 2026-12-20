@@ -12,7 +12,7 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 
 | Implementation | MUST slots | All slots |
 |---|---|---|
-| [factory-tenant-export](implementations/factory-tenant-export.md) | 21 filled, 5 partial, 23 gap, 0 waived | 22 filled, 7 partial, 34 gap, 0 waived |
+| [factory-tenant-export](implementations/factory-tenant-export.md) | 20 filled, 6 partial, 23 gap, 0 waived | 21 filled, 8 partial, 34 gap, 0 waived |
 | [factory](implementations/factory.md) | 29 filled, 15 partial, 5 gap, 0 waived | 32 filled, 19 partial, 12 gap, 0 waived |
 
 ## Matrix {#matrix}
@@ -32,7 +32,7 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | 2 | [`z2-egress-allowlist`](zones/2-head-of-the-line.md#z2-egress-allowlist) | MUST | gap | filled |
 | 2 | [`z2-credential-boundary`](zones/2-head-of-the-line.md#z2-credential-boundary) | MUST | partial | filled |
 | 2 | [`z2-signed-task-producer`](zones/2-head-of-the-line.md#z2-signed-task-producer) | MUST | gap | filled |
-| 3 | [`z3-check-runner`](zones/3-stations.md#z3-check-runner) | MUST | filled | partial |
+| 3 | [`z3-check-runner`](zones/3-stations.md#z3-check-runner) | MUST | partial | partial |
 | 3 | [`z3-agent-hooks`](zones/3-stations.md#z3-agent-hooks) | SHOULD | gap | filled |
 | 3 | [`z3-secrets`](zones/3-stations.md#z3-secrets) | MUST | filled | filled |
 | 3 | [`z3-lint-typecheck`](zones/3-stations.md#z3-lint-typecheck) | MUST | filled | filled |

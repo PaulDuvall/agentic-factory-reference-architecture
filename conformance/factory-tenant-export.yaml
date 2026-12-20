@@ -98,12 +98,12 @@ slots:
     notes: Not in v0.1.0.
   # Zone 3
   z3-check-runner:
-    status: filled
+    status: partial
     via: factory
     tools: [verify.yml reusable workflow]
     paths: [.github/workflows/factory.yml]
     proving_scenarios: []
-    notes: verify.yml checks out the factory at its own commit and runs the 16 ordered checks against the tenant, on main and candidate branches.
+    notes: verify.yml checks out the factory at its own commit and runs the 16 ordered checks against the tenant, on main and candidate branches. Partial since 2026-12-20, when the check runner gained a rerun invariant. verify.yml at v0.1.0 does not fail a check that passes only on a rerun at the same commit.
   z3-agent-hooks:
     status: gap
     tools: []

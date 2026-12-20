@@ -21,7 +21,7 @@ rows:
     section: "What an agent needs from a check"
     control: "Each check runs in one step, passes or fails plainly, explains a failure with expected and actual values, gives the same result every run, and runs fast."
     maps_to: [z3-check-runner, z3-agent-hooks]
-    note: "The check runner prints one line naming the check and the failing identifier. Speed matters most for hooks, which the agent runs many times a turn."
+    note: "The check runner prints one line naming the check and the failing identifier, and fails a pass that needed a rerun. Speed matters most for hooks, which the agent runs many times a turn."
     source: https://x.com/addyosmani/status/2133821323004760171
   - id: static-checks-first
     section: "What an agent needs from a check"
@@ -86,8 +86,8 @@ rows:
   - id: flaky-tests-are-bugs
     section: "End-to-end tests"
     control: "Treat a flaky test as a bug, since neither a team nor an agent can tell a flake from a real failure."
-    maps_to: no-equivalent
-    note: "No invariant stops a rerun from turning a flaky failure into a pass."
+    maps_to: [z3-check-runner]
+    note: "AFRA fails a check of record that passes only on a rerun at the same commit, so a flaky pass never reaches the receipt."
     source: https://x.com/addyosmani/status/2133821323004760171
   - id: property-tests
     section: "Property-based tests"

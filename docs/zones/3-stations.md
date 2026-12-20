@@ -61,6 +61,8 @@ The [stations](https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-
 
 The receipt post's [scenario B18](https://www.paulmduvall.com/no-receipt-no-deploy/#the-agent-loosens-its-own-checks) shows the risk. One added line in the pipeline file lets a failed check stop failing the job. Running checks from outside the tenant closes that route.
 
+A rerun to green puts a flaky result on the receipt. The receipt then claims a pass the same commit also failed. So the runner fails any check of record that passes only on a rerun. The post [Testing for coding agents](https://x.com/addyosmani/status/2133821323004760171) makes the same point: an agent cannot tell a flake from a real failure.
+
 | Field | Value |
 |---|---|
 | Types | [delivery-line](../types/delivery-line.md), [tenant-contract](../types/tenant-contract.md) |
@@ -74,7 +76,7 @@ The receipt post's [scenario B18](https://www.paulmduvall.com/no-receipt-no-depl
 | Proving scenarios | [B18](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
 | FACTORY practices | [P01](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
 | On-ramp start | Run the checks you already have on every push, and fail the pipeline on the first failure. |
-| On-ramp target | A reusable workflow, pinned by SHA in a repository the tenant cannot write, runs every check of record. |
+| On-ramp target | A reusable workflow, pinned by SHA in a repository the tenant cannot write, runs every check of record, and a pass that needed a rerun fails the change. |
 
 ### Invariants {#z3-check-runner-invariants}
 
@@ -82,13 +84,14 @@ The receipt post's [scenario B18](https://www.paulmduvall.com/no-receipt-no-depl
 - The check runner shall run every required check on every push to the trunk and to candidate branches.
 - WHEN a trigger or a check cannot run, the check runner shall fail closed.
 - Each failing check shall print one line that names the check and the failing identifier.
+- WHEN a check of record passes only on a rerun at the same commit, the check runner shall fail the change.
 
 ### Implementations {#z3-check-runner-implementations}
 
 | Implementation | Status | Notes |
 |---|---|---|
-| [factory-tenant-export](../implementations/factory-tenant-export.md) | filled | verify.yml checks out the factory at its own commit and runs the 16 ordered checks against the tenant, on main and candidate branches. |
-| [factory](../implementations/factory.md) | partial | Until backlog item s3p lands, every check runs from the commit it judges, so a change to the pipeline file also applies to the checks that judge it. |
+| [factory-tenant-export](../implementations/factory-tenant-export.md) | partial | verify.yml checks out the factory at its own commit and runs the 16 ordered checks against the tenant, on main and candidate branches. Partial since 2026-12-20, when the check runner gained a rerun invariant. verify.yml at v0.1.0 does not fail a check that passes only on a rerun at the same commit. |
+| [factory](../implementations/factory.md) | partial | Until backlog item s3p lands, every check runs from the commit it judges, so a change to the pipeline file also applies to the checks that judge it. Nothing fails a check that passes only on a rerun at the same commit. pipeline.yml and verify.yml do not read the run attempt, and the receipt does not record it. Vitest runs no retries. |
 
 Example tools include but are not limited to: Tekton. Not endorsements.
 

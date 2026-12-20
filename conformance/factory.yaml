@@ -114,7 +114,7 @@ slots:
     paths: [.github/workflows/pipeline.yml, .github/workflows/verify.yml, scripts/checks.ts]
     proving_scenarios: [B18]
     practices: [P01]
-    notes: Until backlog item s3p lands, every check runs from the commit it judges, so a change to the pipeline file also applies to the checks that judge it.
+    notes: Until backlog item s3p lands, every check runs from the commit it judges, so a change to the pipeline file also applies to the checks that judge it. Nothing fails a check that passes only on a rerun at the same commit. pipeline.yml and verify.yml do not read the run attempt, and the receipt does not record it. Vitest runs no retries.
   z3-agent-hooks:
     status: filled
     tools: [Claude Code hooks, ESLint, gitleaks]

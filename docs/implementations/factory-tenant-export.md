@@ -16,10 +16,11 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 
 ## Baseline gaps {#baseline-gaps}
 
-29 of 49 MUST slots are not filled.
+30 of 49 MUST slots are not filled.
 
 | Slot | Status | Notes |
 |---|---|---|
+| [`z1-acceptance-criteria`](../zones/1-engineering.md#z1-acceptance-criteria) | partial | Partial since 2026-12-20, when the slot gained a boundary-examples invariant. SPEC-014-R4 (more than 10,000 rows) and SPEC-014-R6 (within 500 ms) state no example on either side of their boundary. |
 | [`z1-task-card`](../zones/1-engineering.md#z1-task-card) | gap | tasks/ is protected, but the tenant has no task cards and v0.1.0 runs no task check. |
 | [`z1-untrusted-input-quarantine`](../zones/1-engineering.md#z1-untrusted-input-quarantine) | partial | The only trigger is a push, so no untrusted text starts work. No reader with a fixed schema exists. |
 | [`z1-input-provenance`](../zones/1-engineering.md#z1-input-provenance) | gap | The spec cites no source of record with a digest. |
@@ -55,7 +56,7 @@ Use this page to see how factory-tenant-export fills each slot at one pinned com
 | Zone | Slot | Level | Status | Tools | Paths | Scenarios | Notes |
 |---|---|---|---|---|---|---|---|
 | 1 | [`z1-signed-spec-store`](../zones/1-engineering.md#z1-signed-spec-store) | MUST | filled (via factory) | approver-signed commits, signatures check | [`specs/SPEC-014-export-latency.md`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/specs/SPEC-014-export-latency.md), [`approvers.txt`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/approvers.txt) |  | The signatures check runs from the factory's checkout, which the tenant cannot edit. |
-| 1 | [`z1-acceptance-criteria`](../zones/1-engineering.md#z1-acceptance-criteria) | MUST | filled (via factory) | EARS-style spec tables, trace check | [`specs/SPEC-014-export-latency.md`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/specs/SPEC-014-export-latency.md) |  |  |
+| 1 | [`z1-acceptance-criteria`](../zones/1-engineering.md#z1-acceptance-criteria) | MUST | partial (via factory) | EARS-style spec tables, trace check | [`specs/SPEC-014-export-latency.md`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/specs/SPEC-014-export-latency.md) |  | Partial since 2026-12-20, when the slot gained a boundary-examples invariant. SPEC-014-R4 (more than 10,000 rows) and SPEC-014-R6 (within 500 ms) state no example on either side of their boundary. |
 | 1 | [`z1-approver-hardware-key`](../zones/1-engineering.md#z1-approver-hardware-key) | MUST | filled (via factory) | signatures check | [`approvers.txt`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/approvers.txt) |  |  |
 | 1 | [`z1-customer-confirmed-criteria`](../zones/1-engineering.md#z1-customer-confirmed-criteria) | SHOULD | gap |  |  |  | No customer confirmation is recorded. |
 | 1 | [`z1-task-card`](../zones/1-engineering.md#z1-task-card) | MUST | gap |  | [`specs/protected-paths.txt`](https://github.com/PaulDuvall/factory-tenant-export/blob/40fbd97fdd18c233cd74f8f1013909ed47dca255/specs/protected-paths.txt) |  | tasks/ is protected, but the tenant has no task cards and v0.1.0 runs no task check. |

@@ -83,6 +83,8 @@ A criterion a check can decide is what lets the [trace check](3-stations.md#z3-t
 
 Vague criteria leave the agent to fill the gap with its own reading of intent. The spine post names that threat as criteria too vague to check.
 
+A boundary with no examples leaves the agent to decide which side the limit falls on. "Up to 10,000 rows" does not say whether 10,000 is accepted. So a criterion with a numeric or ordered boundary states an example on each side, such as 10,000 accepted and 10,001 refused. The examples sit in the signed spec, so the agent cannot change them. The post [Testing for coding agents](https://x.com/addyosmani/status/2133821323004760171) makes the same case: give the agent the inputs and expected outputs.
+
 | Field | Value |
 |---|---|
 | Types | [delivery-line](../types/delivery-line.md), [tenant-contract](../types/tenant-contract.md) |
@@ -96,20 +98,21 @@ Vague criteria leave the agent to fill the gap with its own reading of intent. T
 | Proving scenarios | [B15](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B16](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
 | FACTORY practices | [P03](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P04](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
 | On-ramp start | Write each requirement as one row with an ID and a testable criterion. |
-| On-ramp target | Every requirement maps to at least one test, and every exported capability maps to a requirement. |
+| On-ramp target | Every requirement maps to at least one test, every exported capability maps to a requirement, and every boundary has an example on each side. |
 
 ### Invariants {#z1-acceptance-criteria-invariants}
 
 - Each requirement shall carry an ID that matches the tenant's requirement ID pattern.
 - Each requirement shall state a criterion that an automated test can pass or fail.
 - The acceptance criteria shall change only through the signed spec store.
+- WHEN a criterion has a numeric or ordered boundary, it shall state at least one example on each side of the boundary.
 
 ### Implementations {#z1-acceptance-criteria-implementations}
 
 | Implementation | Status | Notes |
 |---|---|---|
-| [factory-tenant-export](../implementations/factory-tenant-export.md) | filled |  |
-| [factory](../implementations/factory.md) | filled | Requirement IDs match SPEC-\d{3}-R\d+ from tenant.json. |
+| [factory-tenant-export](../implementations/factory-tenant-export.md) | partial | Partial since 2026-12-20, when the slot gained a boundary-examples invariant. SPEC-014-R4 (more than 10,000 rows) and SPEC-014-R6 (within 500 ms) state no example on either side of their boundary. |
+| [factory](../implementations/factory.md) | partial | Requirement IDs match SPEC-\d{3}-R\d+ from tenant.json. Partial since 2026-12-20, when the slot gained a boundary-examples invariant. SPEC-014-R4 (more than 10,000 rows) and SPEC-014-R6 (within 500 ms) state no example on either side of their boundary. |
 
 Example tools include but are not limited to: Cucumber. Not endorsements.
 

@@ -48,6 +48,7 @@ slots:
       - Each requirement shall carry an ID that matches the tenant's requirement ID pattern.
       - Each requirement shall state a criterion that an automated test can pass or fail.
       - The acceptance criteria shall change only through the signed spec store.
+      - WHEN a criterion has a numeric or ordered boundary, it shall state at least one example on each side of the boundary.
     inputs:
       - Customer intent captured by an engineer.
     outputs:
@@ -60,7 +61,7 @@ slots:
     proving_scenarios: [B15, B16]
     on_ramp:
       start: Write each requirement as one row with an ID and a testable criterion.
-      target: Every requirement maps to at least one test, and every exported capability maps to a requirement.
+      target: Every requirement maps to at least one test, every exported capability maps to a requirement, and every boundary has an example on each side.
     practices: [P03, P04]
     example_tools: [Cucumber]
     sources:

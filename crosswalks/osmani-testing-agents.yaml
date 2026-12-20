@@ -33,7 +33,7 @@ rows:
     section: "Unit and integration tests"
     control: "Give the agent the inputs and expected outputs, so a unit test cannot encode the agent's own misreading of the requirement."
     maps_to: [z1-acceptance-criteria]
-    note: "AFRA puts the examples in the signed requirement, which the agent cannot change. A second agent writing tests from the signed spec addresses the same risk."
+    note: "AFRA puts the examples in the signed requirement, which the agent cannot change, and requires one on each side of any numeric or ordered boundary. A second agent writing tests from the signed spec addresses the same risk."
     source: https://x.com/addyosmani/status/2133821323004760171
   - id: fail-first
     section: "Unit and integration tests"

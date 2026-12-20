@@ -1,0 +1,175 @@
+# Crosswalk: maps each control of an external architecture to AFRA slot IDs, or to no-equivalent.
+# This source is practitioner guidance, not an architecture; see OPEN-QUESTIONS.md A10 and A11.
+id: "osmani-testing-agents"
+title: "Testing for coding agents"
+publisher: "Addy Osmani"
+version: "X article, 2026-12-18"
+url: "https://x.com/addyosmani/status/2133821323004760171"
+read_from:
+  - https://x.com/addyosmani/status/2133821323004760171
+read_on: "2026-12-20"
+status: read
+scope: "The post argues an agent improves most when it can check its own work. It covers static checks, unit, integration, end-to-end and property tests, formal models and agent hooks. AFRA keeps the checks and adds who holds the keys: the agent cannot amend the tests that judge it, intent is a signed spec, and the receipt decides what ships."
+rows:
+  - id: check-own-work
+    section: "Testing for coding agents"
+    control: "Give the agent a check it can run on its own work, so it sees a failure and retries before a person is involved."
+    maps_to: [z3-agent-hooks, z3-check-runner]
+    note: "AFRA splits the two uses. Hooks give the agent feedback in seconds; only the checks of record decide what ships."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: check-contract
+    section: "What an agent needs from a check"
+    control: "Each check runs in one step, passes or fails plainly, explains a failure with expected and actual values, gives the same result every run, and runs fast."
+    maps_to: [z3-check-runner, z3-agent-hooks]
+    note: "The check runner prints one line naming the check and the failing identifier. Speed matters most for hooks, which the agent runs many times a turn."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: static-checks-first
+    section: "What an agent needs from a check"
+    control: "Turn on type checking, linting and the build first, since they already meet that contract."
+    maps_to: [z3-lint-typecheck, z3-build]
+    note: "AFRA's lint station also fails a test with no assertion. Its build installs only from the lockfile and records the artifact digest."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: unit-tests-examples
+    section: "Unit and integration tests"
+    control: "Give the agent the inputs and expected outputs, so a unit test cannot encode the agent's own misreading of the requirement."
+    maps_to: [z1-acceptance-criteria]
+    note: "AFRA puts the examples in the signed requirement, which the agent cannot change. A second agent writing tests from the signed spec addresses the same risk."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: fail-first
+    section: "Unit and integration tests"
+    control: "Have the agent write each test first and watch it fail, and write a reproduction test before a bug fix."
+    maps_to: no-equivalent
+    note: "No station checks that a new test failed before the change."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: integration-real-services
+    section: "Integration tests"
+    control: "Test the parts together against real services, such as a database in a container, rather than mocks."
+    maps_to: no-equivalent
+    note: "No slot requires integration tests or says what they may mock."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: integration-mock-uncontrolled
+    section: "Integration tests"
+    control: "Mock only the services you cannot control, such as a payment provider, and prefer the provider's test mode."
+    maps_to: no-equivalent
+    note: "No slot says which dependencies a test may replace."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: e2e-contract
+    section: "End-to-end tests"
+    control: "Hand the agent an end-to-end test of a user journey with one rule: make it pass without changing the test."
+    maps_to: [z3-acceptance-tests, z3-test-integrity]
+    note: "In AFRA this is a trust boundary, not a request. The agent may not amend a test in the change it judges, and test integrity fails a change that weakens one."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: multi-point-asserts
+    section: "End-to-end tests"
+    control: "Check the outcome at more than one point, such as the confirmation page and the order history, so a hardcoded answer fails."
+    maps_to: [z3-independent-tests]
+    note: "AFRA answers hardcoding with holdout tests the coding agent never reads. It sets no rule on how many points a test checks."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: critical-journeys
+    section: "End-to-end tests"
+    control: "Test first the journeys whose failure would justify waking someone at night, then the ways each one can go wrong."
+    maps_to: [z1-acceptance-criteria]
+    note: "AFRA requires a test for every acceptance criterion, not only the critical ones. Ranking the journeys is an on-ramp choice."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: test-isolation
+    section: "End-to-end tests"
+    control: "Give each test its own seeded data, find elements by their label, run the app and its dependencies locally, and run tests in parallel only once data is isolated."
+    maps_to: no-equivalent
+    note: "No slot sets how a test isolates its data or environment."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: wait-for-conditions
+    section: "End-to-end tests"
+    control: "Wait for a visible condition, such as a confirmation message, never for a fixed time."
+    maps_to: no-equivalent
+    note: "AFRA sets no rule on how a test waits."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: flaky-tests-are-bugs
+    section: "End-to-end tests"
+    control: "Treat a flaky test as a bug, since neither a team nor an agent can tell a flake from a real failure."
+    maps_to: no-equivalent
+    note: "No invariant stops a rerun from turning a flaky failure into a pass."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: property-tests
+    section: "Property-based tests"
+    control: "State what must always hold and let a generator produce the cases, shrinking any failure to its simplest input."
+    maps_to: [z3-property-tests]
+    note: "AFRA also requires each property test to name the requirement it verifies."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: property-choice
+    section: "Property-based tests"
+    control: "Pair several properties drawn from common patterns, and let a person choose which ones are true, though the agent may propose them."
+    maps_to: [z3-property-tests]
+    note: "AFRA holds the same line. Properties are intent, so they come from the signed spec."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: formal-model
+    section: "TLA+ specs"
+    control: "For concurrent or distributed designs where a fault is costly, model the design and let a model checker try every order of events."
+    maps_to: no-equivalent
+    note: "No zone threat names ordering or concurrency faults, so AFRA adds no slot; see OPEN-QUESTIONS.md A13. Turning the model's rules into property tests maps to z3-property-tests."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: journey-list-check
+    section: "Building an e2e suite"
+    control: "Have the agent list the critical journeys from the code, then have a person check the list against what the business cares about."
+    maps_to: [z1-customer-confirmed-criteria]
+    note: "In AFRA the confirmed journeys become signed acceptance criteria."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: test-or-app-wrong
+    section: "Building an e2e suite"
+    control: "When a new test fails, ask whether the test or the app is wrong before changing either."
+    maps_to: [z3-acceptance-tests]
+    note: "AFRA settles this by trust boundary. A wrong test changes only through a signed change to its requirement, never in the change it judges."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: break-on-purpose
+    section: "Building an e2e suite"
+    control: "After a test passes, break the feature on purpose to confirm the test then fails."
+    maps_to: [z3-mutation]
+    note: "AFRA automates this on every change, and fails a change below a mutation floor no tenant can lower."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: agent-hooks
+    section: "Building an e2e suite"
+    control: "Since written instructions can be skipped, add one hook that stops the agent changing tests without asking and one that runs the tests each turn."
+    maps_to: [z3-agent-hooks]
+    note: "AFRA agrees instructions are no control, and goes further. A hook is feedback too; the checks of record decide."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: hook-bypass
+    section: "Building an e2e suite"
+    control: "Because a shell command can edit a test around the hook, run the suite in CI as well."
+    maps_to: [z3-agent-hooks, z3-check-runner, z3-test-integrity, z3-floors]
+    note: "The check runner runs every required check on every push, and test integrity compares tests with the trunk. The floors keep the test check required in every tenant."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: manual-review-e2e
+    section: "Building an e2e suite"
+    control: "Require manual review of pull requests that touch the end-to-end test folder."
+    maps_to: no-equivalent
+    note: "AFRA does not adopt it. Test paths change only through a signed spec change, and z3-test-integrity compares tests with the trunk, so no reviewer decides."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: missed-case-to-test
+    section: "Your test suite decides what you can delegate"
+    control: "Turn each case you would have tested but did not into a test, so the rule lives in the repository rather than in someone's head."
+    maps_to: [z1-acceptance-criteria, z6-findings-schema]
+    note: "AFRA ends each production failure in a new check or a tighter spec, never another reviewer."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: delegate-by-suite
+    section: "Your test suite decides what you can delegate"
+    control: "Size the change you hand an agent by how far you trust the tests on the critical paths, and read the diff when they are thin."
+    maps_to: no-equivalent
+    note: "AFRA does not treat reading the diff as a control; the receipt decides what ships. Tying approval tiers to test coverage is recorded in OPEN-QUESTIONS.md A14, not adopted."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: judgement-calls
+    section: "Your test suite decides what you can delegate"
+    control: "Keep for people the calls a suite cannot make: whether a feature is worth building, whether the interface looks right, and whether the code will stay maintainable."
+    maps_to: no-equivalent
+    note: "No slot covers product or visual judgement. Agent reviewers look for maintainability flaws, and can fail or escalate a change but never pass one."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: security-separately
+    section: "Your test suite decides what you can delegate"
+    control: "Judge security separately, since the suite mostly covers the expected user flows."
+    maps_to: [z3-sast, z3-sca, z3-dast, z3-agent-reviewer]
+    note: "Agent reviewers cover the authorization and logic flaws that pattern scanners miss."
+    source: https://x.com/addyosmani/status/2133821323004760171
+  - id: start-one-journey
+    section: "Your test suite decides what you can delegate"
+    control: "To begin, get one critical journey passing with a single command."
+    maps_to: [z3-acceptance-tests]
+    note: "Close to the slot's on-ramp start: one behavioral test per criterion, run on every push."
+    source: https://x.com/addyosmani/status/2133821323004760171

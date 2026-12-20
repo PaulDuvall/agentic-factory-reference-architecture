@@ -257,7 +257,7 @@ slots:
     sources:
       - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#tenant-contract
       - PaulDuvall/factory/tenant.json@80df81396252cb65f92acc922827a9aea63b5a96
-      - PaulDuvall/factory-tenant-export/tenant.json@40fbd97fdd18c233cd74f8f1013909ed47dca255
+      - PaulDuvall/factory-tenant-export/tenant.json@67635e709634c20c310f76eacec97e2e8cb85e55
   - id: z1-factory-pin
     name: Factory pin
     zone: 1
@@ -289,7 +289,7 @@ slots:
     sources:
       - PaulDuvall/factory/docs/decisions/0011-factory-and-tenants.md@80df81396252cb65f92acc922827a9aea63b5a96#repositories
       - PaulDuvall/factory/docs/releases/v0.1.0.md@80df81396252cb65f92acc922827a9aea63b5a96
-      - PaulDuvall/factory-tenant-export/.github/workflows/factory.yml@40fbd97fdd18c233cd74f8f1013909ed47dca255
+      - PaulDuvall/factory-tenant-export/.github/workflows/factory.yml@67635e709634c20c310f76eacec97e2e8cb85e55
   # Zone 2: Head of the line
   - id: z2-agent-sandbox
     name: Agent sandbox

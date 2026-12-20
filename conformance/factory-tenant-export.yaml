@@ -5,7 +5,7 @@ implementation:
   name: factory-tenant-export
   role: reference-tenant
   repo: PaulDuvall/factory-tenant-export
-  commit: 40fbd97fdd18c233cd74f8f1013909ed47dca255
+  commit: 67635e709634c20c310f76eacec97e2e8cb85e55
   release: none
   factory_pin:
     repo: PaulDuvall/factory
@@ -27,7 +27,7 @@ slots:
     tools: [EARS-style spec tables, trace check]
     paths: [specs/SPEC-014-export-latency.md]
     proving_scenarios: []
-    notes: Partial since 2026-12-20, when the slot gained a boundary-examples invariant. SPEC-014-R4 (more than 10,000 rows) and SPEC-014-R6 (within 500 ms) state no example on either side of their boundary.
+    notes: Partial since 2026-12-20, when the slot gained a boundary-examples invariant. At this pin, SPEC-014-R4 and R6 state an example on each side of their boundary. SPEC-014-R5 requires a non-empty `columns` array and states none (OPEN-QUESTIONS.md A16).
   z1-approver-hardware-key:
     status: filled
     via: factory

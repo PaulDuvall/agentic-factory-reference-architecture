@@ -736,32 +736,38 @@ Lint looks at the current file. An integrity check compares the tests with the t
 
 Only an integrity check catches deleted tests, rewritten snapshots, weakened assertions, falling test counts and lint rules turned off in config. The [checks post](https://www.paulmduvall.com/automated-checks-in-agentic-factories/#tests-the-agent-cant-fake) gives the case of one focused test that silently skips the rest of a file.
 
+A test that passes before the change proves nothing about the change. So the station runs each added test at the parent commit, and fails the change if the test passes there. The post [Testing for coding agents](https://x.com/addyosmani/status/2133821323004760171) asks the agent for the same habit: watch each new test fail first, and reproduce a bug before fixing it.
+
+Refactors and characterization tests pass at the parent by design. Only the signed task card can mark a task as one of these. The agent cannot exempt its own tests, so the receipt still decides.
+
 | Field | Value |
 |---|---|
 | Types | [delivery-line](../types/delivery-line.md), [tenant-contract](../types/tenant-contract.md) |
 | Profiles | full |
-| Inputs | The tests at the candidate commit and at the trunk. |
+| Inputs | The tests at the candidate commit and at the trunk. The parent commit of the change, and the signed task card. |
 | Outputs | Pass, or the test that changed. |
 | Evidence | The station's result on the results claim. |
 | May change it | Approver; by signed change to the factory |
 | Never | Agent |
 | Threats | Hollow tests; The agent grading its own work |
-| Proving scenarios | Not demonstrated. FACTORY has no integrity check that compares tests with the trunk. |
+| Proving scenarios | Not demonstrated. FACTORY has no integrity check that compares tests with the trunk or runs an added test at the parent commit. |
 | FACTORY practices | None |
 | On-ramp start | Fail any change that adds a focused or skipped test. |
-| On-ramp target | The station compares every test file with the trunk and fails any weakening. |
+| On-ramp target | The station compares every test file with the trunk, fails any weakening, and fails an added test that passes at the parent commit. |
 
 ### Invariants {#z3-test-integrity-invariants}
 
 - WHEN a change skips, focuses or deletes a test, rewrites a snapshot or lowers the test count, the station shall fail it.
 - WHEN a change turns off a lint rule in configuration, the station shall fail it.
+- WHEN a test the change adds passes at the parent commit, the station shall fail the change.
+- WHERE the signed task card marks the task as a refactor or a characterization task, the station shall exempt the tests it adds from the parent-commit rule, and shall take that mark from no other source.
 
 ### Implementations {#z3-test-integrity-implementations}
 
 | Implementation | Status | Notes |
 |---|---|---|
-| [factory-tenant-export](../implementations/factory-tenant-export.md) | partial | Lint fails a test with no assertion; nothing compares tests with main. |
-| [factory](../implementations/factory.md) | partial | Lint fails a test with no assertion. Nothing compares the tests with main to catch skipped, focused or deleted tests. |
+| [factory-tenant-export](../implementations/factory-tenant-export.md) | partial | Lint fails a test with no assertion; nothing compares tests with main or runs an added test at the parent commit. |
+| [factory](../implementations/factory.md) | partial | Lint fails a test with no assertion. Nothing compares the tests with main to catch skipped, focused or deleted tests. Nothing runs an added test at the parent commit. |
 
 No source names an example tool for this slot.
 

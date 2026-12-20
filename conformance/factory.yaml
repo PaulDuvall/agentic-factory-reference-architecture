@@ -230,7 +230,7 @@ slots:
     tools: [ESLint]
     paths: [eslint.config.js]
     proving_scenarios: [B1]
-    notes: Lint fails a test with no assertion. Nothing compares the tests with main to catch skipped, focused or deleted tests.
+    notes: Lint fails a test with no assertion. Nothing compares the tests with main to catch skipped, focused or deleted tests. Nothing runs an added test at the parent commit.
   z3-independent-tests:
     status: gap
     tools: []

@@ -38,8 +38,8 @@ rows:
   - id: fail-first
     section: "Unit and integration tests"
     control: "Have the agent write each test first and watch it fail, and write a reproduction test before a bug fix."
-    maps_to: no-equivalent
-    note: "No station checks that a new test failed before the change."
+    maps_to: [z3-test-integrity]
+    note: "AFRA fails a change whose added test passes at the parent commit. A refactor or characterization task is exempt only when its signed task card says so."
     source: https://x.com/addyosmani/status/2133821323004760171
   - id: integration-real-services
     section: "Integration tests"

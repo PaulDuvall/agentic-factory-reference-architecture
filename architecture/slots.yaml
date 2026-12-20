@@ -964,8 +964,11 @@ slots:
     invariants:
       - WHEN a change skips, focuses or deletes a test, rewrites a snapshot or lowers the test count, the station shall fail it.
       - WHEN a change turns off a lint rule in configuration, the station shall fail it.
+      - WHEN a test the change adds passes at the parent commit, the station shall fail the change.
+      - WHERE the signed task card marks the task as a refactor or a characterization task, the station shall exempt the tests it adds from the parent-commit rule, and shall take that mark from no other source.
     inputs:
       - The tests at the candidate commit and at the trunk.
+      - The parent commit of the change, and the signed task card.
     outputs:
       - Pass, or the test that changed.
     evidence: The station's result on the results claim.
@@ -974,10 +977,10 @@ slots:
       never: [Agent]
     threats: [Hollow tests, The agent grading its own work]
     proving_scenarios:
-      not_demonstrated: FACTORY has no integrity check that compares tests with the trunk.
+      not_demonstrated: FACTORY has no integrity check that compares tests with the trunk or runs an added test at the parent commit.
     on_ramp:
       start: Fail any change that adds a focused or skipped test.
-      target: The station compares every test file with the trunk and fails any weakening.
+      target: The station compares every test file with the trunk, fails any weakening, and fails an added test that passes at the parent commit.
     practices: []
     example_tools: []
     sources:

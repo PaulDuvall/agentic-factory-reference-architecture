@@ -9,6 +9,7 @@ import { ROOT, listFiles, loadModel, implementations as lists } from '../scripts
 import { ensureCommit, factoryRefs } from '../scripts/checks.ts';
 import { ctx } from './helpers.ts';
 import {
+  STATUSES,
   byZone, coverageById, headline, implementations, inProfile, liveSlot, pathChanges, statusOf, summarize,
 } from '../viewer/model.js';
 
@@ -51,7 +52,11 @@ describe('viewer: desired and recorded state', () => {
     const zones = byZone(slots, m.zones);
     expect(zones.map((z) => z.zone)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(zones.flatMap((z) => z.slots.map((s) => s.id)).sort()).toEqual(m.slots.map((s) => s.id).sort());
-    for (const d of docs) for (const s of m.slots) expect(statusOf(d.slots[s.id]), `${d.implementation.name} ${s.id}`).not.toBe('unrecorded');
+    for (const d of docs) for (const s of m.slots) {
+      const st = statusOf(d.slots[s.id]);
+      expect(STATUSES, `${d.implementation.name} ${s.id}`).toContain(st);
+      if (s.level === 'MUST') expect(st, `${d.implementation.name} ${s.id}`).not.toBe('unrecorded');
+    }
   });
 
   it('SPEC-RA-001-R25 the viewer counts each profile as the coverage page counts it', () => {

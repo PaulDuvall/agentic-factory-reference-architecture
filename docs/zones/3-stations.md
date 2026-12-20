@@ -2,7 +2,7 @@
 
 # Zone 3: Stations
 
-Use this page to check the 27 slots of Stations: what each must hold, what evidence it emits, and who may change it.
+Use this page to check the 28 slots of Stations: what each must hold, what evidence it emits, and who may change it.
 
 Stations are every check, from seconds in a hook to minutes in the pipeline. Each station builds quality in and can stop the line, like jidoka and the andon cord.
 
@@ -31,6 +31,7 @@ Sources: [www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-fact
 | [`z3-lint-typecheck`](#z3-lint-typecheck) | Lint and type check | verification | MUST | baseline, full |
 | [`z3-build`](#z3-build) | Build once | verification | MUST | baseline, full |
 | [`z3-acceptance-tests`](#z3-acceptance-tests) | Acceptance tests | verification | MUST | tracer, baseline, full |
+| [`z3-integration-tests`](#z3-integration-tests) | Integration tests | verification | SHOULD | full |
 | [`z3-trace`](#z3-trace) | Trace | verification | MUST | tracer, baseline, full |
 | [`z3-sast`](#z3-sast) | Static application security testing | verification | MUST | baseline, full |
 | [`z3-sca`](#z3-sca) | Software composition analysis with expiring waivers | verification | MUST | baseline, full |
@@ -293,6 +294,52 @@ Titling each test with the requirement ID it verifies lets the [trace check](#z3
 Example tools include but are not limited to: Cucumber. Not endorsements.
 
 Sources: [www.paulmduvall.com/automated-checks-in-agentic-factories#code](https://www.paulmduvall.com/automated-checks-in-agentic-factories/#code); [PaulDuvall/factory: test/export.acceptance.test.ts @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/test/export.acceptance.test.ts); [PaulDuvall/factory: docs/decisions/0004-factory-model.md#signed-intent-checked-delivery-owner-decision-2026-11-16 @ 80df813](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/decisions/0004-factory-model.md#signed-intent-checked-delivery-owner-decision-2026-11-16)
+
+## Integration tests {#z3-integration-tests}
+
+`z3-integration-tests` is a SHOULD slot in the verification plane. Runs tests across real dependencies.
+
+Use this station to catch the failures that live between the parts. A mock answers the way its author expects, so a test can pass while the real query fails.
+
+The station runs each dependency the team controls, such as a database or a queue, as a real service. It runs inside the [agent sandbox](2-head-of-the-line.md#z2-agent-sandbox) or the [check runner](#z3-check-runner), never on a shared host.
+
+A service the team does not control gets a stub or the provider's test mode. A real call there would cost money, be slow and reach past the [egress allowlist](2-head-of-the-line.md#z2-egress-allowlist).
+
+Each test seeds its own data and depends on no other test. A test that passes only after another one ran fails once the order changes.
+
+The post [Testing for coding agents](https://x.com/addyosmani/status/2133821323004760171) asks for real services, test modes for outside services and isolated data. [Agent Baseline](https://github.com/agentbaseline/agentbaseline/blob/d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283/software-factory/software-factory.md#sandbox) runs such tests inside the sandbox's own isolation.
+
+| Field | Value |
+|---|---|
+| Types | [delivery-line](../types/delivery-line.md), [tenant-contract](../types/tenant-contract.md) |
+| Profiles | full |
+| Inputs | The test suite. The built code. The seed data for each test. The egress allowlist. |
+| Outputs | A pass or fail per test. |
+| Evidence | The station's name, version and result on the results claim. |
+| May change it | Approver; Agent, only in a task whose signed change adds or amends the requirement |
+| Never | Agent, in the change the test judges |
+| Threats | Hollow tests |
+| Proving scenarios | Not demonstrated. FACTORY's export service tests call no database, queue or outside service, so no scenario runs a test against a real dependency. |
+| FACTORY practices | None |
+| On-ramp start | Run one test against a real database in the environment that runs the other checks, from its own seeded data. |
+| On-ramp target | Every controlled dependency runs as a real service, every other one as a stub or test mode, and every test seeds its own data inside the egress allowlist. |
+
+### Invariants {#z3-integration-tests-invariants}
+
+- WHEN an integration test uses a dependency the team controls, such as a database or a queue, the agent sandbox or check runner that runs the test shall run that dependency as a real service, not a mock.
+- WHEN an integration test calls a service the team does not control, it shall use a stub or the provider's test mode.
+- Each integration test shall start from its own seeded data, shall depend on no other test, and shall reach no host beyond the egress allowlist.
+
+### Implementations {#z3-integration-tests-implementations}
+
+| Implementation | Status | Notes |
+|---|---|---|
+| [factory-tenant-export](../implementations/factory-tenant-export.md) | missing |  |
+| [factory](../implementations/factory.md) | missing |  |
+
+Example tools include but are not limited to: Testcontainers, WireMock. Not endorsements.
+
+Sources: [x.com/addyosmani/status/2133821323004760171](https://x.com/addyosmani/status/2133821323004760171); [agentbaseline/agentbaseline: software-factory/software-factory.md#sandbox @ d842a1b](https://github.com/agentbaseline/agentbaseline/blob/d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283/software-factory/software-factory.md#sandbox)
 
 ## Trace {#z3-trace}
 

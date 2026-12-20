@@ -2,7 +2,7 @@
 
 # Agentic Factory Reference Architecture
 
-Version 0.1.0. A tool-agnostic reference architecture for a secure agentic software factory. Use it to map your own tools onto 63 slots, each with invariants, evidence and a trust boundary.
+Version 0.1.0. A tool-agnostic reference architecture for a secure agentic software factory. Use it to map your own tools onto 64 slots, each with invariants, evidence and a trust boundary.
 
 The agent authors without authority. The pipeline holds the keys. The receipt, not a reviewer, decides what ships.
 
@@ -14,7 +14,7 @@ Start at [docs/index.md](docs/index.md).
 |---|---|---|
 | 1 | [Engineering](docs/zones/1-engineering.md) | 9 |
 | 2 | [Head of the line](docs/zones/2-head-of-the-line.md) | 4 |
-| 3 | [Stations](docs/zones/3-stations.md) | 27 |
+| 3 | [Stations](docs/zones/3-stations.md) | 28 |
 | 4 | [Traceability](docs/zones/4-traceability.md) | 6 |
 | 5 | [Shipping dock](docs/zones/5-shipping-dock.md) | 4 |
 | 6 | [Field service](docs/zones/6-field-service.md) | 5 |

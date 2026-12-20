@@ -99,7 +99,7 @@ Sources: [PaulDuvall/agentic-factory-reference-architecture: PROMPT.md#profiles 
 
 ## Full {#full}
 
-Every MUST and SHOULD slot. The target state. 63 slots.
+Every MUST and SHOULD slot. The target state. 64 slots.
 
 | Zone | Slot | Level |
 |---|---|---|
@@ -122,6 +122,7 @@ Every MUST and SHOULD slot. The target state. 63 slots.
 | 3 | [`z3-lint-typecheck`](zones/3-stations.md#z3-lint-typecheck) | MUST |
 | 3 | [`z3-build`](zones/3-stations.md#z3-build) | MUST |
 | 3 | [`z3-acceptance-tests`](zones/3-stations.md#z3-acceptance-tests) | MUST |
+| 3 | [`z3-integration-tests`](zones/3-stations.md#z3-integration-tests) | SHOULD |
 | 3 | [`z3-trace`](zones/3-stations.md#z3-trace) | MUST |
 | 3 | [`z3-sast`](zones/3-stations.md#z3-sast) | MUST |
 | 3 | [`z3-sca`](zones/3-stations.md#z3-sca) | MUST |

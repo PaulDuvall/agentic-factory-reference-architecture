@@ -11,4 +11,4 @@ Use this page to describe your own implementation in a conformance file and see 
 
 A MUST slot left as gap means your factory is not yet at baseline. Start with the tracer slots, one per zone.
 
-The template lists all 63 slots with status `gap`. Copy it from [conformance/TEMPLATE.yaml](https://github.com/PaulDuvall/agentic-factory-reference-architecture/blob/main/conformance/TEMPLATE.yaml).
+The template lists all 64 slots with status `gap`. Copy it from [conformance/TEMPLATE.yaml](https://github.com/PaulDuvall/agentic-factory-reference-architecture/blob/main/conformance/TEMPLATE.yaml).

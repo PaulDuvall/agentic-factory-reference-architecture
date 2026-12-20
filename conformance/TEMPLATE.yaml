@@ -129,6 +129,12 @@ slots:
     paths: []
     proving_scenarios: []
     notes: ""
+  z3-integration-tests:  # SHOULD: Integration tests
+    status: gap
+    tools: []
+    paths: []
+    proving_scenarios: []
+    notes: ""
   z3-trace:  # MUST: Trace
     status: gap
     tools: []

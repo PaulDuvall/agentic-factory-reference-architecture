@@ -49,7 +49,7 @@ A zone is where a control sits on the line. Each zone page lists its slots, thei
 |---|---|---|---|---|
 | 1 | [Engineering](zones/1-engineering.md) | Where work comes from: customer conversations, email, Slack, production signals. Turning intent into a spec with unambiguous acceptance criteria. Everything that enters before it can drive work: issues, docs, URLs, dependencies. | 8 | 1 |
 | 2 | [Head of the line](zones/2-head-of-the-line.md) | Where and how the agent writes code. | 4 | 0 |
-| 3 | [Stations](zones/3-stations.md) | All verification, from seconds in hooks to minutes in CI. | 19 | 8 |
+| 3 | [Stations](zones/3-stations.md) | All verification, from seconds in hooks to minutes in CI. | 19 | 9 |
 | 4 | [Traceability](zones/4-traceability.md) | The evidence the checks produce. | 4 | 2 |
 | 5 | [Shipping dock](zones/5-shipping-dock.md) | What reaches production, and who holds the credentials. | 3 | 1 |
 | 6 | [Field service](zones/6-field-service.md) | What happens after release, and how it comes back as work. | 4 | 1 |
@@ -63,7 +63,7 @@ A plane is who holds the control. Every slot sits in exactly one plane.
 |---|---|---|
 | Policy | What the factory requires: check code and tool pins, floors, the receipt schema, producer settings and approval tiers. People sign it once, upstream. | 14 |
 | Execution | Where the agent works: a producer that runs the agent in the factory's sandbox with model access only, takes its instruction only from a signed task file, and limits edits to the manifest's edit scope. | 7 |
-| Verification | The pipeline the tenant calls, pinned by SHA, on every push to main and to candidate branches. It runs the checks against the tenant's commit. | 34 |
+| Verification | The pipeline the tenant calls, pinned by SHA, on every push to main and to candidate branches. It runs the checks against the tenant's commit. | 35 |
 | Admission | Who gets credentials and what deploys: every deploy and model role trusts only the factory's workflows, and the receipt is verified before any deploy. | 8 |
 
 ## Architecture types {#types}

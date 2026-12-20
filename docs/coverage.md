@@ -38,6 +38,7 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | 3 | [`z3-lint-typecheck`](zones/3-stations.md#z3-lint-typecheck) | MUST | filled | filled |
 | 3 | [`z3-build`](zones/3-stations.md#z3-build) | MUST | filled | filled |
 | 3 | [`z3-acceptance-tests`](zones/3-stations.md#z3-acceptance-tests) | MUST | filled | filled |
+| 3 | [`z3-integration-tests`](zones/3-stations.md#z3-integration-tests) | SHOULD | missing | missing |
 | 3 | [`z3-trace`](zones/3-stations.md#z3-trace) | MUST | filled | filled |
 | 3 | [`z3-sast`](zones/3-stations.md#z3-sast) | MUST | filled | filled |
 | 3 | [`z3-sca`](zones/3-stations.md#z3-sca) | MUST | filled | filled |

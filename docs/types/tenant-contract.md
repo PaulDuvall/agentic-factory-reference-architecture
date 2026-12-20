@@ -12,7 +12,7 @@ TENANT's [manifest](https://github.com/PaulDuvall/factory-tenant-export/blob/40f
 
 ## Slots of this type {#slots}
 
-24 slots.
+25 slots.
 
 | Zone | Slot | Name | Plane | Level |
 |---|---|---|---|---|
@@ -26,6 +26,7 @@ TENANT's [manifest](https://github.com/PaulDuvall/factory-tenant-export/blob/40f
 | 3 | [`z3-lint-typecheck`](../zones/3-stations.md#z3-lint-typecheck) | Lint and type check | verification | MUST |
 | 3 | [`z3-build`](../zones/3-stations.md#z3-build) | Build once | verification | MUST |
 | 3 | [`z3-acceptance-tests`](../zones/3-stations.md#z3-acceptance-tests) | Acceptance tests | verification | MUST |
+| 3 | [`z3-integration-tests`](../zones/3-stations.md#z3-integration-tests) | Integration tests | verification | SHOULD |
 | 3 | [`z3-trace`](../zones/3-stations.md#z3-trace) | Trace | verification | MUST |
 | 3 | [`z3-iac`](../zones/3-stations.md#z3-iac) | Infrastructure as code scanning | verification | MUST |
 | 3 | [`z3-destructive-change`](../zones/3-stations.md#z3-destructive-change) | Destructive change | verification | MUST |

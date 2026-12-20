@@ -612,6 +612,40 @@ slots:
       - https://www.paulmduvall.com/automated-checks-in-agentic-factories/#code
       - PaulDuvall/factory/test/export.acceptance.test.ts@80df81396252cb65f92acc922827a9aea63b5a96
       - PaulDuvall/factory/docs/decisions/0004-factory-model.md@80df81396252cb65f92acc922827a9aea63b5a96#signed-intent-checked-delivery-owner-decision-2026-11-16
+  - id: z3-integration-tests
+    name: Integration tests
+    zone: 3
+    plane: verification
+    types: [delivery-line, tenant-contract]
+    level: SHOULD
+    profiles: [full]
+    purpose: Runs tests across real dependencies.
+    invariants:
+      - WHEN an integration test uses a dependency the team controls, such as a database or a queue, the agent sandbox or check runner that runs the test shall run that dependency as a real service, not a mock.
+      - WHEN an integration test calls a service the team does not control, it shall use a stub or the provider's test mode.
+      - Each integration test shall start from its own seeded data, shall depend on no other test, and shall reach no host beyond the egress allowlist.
+    inputs:
+      - The test suite.
+      - The built code.
+      - The seed data for each test.
+      - The egress allowlist.
+    outputs:
+      - A pass or fail per test.
+    evidence: The station's name, version and result on the results claim.
+    trust_boundary:
+      may_change: ["Approver", "Agent, only in a task whose signed change adds or amends the requirement"]
+      never: ["Agent, in the change the test judges"]
+    threats: [Hollow tests]
+    proving_scenarios:
+      not_demonstrated: FACTORY's export service tests call no database, queue or outside service, so no scenario runs a test against a real dependency.
+    on_ramp:
+      start: Run one test against a real database in the environment that runs the other checks, from its own seeded data.
+      target: Every controlled dependency runs as a real service, every other one as a stub or test mode, and every test seeds its own data inside the egress allowlist.
+    practices: []
+    example_tools: [Testcontainers, WireMock]
+    sources:
+      - https://x.com/addyosmani/status/2133821323004760171
+      - agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
   - id: z3-trace
     name: Trace
     zone: 3

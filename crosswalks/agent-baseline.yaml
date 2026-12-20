@@ -373,7 +373,7 @@ rows:
   - id: app-sandbox-nested-test-isolation
     section: "Sandbox"
     control: "Run tests that need containers or services inside the sandbox's own isolation."
-    maps_to: [z2-agent-sandbox]
+    maps_to: [z2-agent-sandbox, z3-integration-tests]
     source: agentbaseline/agentbaseline/software-factory/software-factory.md@d842a1bb34a42e9d7c0d54a1b12ead9e0e59e283#sandbox
   - id: app-sandbox-resource-time-limits
     section: "Sandbox"

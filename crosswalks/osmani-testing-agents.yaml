@@ -44,14 +44,14 @@ rows:
   - id: integration-real-services
     section: "Integration tests"
     control: "Test the parts together against real services, such as a database in a container, rather than mocks."
-    maps_to: no-equivalent
-    note: "No slot requires integration tests or says what they may mock."
+    maps_to: [z3-integration-tests]
+    note: "AFRA runs each dependency the team controls as a real service in the agent sandbox or check runner."
     source: https://x.com/addyosmani/status/2133821323004760171
   - id: integration-mock-uncontrolled
     section: "Integration tests"
     control: "Mock only the services you cannot control, such as a payment provider, and prefer the provider's test mode."
-    maps_to: no-equivalent
-    note: "No slot says which dependencies a test may replace."
+    maps_to: [z3-integration-tests]
+    note: "AFRA allows a stub or the provider's test mode only for a service the team does not control."
     source: https://x.com/addyosmani/status/2133821323004760171
   - id: e2e-contract
     section: "End-to-end tests"
@@ -74,8 +74,8 @@ rows:
   - id: test-isolation
     section: "End-to-end tests"
     control: "Give each test its own seeded data, find elements by their label, run the app and its dependencies locally, and run tests in parallel only once data is isolated."
-    maps_to: no-equivalent
-    note: "No slot sets how a test isolates its data or environment."
+    maps_to: [z3-integration-tests]
+    note: "AFRA requires seeded data per test, no dependence on another test and no host beyond the egress allowlist. It sets no rule on how a test finds elements or when tests run in parallel."
     source: https://x.com/addyosmani/status/2133821323004760171
   - id: wait-for-conditions
     section: "End-to-end tests"

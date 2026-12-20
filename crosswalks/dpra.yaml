@@ -142,8 +142,8 @@ rows:
     section: "Test (Beta)"
     control: "Integration Tests"
     level: "required"
-    maps_to: [z3-acceptance-tests, z3-trace]
-    note: "DPRA allows tests linked to requirements; AFRA requires the link."
+    maps_to: [z3-acceptance-tests, z3-trace, z3-integration-tests]
+    note: "DPRA allows tests linked to requirements; AFRA requires the link. AFRA's integration tests also run real dependencies from isolated data."
     source: aws-samples/aws-deployment-pipeline-reference-architecture/docs/application-pipeline/index.md@eade93a043c39302d2fbb17b9a36acc0045fc761#test-beta
   - id: beta-acceptance-tests
     section: "Test (Beta)"

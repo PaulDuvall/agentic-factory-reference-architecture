@@ -12,7 +12,7 @@ Use [Engineering](../zones/1-engineering.md) through [Field service](../zones/6-
 
 ## Slots of this type {#slots}
 
-52 slots.
+53 slots.
 
 | Zone | Slot | Name | Plane | Level |
 |---|---|---|---|---|
@@ -33,6 +33,7 @@ Use [Engineering](../zones/1-engineering.md) through [Field service](../zones/6-
 | 3 | [`z3-lint-typecheck`](../zones/3-stations.md#z3-lint-typecheck) | Lint and type check | verification | MUST |
 | 3 | [`z3-build`](../zones/3-stations.md#z3-build) | Build once | verification | MUST |
 | 3 | [`z3-acceptance-tests`](../zones/3-stations.md#z3-acceptance-tests) | Acceptance tests | verification | MUST |
+| 3 | [`z3-integration-tests`](../zones/3-stations.md#z3-integration-tests) | Integration tests | verification | SHOULD |
 | 3 | [`z3-trace`](../zones/3-stations.md#z3-trace) | Trace | verification | MUST |
 | 3 | [`z3-sast`](../zones/3-stations.md#z3-sast) | Static application security testing | verification | MUST |
 | 3 | [`z3-sca`](../zones/3-stations.md#z3-sca) | Software composition analysis with expiring waivers | verification | MUST |

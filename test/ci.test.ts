@@ -52,4 +52,27 @@ describe('CI workflow', () => {
       for (const line of text.split('\n').filter((l) => /pip install/.test(l))) expect(line, f).toContain('--no-cache-dir');
     }
   });
+
+  it('SPEC-RA-001-R29 the site job uploads the built site with the viewer at /viewer/', () => {
+    const ci = workflows().find(([f]) => f === 'ci.yml')?.[1] as { jobs: Record<string, { steps?: { uses?: string; run?: string; with?: { path?: string } }[] }> };
+    const steps = ci.jobs.site?.steps ?? [];
+    expect(steps.some((s) => s.run === 'cp -R viewer site/viewer')).toBe(true);
+    const upload = steps.find((s) => s.uses?.startsWith('actions/upload-pages-artifact@'));
+    expect(upload?.with?.path).toBe('site');
+  });
+
+  it('SPEC-RA-001-R29 only the deploy job holds Pages write and ID token permissions, and only from main', () => {
+    const ci = workflows().find(([f]) => f === 'ci.yml')?.[1] as { jobs: Record<string, { if?: string; permissions?: Record<string, string>; steps?: { uses?: string }[] }> };
+    const deployers = Object.entries(ci.jobs).filter(([, j]) => (j.steps ?? []).some((s) => s.uses?.startsWith('actions/deploy-pages@')));
+    expect(deployers.map(([n]) => n)).toEqual(['pages']);
+    const [, pages] = deployers[0]!;
+    expect(pages.permissions).toEqual({ pages: 'write', 'id-token': 'write' });
+    expect(pages.if).toContain("github.event_name != 'pull_request'");
+    expect(pages.if).toContain("github.ref == 'refs/heads/main'");
+    for (const [n, j] of Object.entries(ci.jobs)) {
+      if (n === 'pages') continue;
+      expect(Object.keys(j.permissions ?? {}), n).not.toContain('pages');
+      expect(Object.keys(j.permissions ?? {}), n).not.toContain('id-token');
+    }
+  });
 });

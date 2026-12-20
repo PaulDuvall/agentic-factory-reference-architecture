@@ -34,7 +34,7 @@ After any change to the source of record, run `npm run generate`, then `npm run 
 | `pip install --require-hashes -r site-requirements/site.txt`, then `mkdocs build --strict` | Builds the site from `docs/` |
 | `pip install --require-hashes -r site-requirements/pdf.txt`, then `mkdocs build -f mkdocs-pdf.yml` | Builds the PDF |
 
-The viewer's decisions live in `viewer/model.js`, which `test/viewer.test.ts` drives. `viewer/app.js` only fetches and draws. `viewer/vendor/` holds a third-party file byte for byte; replace it only with a new pinned version and update its SHA-256 in `viewer/README.md`.
+The viewer's decisions live in `viewer/model.js`, which `test/viewer.test.ts` drives. `viewer/app.js` only fetches and draws. CI publishes the built site, with the viewer at `/viewer/`, to GitHub Pages on each push to `main`. `viewer/vendor/` holds a third-party file byte for byte; replace it only with a new pinned version and update its SHA-256 in `viewer/README.md`.
 
 The `paths` and `refs` checks clone FACTORY and TENANT into `.cache/repos` at their pinned SHAs. Set `AFRA_REPO_CACHE` to use another directory.
 

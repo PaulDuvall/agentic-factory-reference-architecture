@@ -23,7 +23,9 @@ A tag does not change the record. The conformance file stays the record until so
 
 ## Run it
 
-The page uses ES modules, so serve the folder rather than opening the file:
+CI publishes the site to GitHub Pages on each push to `main`, with this page at `/viewer/` (SPEC-RA-001-R29). The repository's Pages source must be GitHub Actions; until then the `pages` job fails.
+
+To run it locally, serve the folder rather than opening the file, since the page uses ES modules:
 
 ```bash
 python3 -m http.server --directory viewer 8000

@@ -1,4 +1,5 @@
 # Runs every check of SPEC-RA-001 on each push to main, then builds the site and the PDF.
+# From main, it publishes the site, with the viewer at /viewer/, to GitHub Pages (SPEC-RA-001-R29).
 # Every action is pinned by full commit SHA, the workflow grants no permissions by default, and no job uses a cache.
 name: ci
 
@@ -57,6 +58,12 @@ jobs:
         env:
           NO_MKDOCS_2_WARNING: "1"
         run: mkdocs build --strict
+      - name: Add the viewer to the site at /viewer/
+        run: cp -R viewer site/viewer
+      - name: Upload the site for Pages
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
 
   pdf:
     needs: checks
@@ -83,3 +90,22 @@ jobs:
         run: |
           mkdocs build -f mkdocs-pdf.yml -d "$RUNNER_TEMP/pdf-site"
           test -s "$RUNNER_TEMP/pdf-site/pdf/agentic-factory-reference-architecture.pdf"
+
+  pages:
+    needs: [site, pdf]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy the uploaded site
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

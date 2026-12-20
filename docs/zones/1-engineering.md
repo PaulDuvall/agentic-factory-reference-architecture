@@ -112,7 +112,7 @@ A boundary with no examples leaves the agent to decide which side the limit fall
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | filled | At this pin, SPEC-014-R4, R5 and R6 state an example on each side of their boundary, and R7 does for "more than once". The slot was partial earlier on 2026-12-20, after it gained a boundary-examples invariant. |
-| [factory](../implementations/factory.md) | partial | Requirement IDs match SPEC-\d{3}-R\d+ from tenant.json. Partial since 2026-12-20, when the slot gained a boundary-examples invariant. SPEC-014-R4 (more than 10,000 rows) and SPEC-014-R6 (within 500 ms) state no example on either side of their boundary. |
+| [factory](../implementations/factory.md) | partial | Requirement IDs match SPEC-\d{3}-R\d+ from tenant.json. Partial since 2026-12-20, when the slot gained a boundary-examples invariant. SPEC-014-R4 (more than 10,000 rows), R5 (a non-empty `columns` array) and R6 (within 500 ms) state no example on either side of their boundary. See H8 in notes/handoff.md. |
 
 Example tools include but are not limited to: Cucumber. Not endorsements.
 

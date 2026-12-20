@@ -176,4 +176,10 @@ describe('check runner', () => {
     expect(out.get('README.md')).toMatch(/!\[[^\]]+\]\(docs\/assets\/zones\.svg\)/);
     for (const f of ['docs/index.md', 'README.md']) expect(out.get(f), f).toContain(`](${VIEWER_URL})`);
   });
+
+  it('SPEC-RA-001-R30 the viewer links the diagram where CI publishes it', () => {
+    expect(generate(ROOT).has('docs/assets/zones.svg')).toBe(true);
+    const html = fs.readFileSync(path.join(ROOT, 'viewer', 'index.html'), 'utf8');
+    expect(html).toContain(`href="${VIEWER_URL.replace(/viewer\/$/, 'assets/zones.svg')}"`);
+  });
 });

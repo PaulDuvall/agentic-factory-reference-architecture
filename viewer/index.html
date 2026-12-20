@@ -15,6 +15,7 @@ code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:any
 header{border-bottom:1px solid var(--line);padding:28px 0 20px}
 h1{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0 0 12px;max-width:30ch}
 .sub{color:var(--muted);margin:0;max-width:75ch}
+.sub+.sub{margin-top:8px}
 .controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:16px 0}
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
@@ -80,6 +81,7 @@ dialog::backdrop{background:rgb(16 20 24 / .55)}
   <div class="wrap">
     <h1 id="headline">Reading the architecture from GitHub</h1>
     <p class="sub" id="sub">Every tile is a slot the Agentic Factory Reference Architecture asks for. Its fill is the status the implementation's conformance file records at its pinned commit. A yellow tag marks a slot whose evidence changed on the implementation's main since that pin.</p>
+    <p class="sub" id="diagram">How the zones connect, with each zone's slots by plane: <a href="https://paulduvall.github.io/agentic-factory-reference-architecture/assets/zones.svg" rel="noopener" target="_blank">zones diagram</a>.</p>
   </div>
 </header>
 <main class="wrap">

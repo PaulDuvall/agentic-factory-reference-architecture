@@ -39,7 +39,7 @@ Each load makes four to six GitHub API requests. GitHub allows 60 an hour from o
 
 | File | Role |
 |---|---|
-| `index.html` | Markup and styles |
+| `index.html` | Markup and styles, and a link to the zones diagram the site publishes |
 | `model.js` | Pure functions: profiles, changes at `main`, conflicts, counts. `test/viewer.test.ts` drives them |
 | `app.js` | Fetches from GitHub and draws, using `model.js` |
 | `vendor/js-yaml-5.5.1.umd.min.js` | YAML parser, unchanged from the npm package |

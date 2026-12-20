@@ -69,6 +69,111 @@ function page(title: string, lead: string, body: string[]): string {
   return [NOTICE, '', `# ${title}`, '', lead, '', ...body].join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
 
+/** The live viewer, which CI publishes with the site (SPEC-RA-001-R29). */
+export const VIEWER_URL = 'https://paulduvall.github.io/agentic-factory-reference-architecture/viewer/';
+
+function esc(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/** Splits text longer than the budget into two lines, at the space nearest its middle. */
+function wrap(text: string, max: number): string[] {
+  if (text.length <= max || !text.includes(' ')) return [text];
+  const mid = text.length / 2;
+  let at = -1;
+  for (let i = text.indexOf(' '); i !== -1; i = text.indexOf(' ', i + 1)) if (at === -1 || Math.abs(i - mid) < Math.abs(at - mid)) at = i;
+  return [text.slice(0, at), text.slice(at + 1)];
+}
+
+/** The spine post's heading for a zone, read from the anchor of the zone's first source, as in "#1-engineering-signed-spec". */
+function zoneHeading(z: Zone): string {
+  const m = new RegExp(`#${z.id}-${z.key}-([a-z0-9-]+)$`).exec(z.sources[0] ?? '');
+  if (!m) return '';
+  const words = (m[1] as string).replace(/-/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** What the diagram shows for one zone: its slot count by level and by plane. */
+export function zoneFigures(model: Model, z: Zone): { total: number; must: number; should: number; planes: [string, number][] } {
+  const slots = model.slots.filter((s) => s.zone === z.id);
+  return {
+    total: slots.length,
+    must: slots.filter((s) => s.level === 'MUST').length,
+    should: slots.filter((s) => s.level === 'SHOULD').length,
+    planes: model.planes.map((p) => [p.name, slots.filter((s) => s.plane === p.id).length]),
+  };
+}
+
+function slotWord(n: number): string {
+  return n === 1 ? '1 slot' : `${n} slots`;
+}
+
+/** Plain-text summary of the diagram, used as its description and as the image's alternative text. */
+function zonesSummary(model: Model): string {
+  const line = model.zones.filter((z) => z.id <= 6);
+  const outer = model.zones.find((z) => z.id === 7);
+  const parts = model.zones.map((z) => {
+    const f = zoneFigures(model, z);
+    return `${z.id} ${z.name}: ${slotWord(f.total)}, ${f.planes.map(([p, n]) => `${p} ${n}`).join(', ')}.`;
+  });
+  return `Zones ${line.map((z) => `${z.id} ${z.name}`).join(', ')} run in order, inside ${outer ? `${outer.id} ${outer.name}` : 'zone 7'}. Findings from ${line[line.length - 1]?.name ?? 'field service'} return to ${line[0]?.name ?? 'engineering'}. ${parts.join(' ')}`;
+}
+
+/** SPEC-RA-001-R30: the zones diagram, drawn from zones.yaml, planes.yaml and slots.yaml. */
+export function zonesSvg(model: Model): string {
+  const W = 960, BW = 140, GAP = 16, X0 = 24, BY = 44, BH = 224;
+  const INK = '#191919', MUTED = '#666666', RULE = '#c2c2c2', ACCENT = '#1b64be', PLANE = '#f4f6f8';
+  const font = 'font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"';
+  const line = model.zones.filter((z) => z.id <= 6).sort((a, b) => a.id - b.id);
+  const outer = model.zones.find((z) => z.id === 7);
+  const out: string[] = [];
+  const text = (x: number, y: number, s: string, attrs = '') => out.push(`<text x="${x}" y="${y}" ${attrs}>${esc(s)}</text>`);
+  const H = 404;
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="zones-title zones-desc" ${font}>`);
+  out.push('<title id="zones-title">The seven zones of the Agentic Factory Reference Architecture</title>');
+  out.push(`<desc id="zones-desc">${esc(zonesSummary(model))}</desc>`);
+  out.push(`<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${ACCENT}"/></marker></defs>`);
+  out.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`);
+  out.push(`<rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="14" fill="${PLANE}" stroke="${ACCENT}" stroke-width="2" stroke-dasharray="8 5"/>`);
+  text(X0, 32, `Zones 1 to ${line.length} run in order. ${outer ? `Zone ${outer.id} surrounds them.` : ''}`, `font-size="13" fill="${MUTED}"`);
+  line.forEach((z, i) => {
+    const x = X0 + i * (BW + GAP);
+    const f = zoneFigures(model, z);
+    out.push(`<rect x="${x}" y="${BY}" width="${BW}" height="${BH}" rx="8" fill="#ffffff" stroke="${RULE}"/>`);
+    text(x + 12, BY + 22, `ZONE ${z.id}`, `font-size="11" font-weight="600" letter-spacing="0.06em" fill="${ACCENT}"`);
+    wrap(z.name, 13).slice(0, 2).forEach((l, k) => text(x + 12, BY + 44 + k * 19, l, `font-size="16" font-weight="700" fill="${INK}"`));
+    wrap(zoneHeading(z), 17).slice(0, 2).forEach((l, k) => text(x + 12, BY + 86 + k * 16, l, `font-size="13" fill="${MUTED}"`));
+    out.push(`<line x1="${x + 12}" y1="${BY + 112}" x2="${x + BW - 12}" y2="${BY + 112}" stroke="${RULE}"/>`);
+    text(x + 12, BY + 133, slotWord(f.total), `font-size="14" font-weight="700" fill="${INK}"`);
+    text(x + 12, BY + 150, `${f.must} MUST, ${f.should} SHOULD`, `font-size="12" fill="${MUTED}"`);
+    f.planes.forEach(([p, n], k) => {
+      const y = BY + 172 + k * 15;
+      text(x + 12, y, p, `font-size="12" fill="${n ? INK : MUTED}"`);
+      text(x + BW - 12, y, String(n), `font-size="12" text-anchor="end" font-weight="${n ? 700 : 400}" fill="${n ? INK : MUTED}"`);
+    });
+    if (i < line.length - 1) out.push(`<line x1="${x + BW + 2}" y1="${BY + 60}" x2="${x + BW + GAP - 3}" y2="${BY + 60}" stroke="${ACCENT}" stroke-width="2" marker-end="url(#arrow)"/>`);
+  });
+  const cx = (i: number) => X0 + i * (BW + GAP) + BW / 2;
+  const LY = BY + BH + 30;
+  out.push(`<path d="M${cx(line.length - 1)},${BY + BH + 2} V${LY} H${cx(0)} V${BY + BH + 6}" fill="none" stroke="${ACCENT}" stroke-width="2" marker-end="url(#arrow)"/>`);
+  const label = `Findings from ${line[line.length - 1]?.name.toLowerCase() ?? 'field service'} return to ${line[0]?.name.toLowerCase() ?? 'engineering'} as work`;
+  const mid = (cx(0) + cx(line.length - 1)) / 2;
+  const lw = label.length * 7 + 24;
+  out.push(`<rect x="${mid - lw / 2}" y="${LY - 11}" width="${lw}" height="22" fill="${PLANE}"/>`);
+  text(mid, LY + 5, label, `font-size="13" text-anchor="middle" fill="${INK}"`);
+  if (outer) {
+    const f = zoneFigures(model, outer);
+    const y = LY + 40;
+    text(X0, y, `ZONE ${outer.id}`, `font-size="11" font-weight="600" letter-spacing="0.06em" fill="${ACCENT}"`);
+    text(X0, y + 22, outer.name, `font-size="16" font-weight="700" fill="${INK}"`);
+    text(X0 + 132, y + 22, zoneHeading(outer), `font-size="13" fill="${MUTED}"`);
+    text(X0 + 330, y + 22, `${slotWord(f.total)}: ${f.must} MUST, ${f.should} SHOULD`, `font-size="13" font-weight="700" fill="${INK}"`);
+    text(W - X0, y + 22, f.planes.map(([p, n]) => `${p} ${n}`).join(' \u00b7 '), `font-size="12" text-anchor="end" fill="${INK}"`);
+  }
+  out.push('</svg>');
+  return `${out.join('\n')}\n`;
+}
+
 function indexPage(root: string, model: Model): string {
   const f = 'index.md';
   const zoneRows = model.zones.map((z) => {
@@ -78,6 +183,10 @@ function indexPage(root: string, model: Model): string {
   const typeRows = model.types.map((t) => `| ${link(t.name, `types/${t.id}.md`)} | ${cell(t.covers)} | ${t.main_zones.join(', ')} |`);
   const planeRows = model.planes.map((p) => `| ${p.name} | ${cell(p.holds)} | ${model.slots.filter((s) => s.plane === p.id).length} |`);
   return page('Agentic Factory Reference Architecture', `Version ${model.version}. Use these pages to map your own tools onto the slots a secure agentic software factory needs, and to see which invariants and evidence each slot must hold.`, [
+    `![${zonesSummary(model)}](assets/zones.svg)`,
+    '',
+    `The diagram counts each zone's slots by plane. The ${link('live viewer', VIEWER_URL)} shows each implementation's status for every slot, read from GitHub when it loads.`,
+    '',
     fragment(root, 'content/introduction.md'),
     '',
     '## Zones {#zones}',
@@ -428,7 +537,9 @@ function readme(root: string, model: Model): string {
     '',
     'The agent authors without authority. The pipeline holds the keys. The receipt, not a reviewer, decides what ships.',
     '',
-    `Start at ${link('docs/index.md', 'docs/index.md')}.`,
+    `Start at ${link('docs/index.md', 'docs/index.md')}, or open the ${link('live viewer', VIEWER_URL)} to see each implementation's status for every slot.`,
+    '',
+    `![${zonesSummary(model)}](docs/assets/zones.svg)`,
     '',
     '## Zones',
     '',
@@ -464,6 +575,7 @@ export function generate(root: string = ROOT): Map<string, string> {
   const model = loadModel(root);
   const out = new Map<string, string>();
   out.set('docs/index.md', indexPage(root, model));
+  out.set('docs/assets/zones.svg', zonesSvg(model));
   for (const t of model.types) out.set(`docs/types/${t.id}.md`, typePage(root, model, t.id));
   for (const z of model.zones) out.set(`docs/${zoneFile(z)}`, zonePage(root, model, z));
   out.set('docs/profiles.md', profilesPage(root, model));

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CHECKS, content, generated, links, runChecks, longSentence } from '../scripts/checks.ts';
-import { generate } from '../scripts/generate.ts';
+import { VIEWER_URL, generate, zoneFigures } from '../scripts/generate.ts';
 import { ROOT, loadModel, implementations } from '../scripts/lib.ts';
 import { copyRepo, ctx, editText, editYaml, writeGenerated, slotsOf, type SlotDoc } from './helpers.ts';
 
@@ -149,5 +149,31 @@ describe('check runner', () => {
     expect(lines).toEqual([]);
     expect(runChecks(['nope'], ctx(), (l) => lines.push(l))).toBe(2);
     expect(lines).toEqual(['CHECK nope FAILED: unknown check']);
+  });
+
+  it('SPEC-RA-001-R30 the zones diagram shows every zone with its slot count by level and by plane', () => {
+    const model = loadModel(ROOT);
+    const out = generate(ROOT);
+    const svg = out.get('docs/assets/zones.svg') ?? '';
+    expect(svg).toMatch(/^<svg [^>]*role="img"/);
+    const desc = /<desc id="zones-desc">([^<]*)<\/desc>/.exec(svg)?.[1] ?? '';
+    for (const z of model.zones) {
+      const f = zoneFigures(model, z);
+      expect(f.total).toBe(model.slots.filter((s) => s.zone === z.id).length);
+      expect(f.must + f.should).toBe(f.total);
+      expect(f.planes.reduce((a, [, n]) => a + n, 0)).toBe(f.total);
+      const words = f.total === 1 ? '1 slot' : `${f.total} slots`;
+      expect(desc).toContain(`${z.id} ${z.name}: ${words}, ${f.planes.map(([p, n]) => `${p} ${n}`).join(', ')}.`);
+      expect(svg).toContain(`>ZONE ${z.id}<`);
+      expect(svg).toContain(`${f.must} MUST, ${f.should} SHOULD</text>`);
+    }
+    expect(model.slots.length).toBe(model.zones.reduce((a, z) => a + zoneFigures(model, z).total, 0));
+  });
+
+  it('SPEC-RA-001-R30 the home page and the README show the diagram and link the live viewer', () => {
+    const out = generate(ROOT);
+    expect(out.get('docs/index.md')).toMatch(/!\[[^\]]+\]\(assets\/zones\.svg\)/);
+    expect(out.get('README.md')).toMatch(/!\[[^\]]+\]\(docs\/assets\/zones\.svg\)/);
+    for (const f of ['docs/index.md', 'README.md']) expect(out.get(f), f).toContain(`](${VIEWER_URL})`);
   });
 });

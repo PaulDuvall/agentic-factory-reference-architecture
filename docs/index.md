@@ -4,6 +4,10 @@
 
 Version 0.1.0. Use these pages to map your own tools onto the slots a secure agentic software factory needs, and to see which invariants and evidence each slot must hold.
 
+![Zones 1 Engineering, 2 Head of the line, 3 Stations, 4 Traceability, 5 Shipping dock, 6 Field service run in order, inside 7 Plant security. Findings from Field service return to Engineering. 1 Engineering: 9 slots, Policy 7, Execution 1, Verification 1, Admission 0. 2 Head of the line: 4 slots, Policy 0, Execution 3, Verification 0, Admission 1. 3 Stations: 28 slots, Policy 1, Execution 1, Verification 26, Admission 0. 4 Traceability: 6 slots, Policy 0, Execution 0, Verification 5, Admission 1. 5 Shipping dock: 4 slots, Policy 1, Execution 0, Verification 0, Admission 3. 6 Field service: 5 slots, Policy 2, Execution 2, Verification 0, Admission 1. 7 Plant security: 8 slots, Policy 3, Execution 0, Verification 3, Admission 2.](assets/zones.svg)
+
+The diagram counts each zone's slots by plane. The [live viewer](https://paulduvall.github.io/agentic-factory-reference-architecture/viewer/) shows each implementation's status for every slot, read from GitHub when it loads.
+
 ## The argument {#argument}
 
 Agents write code at a speed and volume that people cannot fully review. This architecture takes the position of its sources. The agent authors without authority. The pipeline holds the keys. The receipt, not a reviewer, decides what ships.

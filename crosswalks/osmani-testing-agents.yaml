@@ -99,7 +99,7 @@ rows:
     section: "Property-based tests"
     control: "Pair several properties drawn from common patterns, and let a person choose which ones are true, though the agent may propose them."
     maps_to: [z3-property-tests]
-    note: "AFRA holds the same line. Properties are intent, so they come from the signed spec."
+    note: "AFRA holds the same line. Properties are intent, so they come from the signed spec. The slot page names four patterns to pair: round trip, boundary, idempotence and agreement with a known-correct implementation."
     source: https://x.com/addyosmani/status/2133821323004760171
   - id: formal-model
     section: "TLA+ specs"

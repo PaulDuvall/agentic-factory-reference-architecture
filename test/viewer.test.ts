@@ -59,7 +59,7 @@ describe('viewer: desired and recorded state', () => {
     }
   });
 
-  it('SPEC-RA-001-R32 the legend lists only the statuses the chosen implementation uses', () => {
+  it('SPEC-RA-001-R32 the legend lists only the statuses the chosen implementation uses, and the conflict key only beside the conflicts count', () => {
     for (const d of docs) {
       const expected = STATUSES.filter((st) => slots.some((s) => statusOf(d.slots[s.id]) === st));
       expect(usedStatuses(slots, d), d.implementation.name).toEqual(expected);
@@ -69,7 +69,13 @@ describe('viewer: desired and recorded state', () => {
     expect(usedStatuses(slots, factory)).toContain('tenant');
     const html = read('viewer/index.html');
     for (const st of STATUSES) expect(html, st).toContain(`data-status="${st}"`);
-    expect(read('viewer/app.js')).toContain('usedStatuses(data.slots, impl.doc)');
+    const app = read('viewer/app.js');
+    expect(app).toContain('usedStatuses(data.slots, impl.doc)');
+    expect(html).toContain('data-key="conflict"');
+    expect(app).toContain('const conflictsKnown = Boolean(impl.pinCov);');
+    expect(app).toContain(`[data-key="conflict"]').hidden = !conflictsKnown;`);
+    expect(app).toContain('if (conflictsKnown) figs.push(');
+    expect(app).not.toContain('if (impl.pinCov) figs.push(');
   });
 
   it('SPEC-RA-001-R25 the viewer counts each profile as the coverage page counts it', () => {

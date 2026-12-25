@@ -144,6 +144,8 @@ function render() {
   const sum = summarize(data.slots, impl.doc, profile.id, live);
   const used = new Set(usedStatuses(data.slots, impl.doc));
   for (const el of document.querySelectorAll('#legend [data-status]')) el.hidden = !used.has(el.dataset.status);
+  const conflictsKnown = Boolean(impl.pinCov);
+  document.querySelector('#legend [data-key="conflict"]').hidden = !conflictsKnown;
   const { repo, commit } = impl.doc.implementation;
 
   document.getElementById('headline').textContent = headline(ui.impl, profile.name, sum, impl.ahead);
@@ -169,7 +171,7 @@ function render() {
   ].filter(([k]) => !['waived', 'tenant', 'unrecorded'].includes(k) || sum.counts[k] > 0)
     .map(([k, label]) => h('div', { class: 'fig' }, h('b', {}, String(sum.counts[k])), h('span', {}, `${label} of ${sum.total}`)));
   figs.push(h('div', { class: `fig${sum.drifted ? ' hot' : ''}` }, h('b', {}, impl.changes ? String(sum.drifted) : '?'), h('span', {}, 'Changed at main')));
-  if (impl.pinCov) figs.push(h('div', { class: `fig${sum.conflicts ? ' hot' : ''}` }, h('b', {}, String(sum.conflicts)), h('span', {}, 'Conflicts at main')));
+  if (conflictsKnown) figs.push(h('div', { class: `fig${sum.conflicts ? ' hot' : ''}` }, h('b', {}, String(sum.conflicts)), h('span', {}, 'Conflicts at main')));
   document.getElementById('figs').replaceChildren(...figs);
 
   const notes = [];

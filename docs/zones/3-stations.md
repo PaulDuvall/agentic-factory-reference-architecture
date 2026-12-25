@@ -334,7 +334,7 @@ The post [Testing for coding agents](https://x.com/addyosmani/status/21338213230
 
 | Implementation | Status | Notes |
 |---|---|---|
-| [factory-tenant-export](../implementations/factory-tenant-export.md) | missing |  |
+| [factory-tenant-export](../implementations/factory-tenant-export.md) | gap | The export service calls no database, queue or outside service, and has no integration tests. The verify.yml it calls at v0.1.0 starts no service containers and limits no egress. |
 | [factory](../implementations/factory.md) | gap | verify.yml, the check runner every tenant calls, starts no service containers and limits no egress. So no tenant gets a real database, a queue or an egress allowlist for its integration tests. FACTORY's own tests call no such service (OPEN-QUESTIONS.md A19). |
 
 Example tools include but are not limited to: Testcontainers, WireMock. Not endorsements.

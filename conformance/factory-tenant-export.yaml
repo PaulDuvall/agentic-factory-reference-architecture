@@ -137,6 +137,12 @@ slots:
     paths: [test/export.acceptance.test.ts]
     proving_scenarios: []
     notes: ""
+  z3-integration-tests:
+    status: gap
+    tools: []
+    paths: [.github/workflows/factory.yml]
+    proving_scenarios: []
+    notes: The export service calls no database, queue or outside service, and has no integration tests. The verify.yml it calls at v0.1.0 starts no service containers and limits no egress.
   z3-trace:
     status: filled
     via: factory

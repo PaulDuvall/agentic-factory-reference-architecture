@@ -50,7 +50,7 @@ export interface Slot {
   sources: string[];
 }
 export interface ConformanceEntry {
-  status: 'filled' | 'partial' | 'gap' | 'waived';
+  status: 'filled' | 'partial' | 'gap' | 'waived' | 'tenant';
   via?: string;
   tools: string[];
   paths: string[];

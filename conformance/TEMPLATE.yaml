@@ -1,6 +1,7 @@
 # Copy this file to conformance/<your-implementation>.yaml and fill one entry per slot.
 # Set implementation.commit to the full 40-character SHA you assessed, and remove "template: true".
-# status: filled, partial, gap or waived. A waived MUST slot needs waiver.owner, waiver.reason and waiver.expires.
+# status: filled, partial, gap, waived or tenant. A waived MUST slot needs waiver.owner, waiver.reason and waiver.expires.
+# tenant: a factory's slot that each tenant's own repository holds; only for slots whose types include tenant-contract.
 # tools: what you use, by name. paths: files at that commit that show it. proving_scenarios: FACTORY B IDs you reproduced.
 ra_version: 0.1.0
 template: true

@@ -11,7 +11,7 @@ Use this page to see, slot by slot, what the architecture asks for and what each
 | Changes since the pin | GitHub's compare of the conformance file's `commit` with the implementation's `main` | The implementation's `main` |
 | Practice coverage | The file `practices_file` names, if the conformance file names one | The pin and the implementation's `main` |
 
-Each tile is a slot. Its fill is the recorded status: solid for filled, a half bar for partial, a dashed outline for gap, hatching for waived. A tile outside the chosen profile is faded. A tag marks a slot that needs a fresh look at `main`:
+Each tile is a slot. Its fill is the recorded status: solid for filled, a half bar for partial, a dashed outline for gap, hatching for waived, a grey fill for held by tenants. A tile outside the chosen profile is faded. A tag marks a slot that needs a fresh look at `main`:
 
 | Tag | Meaning |
 |---|---|

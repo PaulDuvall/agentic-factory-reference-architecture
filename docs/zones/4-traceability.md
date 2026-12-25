@@ -50,8 +50,8 @@ The attest job holds no long-lived key. A short-lived certificate names the repo
 | May change it | Approver; by signed change to the factory |
 | Never | Agent; Deploy role |
 | Threats | Tampered evidence; Unverifiable claims |
-| Proving scenarios | [B10](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P20](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | Not demonstrated. FACTORY's batch factory-mov removed scenario B10 at 1525f86. Backlog item tenant-deploy holds it until the reference tenant deploys. |
+| FACTORY practices | [P20](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Generate signed provenance for every artifact the pipeline builds. |
 | On-ramp target | Provenance comes from a builder the tenant cannot edit, and admission verifies it before any deploy. |
 
@@ -65,7 +65,7 @@ The attest job holds no long-lived key. A short-lived certificate names the repo
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | filled | The tenant's own attest job signs SLSA provenance for dist/function.zip. |
-| [factory](../implementations/factory.md) | filled | The signer is pipeline.yml in this repository; see z4-signer-isolation. |
+| [factory](../implementations/factory.md) | gap | Since batch factory-mov at 1525f86, no FACTORY workflow attests a build. TENANT's own workflow attests its app. Backlog item factory-vrf brings attestation back here (OPEN-QUESTIONS.md A19). |
 
 Example tools include but are not limited to: in-toto, Tekton Chains, GitHub artifact attestations. Not endorsements.
 
@@ -89,8 +89,8 @@ The [receipt post](https://www.paulmduvall.com/no-receipt-no-deploy/#the-receipt
 | May change it | Approver; by signed change to the factory |
 | Never | Agent; Deploy role |
 | Threats | Unverifiable claims; Tampered evidence |
-| Proving scenarios | [B10](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P20](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | Not demonstrated. FACTORY's batch factory-mov removed scenario B10 at 1525f86. Backlog item tenant-deploy holds it until the reference tenant deploys. |
+| FACTORY practices | [P20](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Sign one attestation that the tests passed on the exact build. |
 | On-ramp target | Every required check's result is signed against the digest that deploys. |
 
@@ -104,7 +104,7 @@ The [receipt post](https://www.paulmduvall.com/no-receipt-no-deploy/#the-receipt
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | gap | No check result is signed. |
-| [factory](../implementations/factory.md) | partial | Run 114's check results come from the run log, and nothing signs them. |
+| [factory](../implementations/factory.md) | gap | Since batch factory-mov at 1525f86, no workflow runs scripts/receipt.ts. The code and its unit tests remain until backlog item factory-vrf. |
 
 Example tools include but are not limited to: in-toto, cosign. Not endorsements.
 
@@ -128,8 +128,8 @@ The [receipt post](https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-re
 | May change it | Approver; by signed change to the receipt policy |
 | Never | Agent; Deploy role |
 | Threats | Unverifiable claims; Tampered evidence |
-| Proving scenarios | [B10](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P20](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P21](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | Not demonstrated. FACTORY's batch factory-mov removed scenario B10 at 1525f86. Backlog item tenant-deploy holds it until the reference tenant deploys. |
+| FACTORY practices | [P20](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P21](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Write a receipt with each check's result and a signed approval line. |
 | On-ramp target | Every line comes from an attested source, and new checks move from recorded to blocking. |
 
@@ -145,7 +145,7 @@ The [receipt post](https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-re
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | gap | Not in v0.1.0. |
-| [factory](../implementations/factory.md) | partial | Model not recorded (deviation D05); agent as reported by the commit; no signed check results, factory version or skill line. |
+| [factory](../implementations/factory.md) | gap | Since batch factory-mov at 1525f86, no workflow writes a receipt. The code and decision 0002 remain until backlog item factory-vrf. |
 
 Example tools include but are not limited to: in-toto, Sigstore. Not endorsements.
 
@@ -169,8 +169,8 @@ In the [ideal state](https://www.paulmduvall.com/no-receipt-no-deploy/#3-the-ide
 | May change it | Approver; by signed change to the factory |
 | Never | Agent; Tenant; Deploy role |
 | Threats | Tampered evidence; Pipeline tampering |
-| Proving scenarios | [B18](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P20](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B18](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P20](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Sign in the pipeline with a short-lived identity, and label the receipt when the signer is editable. |
 | On-ramp target | A separate signer repository signs, and admission checks the signer workflow by name. |
 
@@ -185,7 +185,7 @@ In the [ideal state](https://www.paulmduvall.com/no-receipt-no-deploy/#3-the-ide
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | gap | The attest job is in the tenant's own workflow. It is a protected path, but the signer is not in a repository the tenant cannot write. |
-| [factory](../implementations/factory.md) | partial | The signer is pipeline.yml in the repository it signs, which the receipt labels "editable by the agent". The separate signer repository is 0002 Phase 3. |
+| [factory](../implementations/factory.md) | gap | Since batch factory-mov at 1525f86, no workflow signs. The separate signer repository is still decision 0002 Phase 3. |
 
 Example tools include but are not limited to: Fulcio. Not endorsements.
 

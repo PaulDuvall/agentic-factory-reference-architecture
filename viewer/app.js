@@ -7,7 +7,7 @@ const AFRA = 'PaulDuvall/agentic-factory-reference-architecture';
 const API = 'https://api.github.com';
 const RAW = 'https://raw.githubusercontent.com';
 const GH = 'https://github.com';
-const LABEL = { filled: 'Filled', partial: 'Partial', gap: 'Gap', waived: 'Waived', unrecorded: 'Not recorded' };
+const LABEL = { filled: 'Filled', partial: 'Partial', gap: 'Gap', waived: 'Waived', tenant: 'Held by tenants', unrecorded: 'Not recorded' };
 
 const ui = { impl: '', profile: 'baseline', driftOnly: false };
 let data = null;
@@ -163,8 +163,8 @@ function render() {
   document.getElementById('drift-only').checked = ui.driftOnly;
 
   const figs = [
-    ['filled', 'Filled'], ['partial', 'Partial'], ['gap', 'Gap'], ['waived', 'Waived'], ['unrecorded', 'Not recorded'],
-  ].filter(([k]) => k !== 'waived' && k !== 'unrecorded' || sum.counts[k] > 0)
+    ['filled', 'Filled'], ['partial', 'Partial'], ['gap', 'Gap'], ['waived', 'Waived'], ['tenant', 'Held by tenants'], ['unrecorded', 'Not recorded'],
+  ].filter(([k]) => !['waived', 'tenant', 'unrecorded'].includes(k) || sum.counts[k] > 0)
     .map(([k, label]) => h('div', { class: 'fig' }, h('b', {}, String(sum.counts[k])), h('span', {}, `${label} of ${sum.total}`)));
   figs.push(h('div', { class: `fig${sum.drifted ? ' hot' : ''}` }, h('b', {}, impl.changes ? String(sum.drifted) : '?'), h('span', {}, 'Changed at main')));
   if (impl.pinCov) figs.push(h('div', { class: `fig${sum.conflicts ? ' hot' : ''}` }, h('b', {}, String(sum.conflicts)), h('span', {}, 'Conflicts at main')));

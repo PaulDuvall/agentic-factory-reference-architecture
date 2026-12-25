@@ -38,6 +38,22 @@ describe('conformance files', () => {
     expect(conformance(ctx(current))).toBeUndefined();
   });
 
+  it('SPEC-RA-001-R31 a tenant status fits only a factory and a tenant-contract slot', () => {
+    const model = loadModel(ROOT);
+    const inContract = model.slots.find((s) => s.level === 'MUST' && s.types.includes('tenant-contract'))!.id;
+    const outside = model.slots.find((s) => s.level === 'MUST' && !s.types.includes('tenant-contract'))!.id;
+    const ok = copyRepo();
+    editYaml<Doc>(ok, FACTORY, (d) => { d.slots[inContract]!.status = 'tenant'; });
+    expect(conformance(ctx(ok))).toBeUndefined();
+    const wrongSlot = copyRepo();
+    editYaml<Doc>(wrongSlot, FACTORY, (d) => { d.slots[outside]!.status = 'tenant'; });
+    expect(conformance(ctx(wrongSlot))).toBe(`${FACTORY} ${outside} tenant status outside the tenant contract`);
+    const TENANT = 'conformance/factory-tenant-export.yaml';
+    const inTenant = copyRepo();
+    editYaml<Doc>(inTenant, TENANT, (d) => { d.slots[inContract]!.status = 'tenant'; });
+    expect(conformance(ctx(inTenant))).toBe(`${TENANT} ${inContract} tenant status in a tenant`);
+  });
+
   it('SPEC-RA-001-R4 the RA version must equal package.json', () => {
     const root = copyRepo();
     editYaml<Doc>(root, FACTORY, (d) => { d.ra_version = '9.9.9'; });

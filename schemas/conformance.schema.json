@@ -60,7 +60,7 @@
       "additionalProperties": false,
       "required": ["status", "tools", "paths", "proving_scenarios", "notes"],
       "properties": {
-        "status": { "enum": ["filled", "partial", "gap", "waived"] },
+        "status": { "enum": ["filled", "partial", "gap", "waived", "tenant"] },
         "via": { "type": "string", "description": "Another conformance file's implementation name, when this one gets the slot by pinning it." },
         "tools": { "type": "array", "items": { "type": "string", "minLength": 1 } },
         "paths": { "type": "array", "items": { "type": "string", "minLength": 1 } },

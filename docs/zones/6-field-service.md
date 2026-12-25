@@ -50,7 +50,7 @@ The agent gets no standing production credentials to fetch more. Sensitive data 
 | Never | Agent; Probe |
 | Threats | Sensitive data in logs |
 | Proving scenarios | Not demonstrated. FACTORY marks this practice not shown; no agent reads production telemetry. |
-| FACTORY practices | [P17](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P17](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Turn on data masking for logs, and give diagnosis a read-only role. |
 | On-ramp target | The agent reads only redacted telemetry, and every write from that role is denied. |
 
@@ -90,7 +90,7 @@ The same [egress allowlist](2-head-of-the-line.md#z2-egress-allowlist) and [cred
 | Never | Agent |
 | Threats | Sensitive data in logs; Exfiltration after an injection |
 | Proving scenarios | Not demonstrated. FACTORY marks this practice not shown; no agent diagnoses production. |
-| FACTORY practices | [P17](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P17](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Paste redacted excerpts into the agent's sandboxed session. |
 | On-ramp target | Diagnosis runs in the sandbox against redacted telemetry, with no other route to production. |
 
@@ -128,8 +128,8 @@ Fixed fields carry data, not instructions. Every failure gets a new check or a t
 | May change it | Approver; by signed change to the schema |
 | Never | Agent |
 | Threats | Agent-written issues turning into injections when re-read; Prompt injection |
-| Proving scenarios | [B9](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P46](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B9](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P46](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Turn each production failure into a new acceptance criterion by hand. |
 | On-ramp target | Findings arrive in a fixed schema, and each one ends in a signed new check or spec row. |
 
@@ -209,7 +209,7 @@ FACTORY [decision 0010](https://github.com/PaulDuvall/factory/blob/80df81396252c
 | Never | Agent |
 | Threats | Excessive agency |
 | Proving scenarios | Not demonstrated. FACTORY marks both practices not shown; reverts are not counted. |
-| FACTORY practices | [P40](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P43](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P40](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P43](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Count reverts and escaped defects in a log. |
 | On-ramp target | Rising counts stop the line or tighten a tier automatically. |
 

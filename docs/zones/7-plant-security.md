@@ -53,7 +53,7 @@ A monitor there watches for any change that bypasses the factory pipeline. The [
 | Never | Agent; Deploy role; Application pipeline |
 | Threats | Pipeline tampering; Stolen deploy credentials; Out-of-band production changes |
 | Proving scenarios | Not demonstrated. FACTORY marks this practice not shown; it runs in a single sandbox account. |
-| FACTORY practices | [P35](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P35](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Send audit events to an account the pipeline cannot write, and alert on pipeline changes. |
 | On-ramp target | The security account watches production, the pipeline and specs, and hosts the factory pipeline. |
 
@@ -92,8 +92,8 @@ The receipt post's [scenario B18](https://www.paulmduvall.com/no-receipt-no-depl
 | May change it | Approver; by signed change through the factory pipeline |
 | Never | Agent; Tenant; Application pipeline |
 | Threats | Pipeline tampering; Spec tampering |
-| Proving scenarios | [B18](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B81](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P49](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P38](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B18](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B81](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P49](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P38](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Make pipeline definitions protected paths that need an approver's signature. |
 | On-ramp target | A factory pipeline in the security account is the only writer of the application pipeline. |
 
@@ -133,7 +133,7 @@ Freezing deploys until the drift is resolved keeps an out-of-band change from be
 | Never | Agent; Deploy role; Security monitor |
 | Threats | Out-of-band production changes; Pipeline tampering; Spec tampering |
 | Proving scenarios | Not demonstrated. FACTORY marks production drift not shown and pipeline and spec drift partial; nothing freezes later deploys. |
-| FACTORY practices | [P31](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P32](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P33](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P39](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P31](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P32](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P33](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P39](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Alert a person on any pipeline or spec change that lacks a signature. |
 | On-ramp target | A monitor in the security account freezes deploys on any drift and never writes production. |
 
@@ -174,7 +174,7 @@ Every use raises an alarm, so it cannot become a quiet back door. The [organizat
 | Never | Agent; Deploy role |
 | Threats | Stolen deploy credentials; Out-of-band production changes |
 | Proving scenarios | Not demonstrated. FACTORY marks this practice partial; access does not expire on its own, and no B scenario uses break-glass. |
-| FACTORY practices | [P34](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P34](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Create a separate break-glass role with an alarm on every use. |
 | On-ramp target | Access needs a hardware-key code, expires on its own, and nothing redeploys over it. |
 
@@ -214,8 +214,8 @@ FACTORY's [organization policy](https://github.com/PaulDuvall/factory/blob/80df8
 | May change it | Approver; through the factory pipeline |
 | Never | Agent; Deploy role; Probe |
 | Threats | Stolen deploy credentials; Out-of-band production changes |
-| Proving scenarios | [B11](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B11](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Add an organization deny for writes from read-only and diagnosis roles. |
 | On-ramp target | Only the deploy role and break-glass can write production, and the guardrail lives outside the delivery accounts. |
 
@@ -254,7 +254,7 @@ Loosening a check always goes to a person. FACTORY's [factory log](https://githu
 | Never | Agent |
 | Threats | Pipeline tampering; Spec tampering |
 | Proving scenarios | Not demonstrated. FACTORY marks the measure of human involvement not shown; its factory log has no rows yet. |
-| FACTORY practices | [P36](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P36](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Require two approvals on pipeline changes, and log every approval and rejection. |
 | On-ramp target | Each approval is measured for cry wolf and miss wolf, and the evidence moves classes between tiers. |
 
@@ -335,7 +335,7 @@ The [checks post](https://www.paulmduvall.com/automated-checks-in-agentic-factor
 | May change it | Approver; through the factory pipeline |
 | Never | Agent |
 | Threats | Pipeline tampering |
-| Proving scenarios | [B1](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B2](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B7](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B18](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
+| Proving scenarios | [B1](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B2](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B7](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B18](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
 | FACTORY practices | None |
 | On-ramp start | Keep one known-bad change per check and run it on demand. |
 | On-ramp target | Every control has known-bad changes that run on a schedule, and agentic reviews are scored the same way. |
@@ -351,7 +351,7 @@ The [checks post](https://www.paulmduvall.com/automated-checks-in-agentic-factor
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | gap | No scenario has run against the tenant (decision 0011, item H). |
-| [factory](../implementations/factory.md) | filled | 22 scenarios; the ones that need GitHub Actions or the sandbox account run on demand. |
+| [factory](../implementations/factory.md) | filled | 21 scenarios since batch factory-mov removed B10; the ones that need GitHub Actions or the sandbox account run on demand. |
 
 No source names an example tool for this slot.
 

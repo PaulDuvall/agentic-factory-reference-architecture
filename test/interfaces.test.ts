@@ -121,6 +121,13 @@ describe('tenant contract schema', () => {
     expect(v(contract), JSON.stringify(v.errors)).toBe(true);
   });
 
+  it('SPEC-RA-001-R22 rejects a manifest without a build field when it deploys', () => {
+    const contract = translate(f.repo, f.commit, { repo: f.repo, commit: f.commit }, manifest, floors) as { manifest: Record<string, unknown> };
+    contract.manifest.deploy = { target: 'infra/sandbox', paths: ['src'] };
+    delete contract.manifest.build;
+    expect(v(contract)).toBe(false);
+  });
+
   it('SPEC-RA-001-R22 rejects a manifest without a deploy field', () => {
     const contract = translate(f.repo, f.commit, { repo: f.repo, commit: f.commit }, manifest, floors) as { manifest: Record<string, unknown> };
     delete contract.manifest.deploy;

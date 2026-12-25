@@ -19,7 +19,7 @@
  */
 
 /** The statuses a conformance file records, plus the one the viewer shows when a file gives a slot none. */
-export const STATUSES = /** @type {const} */ (['filled', 'partial', 'gap', 'waived', 'unrecorded']);
+export const STATUSES = /** @type {const} */ (['filled', 'partial', 'gap', 'waived', 'tenant', 'unrecorded']);
 
 /** Practice coverage values that count as shown. Any other value keeps a slot that cites it from `filled` (R17). */
 export const SHOWN = new Set(['good-only', 'good+bad']);

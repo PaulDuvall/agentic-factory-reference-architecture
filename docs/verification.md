@@ -42,7 +42,7 @@ Every version, pin and SHA below was checked on 2026-12-18 against the source na
 
 | Source | Pin | How it was read |
 |---|---|---|
-| FACTORY, PaulDuvall/factory | `80df81396252cb65f92acc922827a9aea63b5a96` | Cloned at the pin. The paths check fetches it again in CI. |
+| FACTORY, PaulDuvall/factory | `d14493f2488f0bae94ddd99abf9c0801542afb70` | Cloned at the pin, which moved from `80df813` on 2026-12-25. Slot citations still read `80df813`. The paths and refs checks fetch both in CI. |
 | TENANT, PaulDuvall/factory-tenant-export | `4e38b14b4f091300332cf25f9e115e9f4c73e897` | Cloned at the pin, which moved from `40fbd97` on 2026-12-20. The paths check fetches it again in CI. |
 | [The 7 Zones of Securing the Agentic Software Factory](https://www.paulmduvall.com/the-7-stages-of-securing-the-agentic-software-factory/) | Published 2026-11-20 | Fetched as HTML |
 | [No Receipt, No Deploy](https://www.paulmduvall.com/no-receipt-no-deploy/) | Published 2026-11-24 | Fetched as HTML |

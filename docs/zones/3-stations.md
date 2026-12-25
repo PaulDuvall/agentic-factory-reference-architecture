@@ -74,8 +74,8 @@ A rerun to green puts a flaky result on the receipt. The receipt then claims a p
 | May change it | Approver; by signed change to the factory |
 | Never | Agent; Producer |
 | Threats | The agent grading its own work; Hollow tests |
-| Proving scenarios | [B18](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P01](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B18](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P01](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Run the checks you already have on every push, and fail the pipeline on the first failure. |
 | On-ramp target | A reusable workflow, pinned by SHA in a repository the tenant cannot write, runs every check of record, and a pass that needed a rerun fails the change. |
 
@@ -117,7 +117,7 @@ Fast feedback lets the agent fix a problem in seconds instead of a pipeline run.
 | Never | Agent |
 | Threats | Hollow tests |
 | Proving scenarios | Not demonstrated. FACTORY's hook has no B scenario of its own; B1 shows the lint check of record that the hook mirrors. |
-| FACTORY practices | [P06](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P11](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P06](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P11](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Add one hook that scans for secrets as the agent writes. |
 | On-ramp target | Hooks run lint, type and secret checks in seconds, and none counts as a check of record. |
 
@@ -155,8 +155,8 @@ The receipt post's [on-ramp](https://www.paulmduvall.com/no-receipt-no-deploy/#4
 | May change it | Approver; by signed change to the scanner's configuration |
 | Never | Agent |
 | Threats | Exfiltration after an injection; Supply chain attacks |
-| Proving scenarios | [B5](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P06](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B5](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P06](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Scan for secrets in the pipeline and before each commit. |
 | On-ramp target | Secret scanning runs in seconds as a hook and as a check of record, and its configuration is protected. |
 
@@ -194,8 +194,8 @@ An incremental type check is usually fast enough to run as an [agent hook](#z3-a
 | May change it | Approver; by signed commit |
 | Never | Agent |
 | Threats | Hollow tests |
-| Proving scenarios | [B1](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P11](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B1](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P11](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Set a lint baseline and fail any deviation from it. |
 | On-ramp target | Lint and type checks run as hooks in seconds and again as checks of record. |
 
@@ -250,7 +250,7 @@ The [receipt post](https://www.paulmduvall.com/no-receipt-no-deploy/#2-what-a-re
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | filled | The tenant's own build job, after the checks. |
-| [factory](../implementations/factory.md) | filled | The build is reproducible, so two commits with the same source give the same digest. |
+| [factory](../implementations/factory.md) | gap | Since batch factory-mov at 1525f86, pipeline.yml runs only its checks job, so nothing is built. Backlog item factory-vrf brings the build back (OPEN-QUESTIONS.md A19). |
 
 No source names an example tool for this slot.
 
@@ -274,8 +274,8 @@ Titling each test with the requirement ID it verifies lets the [trace check](#z3
 | May change it | Approver; Agent, only in a task whose signed change adds or amends the requirement |
 | Never | Agent, in the change the test judges |
 | Threats | Hollow tests; The agent grading its own work |
-| Proving scenarios | [B15](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P04](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B15](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P04](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Write one behavioral test per acceptance criterion and run it on every push. |
 | On-ramp target | Every criterion has a test the trace station can find, and a change cannot amend the test it is judged by. |
 
@@ -289,7 +289,7 @@ Titling each test with the requirement ID it verifies lets the [trace check](#z3
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | filled |  |
-| [factory](../implementations/factory.md) | filled |  |
+| [factory](../implementations/factory.md) | tenant | Since batch factory-mov at 1525f86, the export app's acceptance tests are in TENANT, whose file fills this slot (OPEN-QUESTIONS.md A18). |
 
 Example tools include but are not limited to: Cucumber. Not endorsements.
 
@@ -359,8 +359,8 @@ The [checks post](https://www.paulmduvall.com/automated-checks-in-agentic-factor
 | May change it | Approver; by signed change to the factory |
 | Never | Agent |
 | Threats | Intent lost in translation between customer and engineer; Hollow tests |
-| Proving scenarios | [B3](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B15](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B16](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P03](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P04](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P05](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B3](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B15](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B16](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P03](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P04](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P05](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Require a requirement ID on every commit that changes code or tests. |
 | On-ramp target | The trace station checks spec to test and code to spec on every push. |
 
@@ -375,7 +375,7 @@ The [checks post](https://www.paulmduvall.com/automated-checks-in-agentic-factor
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | filled |  |
-| [factory](../implementations/factory.md) | filled |  |
+| [factory](../implementations/factory.md) | filled | FACTORY's own manifest uses the test-titles adapter, which checks only that each requirement has a test. TENANT selects trailers-and-tags, which checks all three rules. |
 
 No source names an example tool for this slot.
 
@@ -399,8 +399,8 @@ That gap is why the [agent reviewer](#z3-agent-reviewer) exists. The spine post 
 | May change it | Approver; by signed commit |
 | Never | Agent |
 | Threats | Hollow tests; Supply chain attacks |
-| Proving scenarios | [B12](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P07](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B12](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P07](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Run a pattern scanner on every push and fail on high findings. |
 | On-ramp target | The scanner fails on any finding above the set severity, and agent reviewers cover the logic flaws it misses. |
 
@@ -438,8 +438,8 @@ The [allowlist](#z3-dependency-allowlist) and [stockroom](#z3-dependency-stockro
 | May change it | Approver; by signed change to the waiver file |
 | Never | Agent |
 | Threats | Supply chain attacks |
-| Proving scenarios | [B13](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P08](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P48](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B13](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P08](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P48](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Run composition analysis on every lockfile, and add a waiver file with expiry dates. |
 | On-ramp target | Every waiver is signed, expires on its own, and is recorded on the receipt. |
 
@@ -517,8 +517,8 @@ When builders mean the change, a human approves it and the receipt records the a
 | May change it | Approver; by signed commit |
 | Never | Agent |
 | Threats | Excessive agency |
-| Proving scenarios | [B14](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P26](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B14](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P26](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Fail any plan that deletes a stateful resource, and do not rely on a delete guard the agent can remove. |
 | On-ramp target | Every destructive plan or migration needs an approver's signature, and the receipt records it. |
 
@@ -558,7 +558,7 @@ It fails on any new access. Generated code then cannot widen what the applicatio
 | Never | Agent |
 | Threats | Excessive agency; Agent-to-agent escalation |
 | Proving scenarios | Not demonstrated. FACTORY marks this practice not shown; no policy analysis runs on access policy changes. |
-| FACTORY practices | [P37](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P37](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Review every access policy change by hand against the last approved version. |
 | On-ramp target | An automated reasoning check proves each change grants no new access. |
 
@@ -596,8 +596,8 @@ Bad files in that cache led to stolen publish tokens. Pinning actions by SHA and
 | May change it | Approver; by signed change to the factory |
 | Never | Agent |
 | Threats | Pipeline tampering; Supply chain attacks |
-| Proving scenarios | [B8a](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B8b](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P27](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P28](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B8a](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B8b](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P27](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P28](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Pin every action by commit SHA and remove caches from deploy jobs. |
 | On-ramp target | A linter fails every pipeline definition finding on every push. |
 
@@ -637,7 +637,7 @@ The [spine post](https://www.paulmduvall.com/the-7-stages-of-securing-the-agenti
 | Never | Agent |
 | Threats | Hollow tests |
 | Proving scenarios | Not demonstrated. FACTORY marks this practice not shown; no deployed endpoint is tested. |
-| FACTORY practices | [P09](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P09](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Run a baseline dynamic scan against a test environment on every release candidate. |
 | On-ramp target | The dynamic scan blocks any candidate with a finding above the set severity. |
 
@@ -674,8 +674,8 @@ The [checks post](https://www.paulmduvall.com/automated-checks-in-agentic-factor
 | May change it | Approver; by signed change that raises the threshold |
 | Never | Agent |
 | Threats | Hollow tests; The agent grading its own work |
-| Proving scenarios | [B2](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P12](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P14](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B2](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P12](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P14](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Run mutation testing in incremental mode on changed files. |
 | On-ramp target | The mutation check blocks every change below a floor of 95 that no tenant can lower. |
 
@@ -690,7 +690,7 @@ The [checks post](https://www.paulmduvall.com/automated-checks-in-agentic-factor
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | filled | mutation_break 95, the floor. |
-| [factory](../implementations/factory.md) | filled | Break threshold 95. |
+| [factory](../implementations/factory.md) | partial | The mutation check still runs for a tenant that names it, as TENANT does at 95. Since batch factory-mov at 1525f86, floors.json no longer requires it, and no FACTORY code has one. |
 
 Example tools include but are not limited to: Stryker, PIT. Not endorsements.
 
@@ -714,8 +714,8 @@ The mutation check reads whatever threshold its config holds. Lowering the thres
 | May change it | Approver; to raise a threshold only |
 | Never | Agent |
 | Threats | The agent grading its own work; Hollow tests |
-| Proving scenarios | [B7](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P25](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B7](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P25](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Record each threshold's highest value and fail any lower value. |
 | On-ramp target | The ratchet covers every setting that can weaken a check, such as mutation scope. |
 
@@ -730,7 +730,7 @@ The mutation check reads whatever threshold its config holds. Lowering the thres
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | filled |  |
-| [factory](../implementations/factory.md) | filled |  |
+| [factory](../implementations/factory.md) | filled | FACTORY's own manifest names no mutation check since batch factory-mov at 1525f86. The ratchet still guards thresholds.break for tenants that run one. |
 
 No source names an example tool for this slot.
 
@@ -768,7 +768,7 @@ Properties are intent, not test code. They come from the signed spec, so the age
 | Never | Agent, in the change the test judges |
 | Threats | Hollow tests |
 | Proving scenarios | Not demonstrated. FACTORY runs property tests but has no B scenario that breaks one. |
-| FACTORY practices | [P13](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P13](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Add one property test for the riskiest function. |
 | On-ramp target | Each requirement with an input domain has a property test, and the receipt records the results. |
 
@@ -782,7 +782,7 @@ Properties are intent, not test code. They come from the signed spec, so the age
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | filled |  |
-| [factory](../implementations/factory.md) | filled | Good case only; no B scenario breaks a property. |
+| [factory](../implementations/factory.md) | tenant | Since batch factory-mov at 1525f86, the property tests are in TENANT, whose file fills this slot. FACTORY's practices.yaml marks P13 not shown. |
 
 Example tools include but are not limited to: fast-check, Hypothesis. Not endorsements.
 
@@ -891,8 +891,8 @@ Without it, the agent could rewrite acceptance criteria to match its code. The r
 | May change it | Approver; by signed change to the factory |
 | Never | Agent |
 | Threats | Spec tampering; Pipeline tampering; Data poisoning |
-| Proving scenarios | [B4](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B17](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B18](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B81](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P02](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P49](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B4](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B17](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B18](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B81](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P02](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P49](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | List the protected paths and fail any unsigned change to them. |
 | On-ramp target | The station runs from the factory, outside the pipeline file it guards, on every push. |
 
@@ -931,8 +931,8 @@ FACTORY [decision 0004](https://github.com/PaulDuvall/factory/blob/80df81396252c
 | May change it | Approver; by signed change to the factory |
 | Never | Agent |
 | Threats | Excessive agency; Spec tampering |
-| Proving scenarios | [B23](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B23](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Fail any agent commit that touches a protected path. |
 | On-ramp target | Every delivery must stay inside a signed task's produced paths and cite only approved requirements. |
 
@@ -971,8 +971,8 @@ The [checks post](https://www.paulmduvall.com/automated-checks-in-agentic-factor
 | May change it | Approver; by signed commit |
 | Never | Agent |
 | Threats | Slopsquatting; Supply chain attacks |
-| Proving scenarios | [B6](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P18](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P49](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B6](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P18](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P49](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Write the current dependency names into an allowlist and fail any new name. |
 | On-ramp target | The agent proposes each new dependency, and an approver signs it onto the allowlist. |
 
@@ -1011,7 +1011,7 @@ The [allowlist](#z3-dependency-allowlist) decides which names may enter. The sto
 | Never | Agent |
 | Threats | Supply chain attacks; Slopsquatting |
 | Proving scenarios | Not demonstrated. FACTORY marks this practice partial; lockfile hashes pin every package, but there is no private mirror. |
-| FACTORY practices | [P19](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P19](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Install only from the lockfile, with hash verification. |
 | On-ramp target | A private artifact repository serves only vetted packages, and the build can reach no other registry. |
 
@@ -1050,7 +1050,7 @@ It can fail a change but never pass one, so a prompt injection can at most block
 | Never | Agent |
 | Threats | The agent grading its own work |
 | Proving scenarios | Not demonstrated. FACTORY marks this practice partial; its validator is advisory and outside the checks. |
-| FACTORY practices | [P22](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P22](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Run the validator and record its result without blocking. |
 | On-ramp target | A validator failure stops the deploy. |
 
@@ -1090,7 +1090,7 @@ Like the validator, a reviewer can only fail a change. The [checks post](https:/
 | Never | Agent |
 | Threats | The agent grading its own work; Hollow tests |
 | Proving scenarios | Not demonstrated. FACTORY marks this practice not shown; no agent reviewer reads diffs. |
-| FACTORY practices | [P45](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P45](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Run a security review agent that can only fail a change, and record its result. |
 | On-ramp target | Code and security reviewers read every diff, scored against seeded defects for misses and false alarms. |
 
@@ -1170,7 +1170,7 @@ A manifest that sets a value below its floor fails. Many teams can then share on
 | Never | Agent; Tenant |
 | Threats | Pipeline tampering; Hollow tests |
 | Proving scenarios | Not demonstrated. FACTORY's manifest check enforces the floors, but no B scenario weakens one. |
-| FACTORY practices | [P25](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P25](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Write down the checks and thresholds no team may drop. |
 | On-ramp target | A floors file in the factory, read by every tenant run, fails any manifest that weakens it. |
 
@@ -1185,7 +1185,7 @@ A manifest that sets a value below its floor fails. Many teams can then share on
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | filled | The manifest keeps the five tenant checks, mutation_break 95, and protects tenant.json, tasks/ and .github/. |
-| [factory](../implementations/factory.md) | filled |  |
+| [factory](../implementations/factory.md) | filled | Since batch factory-mov at 1525f86, tenant_checks no longer include mutation. |
 
 Example tools include but are not limited to: Open Policy Agent, Conftest, Cedar. Not endorsements.
 

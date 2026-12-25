@@ -6,30 +6,30 @@ implementation:
   name: factory
   role: reference-implementation
   repo: PaulDuvall/factory
-  commit: 80df81396252cb65f92acc922827a9aea63b5a96
+  commit: d14493f2488f0bae94ddd99abf9c0801542afb70
   release:
     tag: v0.1.0
     commit: 51ae9db44a03a8fde8e051293d5f21c7560857ca
-    note: The pin is on main after v0.1.0; it adds decision 0011's amendments and notes, and no change to verify.yml's contract.
+    note: The pin is on main after v0.1.0. verify.yml, the workflow tenants call, is unchanged since v0.1.0.
   practices_file: practices.yaml
   scenarios_file: scenarios/scenarios.yaml
-  notes: One sandbox AWS account, no production stage and one approver. Backlog items s3p, x2r and g4e have not landed, so the checks of record run from the commit they judge.
+  notes: One sandbox AWS account, no production stage and one approver. Backlog items s3p, x2r and g4e have not landed, so the checks of record run from the commit they judge. Since batch factory-mov at 1525f86, the export app is in TENANT, and pipeline.yml runs only its checks job until backlog item factory-vrf.
 slots:
   # Zone 1
   z1-signed-spec-store:
     status: filled
     tools: [approver-signed commits, signatures check]
-    paths: [specs/SPEC-014-export-latency.md, approvers.txt, scripts/checks.ts]
+    paths: [specs/SPEC-001-delivery-pipeline.md, approvers.txt, scripts/checks.ts]
     proving_scenarios: [B4, B24]
     practices: [P02]
     notes: The signatures check fails any unsigned change to specs/.
   z1-acceptance-criteria:
-    status: partial
-    tools: [EARS-style spec tables, trace check]
-    paths: [specs/SPEC-014-export-latency.md, traceability.md]
-    proving_scenarios: [B15, B16]
-    practices: [P03, P04]
-    notes: Requirement IDs match SPEC-\d{3}-R\d+ from tenant.json. Partial since 2026-12-20, when the slot gained a boundary-examples invariant. SPEC-014-R4 (more than 10,000 rows), R5 (a non-empty `columns` array) and R6 (within 500 ms) state no example on either side of their boundary. See H8 in notes/handoff.md.
+    status: tenant
+    tools: []
+    paths: [tenant.json]
+    proving_scenarios: []
+    practices: []
+    notes: Since batch factory-mov at 1525f86, the export app's criteria are in TENANT, whose file fills this slot. FACTORY's own specs, SPEC-001 and SPEC-002, describe the factory itself (OPEN-QUESTIONS.md A18).
   z1-approver-hardware-key:
     status: filled
     tools: [YubiKey security key with touch]
@@ -50,7 +50,7 @@ slots:
     paths: [tasks/TASK-T4-DUP-COLUMNS.task.md, specs/protected-paths.txt]
     proving_scenarios: [B24]
     practices: [P02, P24]
-    notes: tasks/ is a protected path. The task check validates the ID, the file and its requirements.
+    notes: tasks/ is a protected path. The task check validates the ID, the file and its requirements. Since batch factory-mov at 1525f86, this task cites SPEC-014-R7, which FACTORY no longer holds, so the task check refuses it.
   z1-untrusted-input-quarantine:
     status: filled
     tools: [triage workflow with a fixed label schema]
@@ -137,25 +137,25 @@ slots:
     practices: [P11]
     notes: ""
   z3-build:
-    status: filled
-    tools: [tsc, reproducible zip]
+    status: gap
+    tools: []
     paths: [.github/workflows/pipeline.yml]
     proving_scenarios: []
-    notes: The build is reproducible, so two commits with the same source give the same digest.
+    notes: Since batch factory-mov at 1525f86, pipeline.yml runs only its checks job, so nothing is built. Backlog item factory-vrf brings the build back (OPEN-QUESTIONS.md A19).
   z3-acceptance-tests:
-    status: filled
-    tools: [Vitest]
-    paths: [test/export.acceptance.test.ts]
+    status: tenant
+    tools: []
+    paths: [tenant.json]
     proving_scenarios: []
-    practices: [P04]
-    notes: ""
+    practices: []
+    notes: Since batch factory-mov at 1525f86, the export app's acceptance tests are in TENANT, whose file fills this slot (OPEN-QUESTIONS.md A18).
   z3-trace:
     status: filled
     tools: [trace check]
     paths: [scripts/checks.ts, traceability.md]
     proving_scenarios: [B3, B15, B16]
     practices: [P03, P04, P05]
-    notes: ""
+    notes: FACTORY's own manifest uses the test-titles adapter, which checks only that each requirement has a test. TENANT selects trailers-and-tags, which checks all three rules.
   z3-sast:
     status: filled
     tools: [Semgrep]
@@ -205,26 +205,26 @@ slots:
     practices: [P09]
     notes: Not shown. No deployed endpoint is tested.
   z3-mutation:
-    status: filled
+    status: partial
     tools: [Stryker]
     paths: [stryker.config.json, floors.json]
     proving_scenarios: [B2]
     practices: [P12, P14]
-    notes: Break threshold 95.
+    notes: The mutation check still runs for a tenant that names it, as TENANT does at 95. Since batch factory-mov at 1525f86, floors.json no longer requires it, and no FACTORY code has one.
   z3-ratchet:
     status: filled
     tools: [ratchet check]
     paths: [stryker.config.json, scripts/checks.ts]
     proving_scenarios: [B7]
     practices: [P25]
-    notes: ""
+    notes: FACTORY's own manifest names no mutation check since batch factory-mov at 1525f86. The ratchet still guards thresholds.break for tenants that run one.
   z3-property-tests:
-    status: filled
-    tools: [fast-check]
-    paths: [test/export.property.test.ts]
+    status: tenant
+    tools: []
+    paths: [tenant.json]
     proving_scenarios: []
     practices: [P13]
-    notes: Good case only; no B scenario breaks a property.
+    notes: Since batch factory-mov at 1525f86, the property tests are in TENANT, whose file fills this slot. FACTORY's practices.yaml marks P13 not shown.
   z3-test-integrity:
     status: partial
     tools: [ESLint]
@@ -291,36 +291,36 @@ slots:
     paths: [floors.json, test/manifest.test.ts]
     proving_scenarios: []
     practices: [P25]
-    notes: ""
+    notes: Since batch factory-mov at 1525f86, tenant_checks no longer include mutation.
   # Zone 4
   z4-build-provenance:
-    status: filled
-    tools: [GitHub artifact attestations, SLSA provenance v1]
-    paths: [.github/workflows/pipeline.yml, practices-carousel/evidence/slsa-provenance-v1.statement.json]
-    proving_scenarios: [B10]
+    status: gap
+    tools: []
+    paths: [.github/workflows/pipeline.yml]
+    proving_scenarios: []
     practices: [P20]
-    notes: The signer is pipeline.yml in this repository; see z4-signer-isolation.
+    notes: Since batch factory-mov at 1525f86, no FACTORY workflow attests a build. TENANT's own workflow attests its app. Backlog item factory-vrf brings attestation back here (OPEN-QUESTIONS.md A19).
   z4-check-attestations:
-    status: partial
-    tools: [GitHub artifact attestations]
+    status: gap
+    tools: []
     paths: [scripts/receipt.ts]
-    proving_scenarios: [B10]
+    proving_scenarios: []
     practices: [P20]
-    notes: Run 114's check results come from the run log, and nothing signs them.
+    notes: Since batch factory-mov at 1525f86, no workflow runs scripts/receipt.ts. The code and its unit tests remain until backlog item factory-vrf.
   z4-receipt:
-    status: partial
-    tools: [custom receipt predicate, GitHub artifact attestations]
+    status: gap
+    tools: []
     paths: [scripts/receipt.ts, docs/decisions/0002-agent-receipt.md]
-    proving_scenarios: [B10]
+    proving_scenarios: []
     practices: [P20, P21]
-    notes: Model not recorded (deviation D05); agent as reported by the commit; no signed check results, factory version or skill line.
+    notes: Since batch factory-mov at 1525f86, no workflow writes a receipt. The code and decision 0002 remain until backlog item factory-vrf.
   z4-signer-isolation:
-    status: partial
-    tools: [GitHub OIDC, Sigstore Fulcio]
+    status: gap
+    tools: []
     paths: [.github/workflows/pipeline.yml, docs/decisions/0002-agent-receipt.md]
-    proving_scenarios: [B18]
+    proving_scenarios: []
     practices: [P20, P24]
-    notes: The signer is pipeline.yml in the repository it signs, which the receipt labels "editable by the agent". The separate signer repository is 0002 Phase 3.
+    notes: Since batch factory-mov at 1525f86, no workflow signs. The separate signer repository is still decision 0002 Phase 3.
   z4-transparency-log:
     status: partial
     tools: [Rekor]
@@ -335,19 +335,19 @@ slots:
     notes: Decision 0002 marks the skill line none.
   # Zone 5
   z5-deploy-admission:
-    status: partial
-    tools: [gh attestation verify]
+    status: gap
+    tools: []
     paths: [.github/workflows/pipeline.yml, scripts/checks.ts]
-    proving_scenarios: [B10]
+    proving_scenarios: []
     practices: [P20]
-    notes: Deploy checks the tip, the attestation and the receipt pinned to main before any AWS call. Check results are unsigned, so "every required check passed" is not verified from signed evidence.
+    notes: Since batch factory-mov at 1525f86, pipeline.yml has no deploy job. The deploy-tip and attestation checks remain in scripts/checks.ts. Backlog item tenant-deploy holds the deploy and scenario B10.
   z5-deploy-identity:
     status: filled
     tools: [GitHub OIDC, AWS IAM role]
     paths: [infra/sandbox/iam.tf]
     proving_scenarios: [B11]
     practices: [P30, P24]
-    notes: The deploy role trusts environment sandbox from pipeline.yml only.
+    notes: The deploy role trusts environment sandbox from pipeline.yml only. Since batch factory-mov at 1525f86, no job assumes it until backlog item tenant-deploy.
   z5-release-approval-tiers:
     status: partial
     tools: [approver-signed commits, GitHub environment reviewer]
@@ -450,4 +450,4 @@ slots:
     tools: [scenario runner]
     paths: [scenarios/scenarios.yaml, scenarios/run.ts, .github/workflows/scenarios.yml]
     proving_scenarios: [B1, B2, B7, B18]
-    notes: 22 scenarios; the ones that need GitHub Actions or the sandbox account run on demand.
+    notes: 21 scenarios since batch factory-mov removed B10; the ones that need GitHub Actions or the sandbox account run on demand.

@@ -1331,7 +1331,8 @@ slots:
       may_change: [Approver, by signed change to the factory]
       never: [Agent, Deploy role]
     threats: [Tampered evidence, Unverifiable claims]
-    proving_scenarios: [B10]
+    proving_scenarios:
+      not_demonstrated: FACTORY's batch factory-mov removed scenario B10 at 1525f86. Backlog item tenant-deploy holds it until the reference tenant deploys.
     on_ramp:
       start: Generate signed provenance for every artifact the pipeline builds.
       target: Provenance comes from a builder the tenant cannot edit, and admission verifies it before any deploy.
@@ -1362,7 +1363,8 @@ slots:
       may_change: [Approver, by signed change to the factory]
       never: [Agent, Deploy role]
     threats: [Unverifiable claims, Tampered evidence]
-    proving_scenarios: [B10]
+    proving_scenarios:
+      not_demonstrated: FACTORY's batch factory-mov removed scenario B10 at 1525f86. Backlog item tenant-deploy holds it until the reference tenant deploys.
     on_ramp:
       start: Sign one attestation that the tests passed on the exact build.
       target: Every required check's result is signed against the digest that deploys.
@@ -1395,7 +1397,8 @@ slots:
       may_change: [Approver, by signed change to the receipt policy]
       never: [Agent, Deploy role]
     threats: [Unverifiable claims, Tampered evidence]
-    proving_scenarios: [B10]
+    proving_scenarios:
+      not_demonstrated: FACTORY's batch factory-mov removed scenario B10 at 1525f86. Backlog item tenant-deploy holds it until the reference tenant deploys.
     on_ramp:
       start: Write a receipt with each check's result and a signed approval line.
       target: Every line comes from an attested source, and new checks move from recorded to blocking.
@@ -1523,7 +1526,8 @@ slots:
       may_change: [Approver, by signed change to the deploy policy]
       never: [Agent, Deploy role]
     threats: [Excessive agency, Agent-to-agent escalation, Tampered evidence]
-    proving_scenarios: [B10]
+    proving_scenarios:
+      not_demonstrated: FACTORY's batch factory-mov removed scenario B10 at 1525f86. Backlog item tenant-deploy holds it until the reference tenant deploys.
     on_ramp:
       start: Refuse to deploy an artifact that has no attestation from the pipeline.
       target: Admission checks all six items on every deploy, and again where the artifact is installed.

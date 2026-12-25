@@ -233,7 +233,7 @@ export const invariants: Check = ({ root }) => {
   return undefined;
 };
 
-/** R3, R4: every slot has a status in every conformance file, waivers are complete and unexpired, and versions match. */
+/** R3, R4, R31: every slot has a status in every conformance file, waivers are complete and unexpired, tenant statuses fit, and versions match. */
 export const conformance: Check = ({ root, today }) => {
   const m = loadModel(root);
   for (const c of m.conformance) {
@@ -246,6 +246,10 @@ export const conformance: Check = ({ root, today }) => {
       if (e.status === 'waived') {
         if (!e.waiver?.owner || !e.waiver.reason || !e.waiver.expires) return `${c.file} ${s.id} waiver incomplete`;
         if (e.waiver.expires < today) return `${c.file} ${s.id} waiver expired ${e.waiver.expires}`;
+      }
+      if (e.status === 'tenant') {
+        if (c.implementation.role === 'reference-tenant') return `${c.file} ${s.id} tenant status in a tenant`;
+        if (!s.types.includes('tenant-contract')) return `${c.file} ${s.id} tenant status outside the tenant contract`;
       }
     }
     for (const id of Object.keys(c.slots)) if (!m.slots.some((s) => s.id === id)) return `${c.file} unknown slot ${id}`;

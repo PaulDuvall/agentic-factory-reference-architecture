@@ -20,7 +20,10 @@
     "manifest": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["spec_dir", "requirement_id_pattern", "trace_adapter", "edit_scope", "protected_paths", "checks", "thresholds", "build", "deploy"],
+      "required": ["spec_dir", "requirement_id_pattern", "trace_adapter", "edit_scope", "protected_paths", "checks", "thresholds", "deploy"],
+      "if": { "properties": { "deploy": { "const": "none" } } },
+      "else": { "required": ["build"] },
+      "$comment": "FACTORY SPEC-001's manifest table: build may be absent only when deploy is none.",
       "properties": {
         "spec_dir": { "type": "string", "minLength": 1 },
         "requirement_id_pattern": { "type": "string", "minLength": 1 },

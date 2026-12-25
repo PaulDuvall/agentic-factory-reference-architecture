@@ -67,11 +67,11 @@ describe('viewer: desired and recorded state', () => {
       const full = summarize(slots, d, 'full');
       expect(base.total).toBe(must.length);
       expect(full.total).toBe(m.slots.filter((s) => s.level !== 'MAY').length);
-      for (const st of ['filled', 'partial', 'gap', 'waived']) {
+      for (const st of ['filled', 'partial', 'gap', 'waived', 'tenant']) {
         expect(base.counts[st], `${d.implementation.name} baseline ${st}`).toBe(count(must, st));
         expect(full.counts[st]).toBe(count(m.slots, st));
       }
-      const line = `${base.counts.filled} filled, ${base.counts.partial} partial, ${base.counts.gap} gap, ${base.counts.waived} waived`;
+      const line = `${base.counts.filled} filled, ${base.counts.partial} partial, ${base.counts.gap} gap, ${base.counts.waived} waived, ${base.counts.tenant} held by tenants`;
       expect(read('docs/coverage.md')).toContain(line);
     }
     expect(summarize(slots, factory, 'tracer').total).toBe(m.slots.filter((s) => inProfile(s as never, 'tracer')).length);

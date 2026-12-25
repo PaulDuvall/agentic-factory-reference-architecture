@@ -49,7 +49,7 @@ The [receipt post](https://www.paulmduvall.com/no-receipt-no-deploy/#5-how-it-go
 | Never | Agent |
 | Threats | Excessive agency; Exfiltration after an injection |
 | Proving scenarios | Not demonstrated. No FACTORY scenario tests the agent's sandbox settings; B9 tests the reader of untrusted text and B11 the organization deny. |
-| FACTORY practices | [P24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Run the agent in a cloud sandbox with team-managed settings. |
 | On-ramp target | The sandbox starts from one signed task at one commit and returns only a patch. |
 
@@ -88,8 +88,8 @@ An allowlist limits where a successful injection can send anything. It counters 
 | May change it | Approver; by signed commit |
 | Never | Agent |
 | Threats | Exfiltration after an injection; Prompt injection |
-| Proving scenarios | [B9](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P15](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B9](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P15](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Block all egress from the agent's runner except the model endpoint and the package registry. |
 | On-ramp target | One signed allowlist drives the egress rules of every runner that reads untrusted text or runs the agent. |
 
@@ -127,8 +127,8 @@ No production, signing or deploy credential sits where the agent runs. If the ag
 | May change it | Approver; by signed change to role trust policies |
 | Never | Agent |
 | Threats | Excessive agency |
-| Proving scenarios | [B11](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B11](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Remove every cloud and deploy credential from the agent's environment. |
 | On-ramp target | An explicit organization deny stops any non-deploy principal from writing the deploy target. |
 
@@ -167,8 +167,8 @@ The output is a patch, and the [checks](3-stations.md#z3-check-runner) decide wh
 | May change it | Approver; by signed change to the producer workflow |
 | Never | Agent; Issue author |
 | Threats | Excessive agency; Prompt injection |
-| Proving scenarios | [B24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Run the agent from a task file and review its patch. |
 | On-ramp target | A reusable producer workflow, pinned by SHA, runs the agent and passes only the patch to the checks. |
 

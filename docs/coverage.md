@@ -4,7 +4,7 @@
 
 Use this matrix to see, slot by slot, which implementation fills it, fills part of it or leaves a gap.
 
-Each cell is the status the implementation's conformance file records at its pinned commit. Filled means the slot's invariants hold and a path shows it. Partial means some hold. Gap means none do yet. Waived needs an owner, a reason and an expiry.
+Each cell is the status the implementation's conformance file records at its pinned commit. Filled means the slot's invariants hold and a path shows it. Partial means some hold. Gap means none do yet. Waived needs an owner, a reason and an expiry. Held by tenants means the implementation is a factory, and each tenant's own repository holds the slot.
 
 A filled status is checked against FACTORY's own practice coverage. A slot cannot be filled if it cites a practice FACTORY marks partial or not shown.
 
@@ -12,15 +12,15 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 
 | Implementation | MUST slots | All slots |
 |---|---|---|
-| [factory-tenant-export](implementations/factory-tenant-export.md) | 20 filled, 6 partial, 23 gap, 0 waived | 21 filled, 8 partial, 34 gap, 0 waived |
-| [factory](implementations/factory.md) | 28 filled, 16 partial, 5 gap, 0 waived | 31 filled, 20 partial, 12 gap, 0 waived |
+| [factory-tenant-export](implementations/factory-tenant-export.md) | 20 filled, 6 partial, 23 gap, 0 waived, 0 held by tenants | 21 filled, 8 partial, 34 gap, 0 waived, 0 held by tenants |
+| [factory](implementations/factory.md) | 24 filled, 12 partial, 11 gap, 0 waived, 2 held by tenants | 26 filled, 16 partial, 18 gap, 0 waived, 3 held by tenants |
 
 ## Matrix {#matrix}
 
 | Zone | Slot | Level | [factory-tenant-export](implementations/factory-tenant-export.md) | [factory](implementations/factory.md) |
 |---|---|---|---|---|
 | 1 | [`z1-signed-spec-store`](zones/1-engineering.md#z1-signed-spec-store) | MUST | filled | filled |
-| 1 | [`z1-acceptance-criteria`](zones/1-engineering.md#z1-acceptance-criteria) | MUST | filled | partial |
+| 1 | [`z1-acceptance-criteria`](zones/1-engineering.md#z1-acceptance-criteria) | MUST | filled | tenant |
 | 1 | [`z1-approver-hardware-key`](zones/1-engineering.md#z1-approver-hardware-key) | MUST | filled | filled |
 | 1 | [`z1-customer-confirmed-criteria`](zones/1-engineering.md#z1-customer-confirmed-criteria) | SHOULD | gap | gap |
 | 1 | [`z1-task-card`](zones/1-engineering.md#z1-task-card) | MUST | gap | filled |
@@ -36,8 +36,8 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | 3 | [`z3-agent-hooks`](zones/3-stations.md#z3-agent-hooks) | SHOULD | gap | filled |
 | 3 | [`z3-secrets`](zones/3-stations.md#z3-secrets) | MUST | filled | filled |
 | 3 | [`z3-lint-typecheck`](zones/3-stations.md#z3-lint-typecheck) | MUST | filled | filled |
-| 3 | [`z3-build`](zones/3-stations.md#z3-build) | MUST | filled | filled |
-| 3 | [`z3-acceptance-tests`](zones/3-stations.md#z3-acceptance-tests) | MUST | filled | filled |
+| 3 | [`z3-build`](zones/3-stations.md#z3-build) | MUST | filled | gap |
+| 3 | [`z3-acceptance-tests`](zones/3-stations.md#z3-acceptance-tests) | MUST | filled | tenant |
 | 3 | [`z3-integration-tests`](zones/3-stations.md#z3-integration-tests) | SHOULD | missing | missing |
 | 3 | [`z3-trace`](zones/3-stations.md#z3-trace) | MUST | filled | filled |
 | 3 | [`z3-sast`](zones/3-stations.md#z3-sast) | MUST | filled | filled |
@@ -47,9 +47,9 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | 3 | [`z3-permission-diff`](zones/3-stations.md#z3-permission-diff) | MUST | gap | gap |
 | 3 | [`z3-pipeline-hardening`](zones/3-stations.md#z3-pipeline-hardening) | MUST | filled | filled |
 | 3 | [`z3-dast`](zones/3-stations.md#z3-dast) | SHOULD | gap | gap |
-| 3 | [`z3-mutation`](zones/3-stations.md#z3-mutation) | MUST | filled | filled |
+| 3 | [`z3-mutation`](zones/3-stations.md#z3-mutation) | MUST | filled | partial |
 | 3 | [`z3-ratchet`](zones/3-stations.md#z3-ratchet) | MUST | filled | filled |
-| 3 | [`z3-property-tests`](zones/3-stations.md#z3-property-tests) | SHOULD | filled | filled |
+| 3 | [`z3-property-tests`](zones/3-stations.md#z3-property-tests) | SHOULD | filled | tenant |
 | 3 | [`z3-test-integrity`](zones/3-stations.md#z3-test-integrity) | SHOULD | partial | partial |
 | 3 | [`z3-independent-tests`](zones/3-stations.md#z3-independent-tests) | SHOULD | gap | gap |
 | 3 | [`z3-signature-verification`](zones/3-stations.md#z3-signature-verification) | MUST | filled | filled |
@@ -60,13 +60,13 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | 3 | [`z3-agent-reviewer`](zones/3-stations.md#z3-agent-reviewer) | SHOULD | gap | gap |
 | 3 | [`z3-agent-context-scan`](zones/3-stations.md#z3-agent-context-scan) | SHOULD | gap | partial |
 | 3 | [`z3-floors`](zones/3-stations.md#z3-floors) | MUST | filled | filled |
-| 4 | [`z4-build-provenance`](zones/4-traceability.md#z4-build-provenance) | MUST | filled | filled |
-| 4 | [`z4-check-attestations`](zones/4-traceability.md#z4-check-attestations) | MUST | gap | partial |
-| 4 | [`z4-receipt`](zones/4-traceability.md#z4-receipt) | MUST | gap | partial |
-| 4 | [`z4-signer-isolation`](zones/4-traceability.md#z4-signer-isolation) | MUST | gap | partial |
+| 4 | [`z4-build-provenance`](zones/4-traceability.md#z4-build-provenance) | MUST | filled | gap |
+| 4 | [`z4-check-attestations`](zones/4-traceability.md#z4-check-attestations) | MUST | gap | gap |
+| 4 | [`z4-receipt`](zones/4-traceability.md#z4-receipt) | MUST | gap | gap |
+| 4 | [`z4-signer-isolation`](zones/4-traceability.md#z4-signer-isolation) | MUST | gap | gap |
 | 4 | [`z4-transparency-log`](zones/4-traceability.md#z4-transparency-log) | SHOULD | partial | partial |
 | 4 | [`z4-agent-bill-of-materials`](zones/4-traceability.md#z4-agent-bill-of-materials) | SHOULD | gap | gap |
-| 5 | [`z5-deploy-admission`](zones/5-shipping-dock.md#z5-deploy-admission) | MUST | gap | partial |
+| 5 | [`z5-deploy-admission`](zones/5-shipping-dock.md#z5-deploy-admission) | MUST | gap | gap |
 | 5 | [`z5-deploy-identity`](zones/5-shipping-dock.md#z5-deploy-identity) | MUST | gap | filled |
 | 5 | [`z5-release-approval-tiers`](zones/5-shipping-dock.md#z5-release-approval-tiers) | MUST | gap | partial |
 | 5 | [`z5-progressive-deploy`](zones/5-shipping-dock.md#z5-progressive-deploy) | SHOULD | gap | gap |

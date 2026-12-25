@@ -48,8 +48,8 @@ The [replayed receipt case](https://www.paulmduvall.com/no-receipt-no-deploy/#a-
 | May change it | Approver; by signed change to the deploy policy |
 | Never | Agent; Deploy role |
 | Threats | Excessive agency; Agent-to-agent escalation; Tampered evidence |
-| Proving scenarios | [B10](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P20](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | Not demonstrated. FACTORY's batch factory-mov removed scenario B10 at 1525f86. Backlog item tenant-deploy holds it until the reference tenant deploys. |
+| FACTORY practices | [P20](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Refuse to deploy an artifact that has no attestation from the pipeline. |
 | On-ramp target | Admission checks all six items on every deploy, and again where the artifact is installed. |
 
@@ -66,7 +66,7 @@ The [replayed receipt case](https://www.paulmduvall.com/no-receipt-no-deploy/#a-
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | gap | deploy is none. |
-| [factory](../implementations/factory.md) | partial | Deploy checks the tip, the attestation and the receipt pinned to main before any AWS call. Check results are unsigned, so "every required check passed" is not verified from signed evidence. |
+| [factory](../implementations/factory.md) | gap | Since batch factory-mov at 1525f86, pipeline.yml has no deploy job. The deploy-tip and attestation checks remain in scripts/checks.ts. Backlog item tenant-deploy holds the deploy and scenario B10. |
 
 Example tools include but are not limited to: Sigstore policy-controller, Kyverno, cosign. Not endorsements.
 
@@ -90,8 +90,8 @@ The deploy step holds no signing key, so it cannot sign its own receipt.
 | May change it | Approver; by signed change to the role trust policy |
 | Never | Agent; Producer |
 | Threats | Excessive agency; Agent-to-agent escalation |
-| Proving scenarios | [B11](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P30](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B11](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P30](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Replace stored deploy keys with a federated role for the pipeline. |
 | On-ramp target | The role trusts only the factory workflow's identity, and an organization deny blocks every other writer. |
 
@@ -106,7 +106,7 @@ The deploy step holds no signing key, so it cannot sign its own receipt.
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | gap | deploy is none. |
-| [factory](../implementations/factory.md) | filled | The deploy role trusts environment sandbox from pipeline.yml only. |
+| [factory](../implementations/factory.md) | filled | The deploy role trusts environment sandbox from pipeline.yml only. Since batch factory-mov at 1525f86, no job assumes it until backlog item tenant-deploy. |
 
 Example tools include but are not limited to: SPIRE. Not endorsements.
 
@@ -131,7 +131,7 @@ The [receipt post](https://www.paulmduvall.com/no-receipt-no-deploy/#6-sign-once
 | Never | Agent |
 | Threats | Excessive agency; Agent-to-agent escalation |
 | Proving scenarios | Not demonstrated. FACTORY records its tiers in decision 0010, but no B scenario tests a tier. |
-| FACTORY practices | [P44](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P45](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P44](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P45](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Start strict, with a human gate on every release and two on policy changes. |
 | On-ramp target | Loosen a class one tier after 60 approvals in a row with no rejection, and tighten it on any escaped defect. |
 

@@ -53,8 +53,8 @@ FACTORY [decision 0004](https://github.com/PaulDuvall/factory/blob/80df81396252c
 | May change it | Approver; by signed commit |
 | Never | Agent; Producer; Deploy role |
 | Threats | Spec tampering; Intent lost in translation between customer and engineer |
-| Proving scenarios | [B4](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P02](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B4](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P02](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Keep specs in the repository and require an approver's signed commit to change them. |
 | On-ramp target | Every spec change is signed with a hardware key and touch, and the pipeline fails any unsigned change. |
 
@@ -95,8 +95,8 @@ A boundary with no examples leaves the agent to decide which side the limit fall
 | May change it | Approver; by signed commit |
 | Never | Agent |
 | Threats | Criteria too vague to check; Intent lost in translation between customer and engineer |
-| Proving scenarios | [B15](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B16](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P03](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P04](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B15](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B16](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P03](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P04](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Write each requirement as one row with an ID and a testable criterion. |
 | On-ramp target | Every requirement maps to at least one test, every exported capability maps to a requirement, and every boundary has an example on each side. |
 
@@ -112,7 +112,7 @@ A boundary with no examples leaves the agent to decide which side the limit fall
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | filled | At this pin, SPEC-014-R4, R5 and R6 state an example on each side of their boundary, and R7 does for "more than once". The slot was partial earlier on 2026-12-20, after it gained a boundary-examples invariant. |
-| [factory](../implementations/factory.md) | partial | Requirement IDs match SPEC-\d{3}-R\d+ from tenant.json. Partial since 2026-12-20, when the slot gained a boundary-examples invariant. SPEC-014-R4 (more than 10,000 rows), R5 (a non-empty `columns` array) and R6 (within 500 ms) state no example on either side of their boundary. See H8 in notes/handoff.md. |
+| [factory](../implementations/factory.md) | tenant | Since batch factory-mov at 1525f86, the export app's criteria are in TENANT, whose file fills this slot. FACTORY's own specs, SPEC-001 and SPEC-002, describe the factory itself (OPEN-QUESTIONS.md A18). |
 
 Example tools include but are not limited to: Cucumber. Not endorsements.
 
@@ -136,8 +136,8 @@ The [signatures check](3-stations.md#z3-signature-verification) rejects any prot
 | May change it | Approver; by signed commit to the approver list |
 | Never | Agent; Producer; Deploy role |
 | Threats | Spec tampering; Pipeline tampering |
-| Proving scenarios | [B4](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml), [B18](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P02](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P49](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B4](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml), [B18](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P02](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P49](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Require signed commits from a named list of approvers. |
 | On-ramp target | Approvals need a hardware key with a touch, and the list of keys is itself a protected path. |
 
@@ -177,7 +177,7 @@ This slot records that confirmation where a check can read it. The sources name 
 | Never | Agent |
 | Threats | Intent lost in translation between customer and engineer; Criteria too vague to check |
 | Proving scenarios | Not demonstrated. FACTORY marks this practice not shown; specs are approver-signed and no customer confirmation is recorded. |
-| FACTORY practices | [P47](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P47](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Review the acceptance criteria with the customer and note who confirmed them. |
 | On-ramp target | The confirmation is recorded with the requirement, and the pipeline refuses code for an unconfirmed requirement. |
 
@@ -215,8 +215,8 @@ The [scope check](3-stations.md#z3-scope) later fails any delivery that strays o
 | May change it | Approver; by signed commit |
 | Never | Agent |
 | Threats | Excessive agency; Spec tampering |
-| Proving scenarios | [B24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P02](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P24](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P02](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P24](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Write each task as a file that names its requirements and the paths it may change. |
 | On-ramp target | Task cards are protected paths, and the task and scope stations fail any delivery that departs from its card. |
 
@@ -231,7 +231,7 @@ The [scope check](3-stations.md#z3-scope) later fails any delivery that strays o
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | gap | tasks/ is protected, but the tenant has no task cards and v0.1.0 runs no task check. |
-| [factory](../implementations/factory.md) | filled | tasks/ is a protected path. The task check validates the ID, the file and its requirements. |
+| [factory](../implementations/factory.md) | filled | tasks/ is a protected path. The task check validates the ID, the file and its requirements. Since batch factory-mov at 1525f86, this task cites SPEC-014-R7, which FACTORY no longer holds, so the task check refuses it. |
 
 No source names an example tool for this slot.
 
@@ -255,8 +255,8 @@ The [receipt post](https://www.paulmduvall.com/no-receipt-no-deploy/#skipping-th
 | May change it | Approver; by signed change to the reader's workflow and schema |
 | Never | Agent; Issue author |
 | Threats | Prompt injection; Data poisoning; Exfiltration after an injection |
-| Proving scenarios | [B9](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P15](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md), [P46](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B9](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P15](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md), [P46](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Stop any workflow that feeds issue or comment text into an agent with write access. |
 | On-ramp target | Untrusted text reaches only a reader that returns schema values, and work starts only from a signed change. |
 
@@ -295,8 +295,8 @@ Checking origin and integrity before use counters data poisoning where it enters
 | May change it | Approver; by signed commit |
 | Never | Agent |
 | Threats | Data poisoning; Spec tampering |
-| Proving scenarios | [B17](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/scenarios/scenarios.yaml) |
-| FACTORY practices | [P16](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| Proving scenarios | [B17](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/scenarios/scenarios.yaml) |
+| FACTORY practices | [P16](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Record a digest for each document the specs draw on. |
 | On-ramp target | Every retrieved input carries provenance, and an unsigned change to one fails the pipeline. |
 
@@ -375,7 +375,7 @@ A pin by SHA means a change on the tenant's branch cannot alter the checks of re
 | Never | Agent; Producer |
 | Threats | Pipeline tampering |
 | Proving scenarios | Not demonstrated. No FACTORY scenario changes a tenant's pin. |
-| FACTORY practices | [P28](https://github.com/PaulDuvall/factory/blob/80df81396252cb65f92acc922827a9aea63b5a96/docs/practices.md) |
+| FACTORY practices | [P28](https://github.com/PaulDuvall/factory/blob/d14493f2488f0bae94ddd99abf9c0801542afb70/docs/practices.md) |
 | On-ramp start | Call the factory's verification workflow by a commit SHA. |
 | On-ramp target | The pin and its caller workflows are protected paths, and adopting a release needs a signed change. |
 

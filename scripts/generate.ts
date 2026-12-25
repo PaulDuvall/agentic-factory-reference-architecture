@@ -62,7 +62,7 @@ function bullets(items: string[]): string {
 
 function statusCounts(c: Conformance, slots: Slot[]): string {
   const n = (st: string) => slots.filter((s) => c.slots[s.id]?.status === st).length;
-  return `${n('filled')} filled, ${n('partial')} partial, ${n('gap')} gap, ${n('waived')} waived`;
+  return `${n('filled')} filled, ${n('partial')} partial, ${n('gap')} gap, ${n('waived')} waived, ${n('tenant')} held by tenants`;
 }
 
 function page(title: string, lead: string, body: string[]): string {

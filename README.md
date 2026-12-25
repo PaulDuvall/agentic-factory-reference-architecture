@@ -26,8 +26,8 @@ Start at [docs/index.md](docs/index.md), or open the [live viewer](https://pauld
 
 | Implementation | Role | MUST slots |
 |---|---|---|
-| [factory-tenant-export](docs/implementations/factory-tenant-export.md) | reference-tenant | 20 filled, 6 partial, 23 gap, 0 waived |
-| [factory](docs/implementations/factory.md) | reference-implementation | 28 filled, 16 partial, 5 gap, 0 waived |
+| [factory-tenant-export](docs/implementations/factory-tenant-export.md) | reference-tenant | 20 filled, 6 partial, 23 gap, 0 waived, 0 held by tenants |
+| [factory](docs/implementations/factory.md) | reference-implementation | 24 filled, 12 partial, 11 gap, 0 waived, 2 held by tenants |
 
 See [docs/coverage.md](docs/coverage.md) for every slot.
 

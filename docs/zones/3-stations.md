@@ -319,7 +319,7 @@ The post [Testing for coding agents](https://x.com/addyosmani/status/21338213230
 | May change it | Approver; Agent, only in a task whose signed change adds or amends the requirement |
 | Never | Agent, in the change the test judges |
 | Threats | Hollow tests |
-| Proving scenarios | Not demonstrated. FACTORY's export service tests call no database, queue or outside service, so no scenario runs a test against a real dependency. |
+| Proving scenarios | Not demonstrated. The export service's tests, now in TENANT, call no database, queue or outside service. So no FACTORY scenario runs a test against a real dependency. |
 | FACTORY practices | None |
 | On-ramp start | Run one test against a real database in the environment that runs the other checks, from its own seeded data. |
 | On-ramp target | Every controlled dependency runs as a real service, every other one as a stub or test mode, and every test seeds its own data inside the egress allowlist. |
@@ -335,7 +335,7 @@ The post [Testing for coding agents](https://x.com/addyosmani/status/21338213230
 | Implementation | Status | Notes |
 |---|---|---|
 | [factory-tenant-export](../implementations/factory-tenant-export.md) | missing |  |
-| [factory](../implementations/factory.md) | missing |  |
+| [factory](../implementations/factory.md) | gap | verify.yml, the check runner every tenant calls, starts no service containers and limits no egress. So no tenant gets a real database, a queue or an egress allowlist for its integration tests. FACTORY's own tests call no such service (OPEN-QUESTIONS.md A19). |
 
 Example tools include but are not limited to: Testcontainers, WireMock. Not endorsements.
 

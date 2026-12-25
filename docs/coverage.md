@@ -13,7 +13,7 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | Implementation | MUST slots | All slots |
 |---|---|---|
 | [factory-tenant-export](implementations/factory-tenant-export.md) | 20 filled, 6 partial, 23 gap, 0 waived, 0 held by tenants | 21 filled, 8 partial, 34 gap, 0 waived, 0 held by tenants |
-| [factory](implementations/factory.md) | 24 filled, 12 partial, 11 gap, 0 waived, 2 held by tenants | 26 filled, 16 partial, 18 gap, 0 waived, 3 held by tenants |
+| [factory](implementations/factory.md) | 24 filled, 12 partial, 11 gap, 0 waived, 2 held by tenants | 26 filled, 16 partial, 19 gap, 0 waived, 3 held by tenants |
 
 ## Matrix {#matrix}
 
@@ -38,7 +38,7 @@ A filled status is checked against FACTORY's own practice coverage. A slot canno
 | 3 | [`z3-lint-typecheck`](zones/3-stations.md#z3-lint-typecheck) | MUST | filled | filled |
 | 3 | [`z3-build`](zones/3-stations.md#z3-build) | MUST | filled | gap |
 | 3 | [`z3-acceptance-tests`](zones/3-stations.md#z3-acceptance-tests) | MUST | filled | tenant |
-| 3 | [`z3-integration-tests`](zones/3-stations.md#z3-integration-tests) | SHOULD | missing | missing |
+| 3 | [`z3-integration-tests`](zones/3-stations.md#z3-integration-tests) | SHOULD | missing | gap |
 | 3 | [`z3-trace`](zones/3-stations.md#z3-trace) | MUST | filled | filled |
 | 3 | [`z3-sast`](zones/3-stations.md#z3-sast) | MUST | filled | filled |
 | 3 | [`z3-sca`](zones/3-stations.md#z3-sca) | MUST | filled | filled |

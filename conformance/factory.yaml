@@ -149,6 +149,12 @@ slots:
     proving_scenarios: []
     practices: []
     notes: Since batch factory-mov at 1525f86, the export app's acceptance tests are in TENANT, whose file fills this slot (OPEN-QUESTIONS.md A18).
+  z3-integration-tests:
+    status: gap
+    tools: []
+    paths: [.github/workflows/verify.yml]
+    proving_scenarios: []
+    notes: verify.yml, the check runner every tenant calls, starts no service containers and limits no egress. So no tenant gets a real database, a queue or an egress allowlist for its integration tests. FACTORY's own tests call no such service (OPEN-QUESTIONS.md A19).
   z3-trace:
     status: filled
     tools: [trace check]

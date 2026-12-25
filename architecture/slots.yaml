@@ -637,7 +637,7 @@ slots:
       never: ["Agent, in the change the test judges"]
     threats: [Hollow tests]
     proving_scenarios:
-      not_demonstrated: FACTORY's export service tests call no database, queue or outside service, so no scenario runs a test against a real dependency.
+      not_demonstrated: The export service's tests, now in TENANT, call no database, queue or outside service. So no FACTORY scenario runs a test against a real dependency.
     on_ramp:
       start: Run one test against a real database in the environment that runs the other checks, from its own seeded data.
       target: Every controlled dependency runs as a real service, every other one as a stub or test mode, and every test seeds its own data inside the egress allowlist.

@@ -125,6 +125,18 @@ export function statusOf(entry) {
 }
 
 /**
+ * The statuses the chosen implementation's tiles show, in STATUSES order, so the legend lists only those.
+ * Tiles outside the chosen profile still show, so every slot counts.
+ * @param {Slot[]} slots
+ * @param {Conformance} doc
+ * @returns {string[]}
+ */
+export function usedStatuses(slots, doc) {
+  const seen = new Set(slots.map((s) => statusOf(doc.slots[s.id])));
+  return STATUSES.filter((s) => seen.has(s));
+}
+
+/**
  * Counts for one implementation and one profile: each status, and how many of those slots drifted at the head.
  * @param {Slot[]} slots
  * @param {Conformance} doc

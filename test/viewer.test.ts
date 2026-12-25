@@ -10,7 +10,7 @@ import { ensureCommit, factoryRefs } from '../scripts/checks.ts';
 import { ctx } from './helpers.ts';
 import {
   STATUSES,
-  byZone, coverageById, headline, implementations, inProfile, liveSlot, pathChanges, statusOf, summarize,
+  byZone, coverageById, headline, implementations, inProfile, liveSlot, pathChanges, statusOf, summarize, usedStatuses,
 } from '../viewer/model.js';
 
 const VIEWER = path.join(ROOT, 'viewer');
@@ -57,6 +57,19 @@ describe('viewer: desired and recorded state', () => {
       expect(STATUSES, `${d.implementation.name} ${s.id}`).toContain(st);
       if (s.level === 'MUST') expect(st, `${d.implementation.name} ${s.id}`).not.toBe('unrecorded');
     }
+  });
+
+  it('SPEC-RA-001-R32 the legend lists only the statuses the chosen implementation uses', () => {
+    for (const d of docs) {
+      const expected = STATUSES.filter((st) => slots.some((s) => statusOf(d.slots[s.id]) === st));
+      expect(usedStatuses(slots, d), d.implementation.name).toEqual(expected);
+    }
+    const tenant = docs.find((d) => d.implementation.role === 'reference-tenant')!;
+    expect(usedStatuses(slots, tenant)).not.toContain('tenant');
+    expect(usedStatuses(slots, factory)).toContain('tenant');
+    const html = read('viewer/index.html');
+    for (const st of STATUSES) expect(html, st).toContain(`data-status="${st}"`);
+    expect(read('viewer/app.js')).toContain('usedStatuses(data.slots, impl.doc)');
   });
 
   it('SPEC-RA-001-R25 the viewer counts each profile as the coverage page counts it', () => {

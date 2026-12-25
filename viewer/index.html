@@ -56,6 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .legend .s-partial .bar,.legend .s-filled .bar{height:4px}
 .legend .s-unrecorded{border-style:dotted}
 .legend .out{opacity:.32}
+.legend [hidden]{display:none}
 .note{background:var(--panel);border-radius:8px;padding:14px 16px;margin:16px 0}
 .err{border-left:4px solid var(--accent)}
 footer{border-top:1px solid var(--line);margin-top:12px;padding:18px 0 40px;font-size:14px;color:var(--muted)}
@@ -94,12 +95,12 @@ dialog::backdrop{background:rgb(16 20 24 / .55)}
   </div>
   <div class="figs" id="figs"></div>
   <div class="legend" id="legend" hidden>
-    <span><i class="s-filled"><span class="bar"></span></i>Filled</span>
-    <span><i class="s-partial"><span class="bar"></span></i>Partial</span>
-    <span><i class="s-gap"></i>Gap</span>
-    <span><i class="s-waived"></i>Waived</span>
-    <span><i class="s-tenant"></i>Held by tenants</span>
-    <span><i class="s-unrecorded"></i>Not recorded</span>
+    <span data-status="filled"><i class="s-filled"><span class="bar"></span></i>Filled</span>
+    <span data-status="partial"><i class="s-partial"><span class="bar"></span></i>Partial</span>
+    <span data-status="gap"><i class="s-gap"></i>Gap</span>
+    <span data-status="waived"><i class="s-waived"></i>Waived</span>
+    <span data-status="tenant"><i class="s-tenant"></i>Held by tenants</span>
+    <span data-status="unrecorded"><i class="s-unrecorded"></i>Not recorded</span>
     <span><i class="out"></i>Outside the chosen profile</span>
     <span><span class="tag">changed</span> Evidence changed at main</span>
     <span><span class="flag-key">evidence gone</span> An evidence file was removed or moved</span>

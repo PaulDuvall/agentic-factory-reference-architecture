@@ -1,7 +1,7 @@
 // Fetches the desired state (AFRA's main) and the actual state (each conformance file, and each implementation's
 // main) from GitHub when the page loads, then draws it. Decisions live in model.js; this file only fetches and draws.
 // Every value from GitHub reaches the page through textContent or an attribute, never as markup.
-import { byZone, coverageById, headline, implementations, inProfile, liveSlot, statusOf, summarize } from './model.js';
+import { byZone, coverageById, headline, implementations, inProfile, liveSlot, statusOf, summarize, usedStatuses } from './model.js';
 
 const AFRA = 'PaulDuvall/agentic-factory-reference-architecture';
 const API = 'https://api.github.com';
@@ -142,6 +142,8 @@ function render() {
   writeHash();
   const live = liveFor(impl);
   const sum = summarize(data.slots, impl.doc, profile.id, live);
+  const used = new Set(usedStatuses(data.slots, impl.doc));
+  for (const el of document.querySelectorAll('#legend [data-status]')) el.hidden = !used.has(el.dataset.status);
   const { repo, commit } = impl.doc.implementation;
 
   document.getElementById('headline').textContent = headline(ui.impl, profile.name, sum, impl.ahead);
